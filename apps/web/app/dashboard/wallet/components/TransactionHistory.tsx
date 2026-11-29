@@ -11,10 +11,58 @@ import {
   FiEdit2,
   FiTrash2,
   FiRefreshCw,
+  FiSearch,
+  FiDownload,
 } from "react-icons/fi";
 import Swal from "sweetalert2";
 import EditTransactionModal from "./EditTransactionModal";
 import toast from "react-hot-toast";
+
+const ALL_CATEGORIES = [
+  "Salary",
+  "Business Income",
+  "Freelancing",
+  "Tuition",
+  "Commission",
+  "Bonus",
+  "Rental Income",
+  "Agriculture/Farming",
+  "Other Income",
+  "House Rent",
+  "Utilities",
+  "Mobile & Internet",
+  "Loan/EMI",
+  "Subscriptions",
+  "Groceries",
+  "Dining",
+  "Tea",
+  "Transport",
+  "Healthcare",
+  "Personal Care",
+  "Cosmetics",
+  "Haircut",
+  "Beard Care",
+  "Education",
+  "Family Support",
+  "Clothing",
+  "Shoes",
+  "Shopping",
+  "Gadgets",
+  "Gifts",
+  "Entertainment",
+  "Travel",
+  "Religious/Charity",
+  "Donation (3% Income)",
+  "Quantum Programme",
+  "Etiman",
+  "Qurbani (5% Income)",
+  "Savings (10% Income)",
+  "Emergency Fund",
+  "Investment",
+  "Miscellaneous",
+];
+
+const PAYMENT_METHODS = ["Cash", "bKash", "Nagad", "Rocket", "Bank", "Card", "Other"];
 
 interface Transaction {
   _id: string;
@@ -48,6 +96,11 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
   const [type, setType] = useState<TransactionFilter>("all");
   const [month, setMonth] = useState<string>("");
   const [year, setYear] = useState<string>(new Date().getFullYear().toString());
+  const [searchInput, setSearchInput] = useState<string>("");
+  const [debouncedSearch, setDebouncedSearch] = useState<string>("");
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  const [methodFilter, setMethodFilter] = useState<string>("all");
+  const [isExporting, setIsExporting] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [editingTransactionId, setEditingTransactionId] = useState<string | null>(null);
   const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null);
@@ -56,26 +109,61 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
   const [hasMore, setHasMore] = useState<boolean>(true);
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchInput.trim());
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+
+  const buildFilterParams = (
+    filterType: TransactionFilter,
+    filterMonth: string,
+    filterYear: string,
+    filterSearch: string,
+    filterCategory: string,
+    filterMethod: string,
+    pageNum: number,
+    limitNum = 20
+  ) => {
+    const params = new URLSearchParams({
+      type: filterType,
+      page: String(pageNum),
+      limit: String(limitNum),
+    });
+    if (filterMonth) params.append("month", filterMonth);
+    if (filterYear) params.append("year", filterYear);
+    if (filterSearch) params.append("search", filterSearch);
+    if (filterCategory && filterCategory !== "all") params.append("category", filterCategory);
+    if (filterMethod && filterMethod !== "all") params.append("method", filterMethod);
+    return params.toString();
+  };
+
   const fetchTransactions = async (
-    filterType = "all",
+    filterType: TransactionFilter = "all",
     filterMonth = "",
     filterYear = "",
-    pageNum = 1
+    pageNum = 1,
+    filterSearch = debouncedSearch,
+    filterCategory = categoryFilter,
+    filterMethod = methodFilter
   ) => {
     try {
       if (pageNum === 1) setIsRefreshing(true);
       else setIsLoadingMore(true);
 
-      let url = `/api/transactions?type=${filterType}&page=${pageNum}&limit=20`;
+      const qs = buildFilterParams(
+        filterType,
+        filterMonth,
+        filterYear,
+        filterSearch,
+        filterCategory,
+        filterMethod,
+        pageNum,
+        20
+      );
 
-      if (filterMonth) {
-        url += `&month=${filterMonth}`;
-      }
-      if (filterYear) {
-        url += `&year=${filterYear}`;
-      }
-
-      const res = await axios.get(url, { withCredentials: true });
+      const res = await axios.get(`/api/transactions?${qs}`, { withCredentials: true });
       if (pageNum === 1) {
         setTransactions(res.data.data);
       } else {
@@ -117,15 +205,73 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPage(1);
-    fetchTransactions(type, month, year, 1);
+    fetchTransactions(type, month, year, 1, debouncedSearch, categoryFilter, methodFilter);
     fetchSummary(month, year);
-  }, [type, month, year, refreshKey]);
+  }, [type, month, year, debouncedSearch, categoryFilter, methodFilter, refreshKey]);
 
   const loadMore = () => {
     if (!isLoadingMore && hasMore) {
       const nextPage = page + 1;
       setPage(nextPage);
-      fetchTransactions(type, month, year, nextPage);
+      fetchTransactions(type, month, year, nextPage, debouncedSearch, categoryFilter, methodFilter);
+    }
+  };
+
+  const handleExportCSV = async () => {
+    try {
+      setIsExporting(true);
+      const qs = buildFilterParams(
+        type,
+        month,
+        year,
+        debouncedSearch,
+        categoryFilter,
+        methodFilter,
+        1,
+        1000
+      );
+      const res = await axios.get(`/api/transactions?${qs}`, { withCredentials: true });
+      const rows: Transaction[] = res.data?.data || [];
+      if (rows.length === 0) {
+        toast.error("No transactions to export for the current filters.");
+        return;
+      }
+
+      const escapeCSV = (val: unknown) => {
+        const str = String(val ?? "");
+        return `"${str.replace(/"/g, '""')}"`;
+      };
+
+      const header = ["Date", "Time", "Type", "Category", "Method", "Amount (BDT)", "Note"];
+      const csvLines = [
+        header.join(","),
+        ...rows.map((r) =>
+          [
+            escapeCSV(r.date),
+            escapeCSV(r.time),
+            escapeCSV(r.transactionType),
+            escapeCSV(r.category),
+            escapeCSV(r.method),
+            r.amount,
+            escapeCSV(r.note),
+          ].join(",")
+        ),
+      ];
+
+      const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `kashly-transactions-${new Date().toISOString().split("T")[0]}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast.success(`Exported ${rows.length} transactions`);
+    } catch {
+      toast.error("Failed to export CSV");
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -158,9 +304,9 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
 
       if (res.data.success) {
         toast.success("Transaction deleted successfully");
-
+        setPage(1);
         onRefresh();
-        fetchTransactions(type, month, year);
+        fetchTransactions(type, month, year, 1, debouncedSearch, categoryFilter, methodFilter);
       }
     } catch (error: any) {
       toast.error(error?.response?.data?.message || "Failed to delete transaction");
@@ -322,15 +468,107 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             {/* ACTION BUTTONS */}
             <div className="flex items-center gap-2">
               <button
-                onClick={() => fetchTransactions(type, month, year)}
+                type="button"
+                onClick={handleExportCSV}
+                disabled={isExporting}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50"
+                title="Export filtered transactions as CSV"
+              >
+                <FiDownload size={14} className="text-[#BDFE00]" />
+                <span>{isExporting ? "Exporting..." : "CSV"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setPage(1);
+                  fetchTransactions(type, month, year, 1, debouncedSearch, categoryFilter, methodFilter);
+                }}
                 disabled={isRefreshing}
                 className="p-2.5 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50"
                 title="Refresh Transactions"
               >
                 <FiRefreshCw className={isRefreshing ? "animate-spin" : ""} size={16} />
               </button>
-
             </div>
+          </div>
+        </div>
+
+        {/* SEARCH, CATEGORY & PAYMENT METHOD BAR */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="relative sm:col-span-2">
+            <FiSearch
+              size={15}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+            />
+            <input
+              type="text"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              placeholder="Search note, category, method, or amount..."
+              className="w-full rounded-xl border border-white/10 bg-white/5 pl-10 pr-9 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#BDFE00]/60 transition-colors"
+            />
+            {searchInput && (
+              <button
+                type="button"
+                onClick={() => setSearchInput("")}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+              >
+                <FiX size={14} />
+              </button>
+            )}
+          </div>
+
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            aria-label="Filter by category"
+            className="px-3 py-2.5 text-xs font-semibold rounded-xl border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+          >
+            <option value="all" className="bg-[#0B0F17] text-white">
+              All Categories
+            </option>
+            {ALL_CATEGORIES.map((cat) => (
+              <option key={cat} value={cat} className="bg-[#0B0F17] text-white">
+                {cat}
+              </option>
+            ))}
+          </select>
+
+          <div className="flex items-center gap-2">
+            <select
+              value={methodFilter}
+              onChange={(e) => setMethodFilter(e.target.value)}
+              aria-label="Filter by payment method"
+              className="flex-1 px-3 py-2.5 text-xs font-semibold rounded-xl border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+            >
+              <option value="all" className="bg-[#0B0F17] text-white">
+                All Methods
+              </option>
+              {PAYMENT_METHODS.map((m) => (
+                <option key={m} value={m} className="bg-[#0B0F17] text-white">
+                  {m}
+                </option>
+              ))}
+            </select>
+
+            {(searchInput || categoryFilter !== "all" || methodFilter !== "all" || type !== "all" || month) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchInput("");
+                  setDebouncedSearch("");
+                  setCategoryFilter("all");
+                  setMethodFilter("all");
+                  setType("all");
+                  setMonth("");
+                }}
+                className="px-3 py-2.5 text-xs font-semibold rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition-colors cursor-pointer shrink-0"
+              >
+                Reset
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -504,8 +742,9 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             setIsEditModalOpen(false);
             setEditingTransactionId(null);
             setSelectedTransaction(null);
+            setPage(1);
             onRefresh();
-            fetchTransactions(type, month, year);
+            fetchTransactions(type, month, year, 1, debouncedSearch, categoryFilter, methodFilter);
           }}
         />
       )}

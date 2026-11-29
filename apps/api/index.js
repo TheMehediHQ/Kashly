@@ -4,6 +4,9 @@ const dotenv = require("dotenv");
 dotenv.config({
   path: path.resolve(__dirname, "../../.env"),
 });
+dotenv.config({
+  path: path.resolve(__dirname, ".env"),
+});
 const express = require("express");
 const app = express();
 app.set("trust proxy", 1);
@@ -28,9 +31,120 @@ app.use(
   }),
 );
 
-// AI Chatbot route
-const chatRoutes = require("./routes/chat.routes");
-app.use("/api", chatRoutes);
+const createChatRoutes = require("./routes/chat.routes");
+
+const resolveClerkAppUser = async (token) => {
+  const payload = await verifyClerkToken(token, {
+    secretKey: process.env.CLERK_SECRET_KEY,
+  });
+
+  const My_Finance_db = client.db("My_Finance");
+  let appUser = await My_Finance_db
+    .collection("usersData")
+    .findOne({ clerkId: payload.sub });
+
+  // If found by clerkId but user has no real data, check for old user with same email to merge
+  if (appUser && !appUser.credits && appUser.credits !== 0) {
+    const { createClerkClient } = require("@clerk/backend");
+    const clerkClient = createClerkClient({
+      secretKey: process.env.CLERK_SECRET_KEY,
+    });
+    const clerkUser = await clerkClient.users.getUser(payload.sub);
+    const email = clerkUser.emailAddresses?.[0]?.emailAddress;
+
+    const oldUser = await My_Finance_db
+      .collection("usersData")
+      .findOne({ email, clerkId: { $exists: false } });
+
+    if (oldUser) {
+      await My_Finance_db.collection("transactions").updateMany(
+        { userId: oldUser._id.toString() },
+        { $set: { userId: appUser._id.toString() } }
+      );
+      await My_Finance_db.collection("budgets").updateMany(
+        { userId: oldUser._id.toString() },
+        { $set: { userId: appUser._id.toString() } }
+      );
+      await My_Finance_db.collection("usersData").updateOne(
+        { _id: appUser._id },
+        {
+          $set: {
+            credits: oldUser.credits || 1000,
+            role: oldUser.role || "user",
+            isTransactionAllowed: oldUser.isTransactionAllowed ?? true,
+            fullName: oldUser.fullName || appUser.fullName,
+            photoURL: oldUser.photoURL || appUser.photoURL,
+          },
+        }
+      );
+      await My_Finance_db.collection("usersData").deleteOne({ _id: oldUser._id });
+      appUser = await My_Finance_db
+        .collection("usersData")
+        .findOne({ _id: appUser._id });
+    }
+  }
+
+  // If not found by clerkId, try linking by email to existing user
+  if (!appUser) {
+    const { createClerkClient } = require("@clerk/backend");
+    const clerkClient = createClerkClient({
+      secretKey: process.env.CLERK_SECRET_KEY,
+    });
+    const clerkUser = await clerkClient.users.getUser(payload.sub);
+    const email = clerkUser.emailAddresses?.[0]?.emailAddress;
+
+    const existingUser = await My_Finance_db
+      .collection("usersData")
+      .findOne({ email });
+
+    if (existingUser) {
+      await My_Finance_db.collection("usersData").updateOne(
+        { _id: existingUser._id },
+        {
+          $set: {
+            clerkId: payload.sub,
+            isVerified: true,
+            ...(clerkUser.imageUrl && { photoURL: clerkUser.imageUrl }),
+          },
+        }
+      );
+      appUser = await My_Finance_db
+        .collection("usersData")
+        .findOne({ _id: existingUser._id });
+    } else {
+      const fullName =
+        [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") ||
+        email;
+
+      const result = await My_Finance_db.collection("usersData").insertOne({
+        clerkId: payload.sub,
+        fullName,
+        email,
+        role: "user",
+        isVerified: true,
+        isTransactionAllowed: true,
+        credits: 1000,
+        photoURL: clerkUser.imageUrl || "",
+        createdAt: new Date(),
+      });
+
+      await My_Finance_db.collection("notifications").insertOne({
+        userId: result.insertedId.toString(),
+        type: "success",
+        title: "Welcome to Kashly! 🎉",
+        message: "Your account is ready. You have 1000 credits to start tracking your finances. Enjoy!",
+        read: false,
+        createdAt: new Date(),
+      });
+
+      appUser = await My_Finance_db
+        .collection("usersData")
+        .findOne({ _id: result.insertedId });
+    }
+  }
+
+  return { payload, appUser };
+};
 
 const verifyToken = async (req, res, next) => {
   let token = req.headers.authorization?.replace("Bearer ", "");
@@ -46,128 +160,34 @@ const verifyToken = async (req, res, next) => {
   }
 
   try {
-    const payload = await verifyClerkToken(token, {
-      secretKey: process.env.CLERK_SECRET_KEY,
-    });
+    const { payload, appUser } = await resolveClerkAppUser(token);
     req.auth = { userId: payload.sub };
-
-    const My_Finance_db = client.db("My_Finance");
-    let appUser = await My_Finance_db
-      .collection("usersData")
-      .findOne({ clerkId: payload.sub });
-
-    // If found by clerkId but user has no real data, check for old user with same email to merge
-    if (appUser && !appUser.credits && appUser.credits !== 0) {
-      const { createClerkClient } = require("@clerk/backend");
-      const clerkClient = createClerkClient({
-        secretKey: process.env.CLERK_SECRET_KEY,
-      });
-      const clerkUser = await clerkClient.users.getUser(payload.sub);
-      const email = clerkUser.emailAddresses?.[0]?.emailAddress;
-
-      const oldUser = await My_Finance_db
-        .collection("usersData")
-        .findOne({ email, clerkId: { $exists: false } });
-
-      if (oldUser) {
-        // Move transactions and budgets from old user to clerk-linked user
-        await My_Finance_db.collection("transactions").updateMany(
-          { userId: oldUser._id.toString() },
-          { $set: { userId: appUser._id.toString() } }
-        );
-        await My_Finance_db.collection("budgets").updateMany(
-          { userId: oldUser._id.toString() },
-          { $set: { userId: appUser._id.toString() } }
-        );
-        // Copy over credits and settings from old user
-        await My_Finance_db.collection("usersData").updateOne(
-          { _id: appUser._id },
-          {
-            $set: {
-              credits: oldUser.credits || 1000,
-              role: oldUser.role || "user",
-              isTransactionAllowed: oldUser.isTransactionAllowed ?? true,
-              fullName: oldUser.fullName || appUser.fullName,
-              photoURL: oldUser.photoURL || appUser.photoURL,
-            },
-          }
-        );
-        // Remove the old duplicate user
-        await My_Finance_db.collection("usersData").deleteOne({ _id: oldUser._id });
-        // Re-fetch
-        appUser = await My_Finance_db
-          .collection("usersData")
-          .findOne({ _id: appUser._id });
-      }
-    }
-
-    // If not found by clerkId, try linking by email to existing user
-    if (!appUser) {
-      const { createClerkClient } = require("@clerk/backend");
-      const clerkClient = createClerkClient({
-        secretKey: process.env.CLERK_SECRET_KEY,
-      });
-      const clerkUser = await clerkClient.users.getUser(payload.sub);
-      const email = clerkUser.emailAddresses?.[0]?.emailAddress;
-
-      // Check if an existing user with this email exists (old auth system)
-      const existingUser = await My_Finance_db
-        .collection("usersData")
-        .findOne({ email });
-
-      if (existingUser) {
-        // Link Clerk account to existing MongoDB user
-        await My_Finance_db.collection("usersData").updateOne(
-          { _id: existingUser._id },
-          {
-            $set: {
-              clerkId: payload.sub,
-              isVerified: true,
-              ...(clerkUser.imageUrl && { photoURL: clerkUser.imageUrl }),
-            },
-          }
-        );
-        appUser = await My_Finance_db
-          .collection("usersData")
-          .findOne({ _id: existingUser._id });
-      } else {
-        // No existing user — create new one
-        const fullName =
-          [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") ||
-          email;
-
-        const result = await My_Finance_db.collection("usersData").insertOne({
-          clerkId: payload.sub,
-          fullName,
-          email,
-          role: "user",
-          isVerified: true,
-          isTransactionAllowed: true,
-          credits: 1000,
-          photoURL: clerkUser.imageUrl || "",
-          createdAt: new Date(),
-        });
-
-        await My_Finance_db.collection("notifications").insertOne({
-          userId: result.insertedId.toString(),
-          type: "success",
-          title: "Welcome to Kashly! 🎉",
-          message: "Your account is ready. You have 1000 credits to start tracking your finances. Enjoy!",
-          read: false,
-          createdAt: new Date(),
-        });
-
-        appUser = await My_Finance_db
-          .collection("usersData")
-          .findOne({ _id: result.insertedId });
-      }
-    }
-
     req.user = { id: appUser._id.toString(), ...appUser };
     next();
   } catch (error) {
     return res.status(401).json({ message: "Invalid or expired token" });
   }
+};
+
+const optionalVerifyToken = async (req, res, next) => {
+  let token = req.headers.authorization?.replace("Bearer ", "");
+  if (!token) {
+    token = req.cookies?.__session;
+  }
+
+  if (!token) {
+    req.user = null;
+    return next();
+  }
+
+  try {
+    const { payload, appUser } = await resolveClerkAppUser(token);
+    req.auth = { userId: payload.sub };
+    req.user = { id: appUser._id.toString(), ...appUser };
+  } catch {
+    req.user = null;
+  }
+  return next();
 };
 
 const uri = process.env.MONGODB_URI;
@@ -380,6 +400,55 @@ async function run() {
       }
     });
 
+    // Delete current user account & all associated data (Play Store compliant)
+    app.delete("/api/account", verifyToken, async (req, res) => {
+      try {
+        const userId = req.user.id;
+        const clerkId = req.auth?.userId;
+        const { confirmation } = req.body || {};
+
+        if (confirmation !== "DELETE") {
+          return res.status(400).json({
+            success: false,
+            message: 'Please send { "confirmation": "DELETE" } to permanently delete your account.',
+          });
+        }
+
+        await Promise.all([
+          transactionsCollection.deleteMany({ userId }),
+          budgetsCollection.deleteMany({ userId }),
+          incomeGoalsCollection.deleteMany({ userId }),
+          notificationsCollection.deleteMany({ userId }),
+          usersCollection.deleteOne({ _id: new ObjectId(userId) }),
+        ]);
+
+        if (clerkId && process.env.CLERK_SECRET_KEY) {
+          try {
+            const { createClerkClient } = require("@clerk/backend");
+            const clerkClient = createClerkClient({
+              secretKey: process.env.CLERK_SECRET_KEY,
+            });
+            await clerkClient.users.deleteUser(clerkId);
+          } catch (clerkErr) {
+            // If user was already deleted in Clerk, continue cleanly
+            console.warn("Clerk user delete warning:", clerkErr?.message || clerkErr);
+          }
+        }
+
+        return res.json({
+          success: true,
+          message: "Your account and all associated financial data have been permanently deleted.",
+        });
+      } catch (error) {
+        console.error("Account deletion error:", error);
+        return res.status(500).json({
+          success: false,
+          message: "Failed to delete account",
+          error: error.message,
+        });
+      }
+    });
+
     app.get("/api/summary", verifyToken, async (req, res) => {
       try {
         const userId = req.user.id;
@@ -402,7 +471,7 @@ async function run() {
           // Default: current month
           const now = new Date();
           const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-          const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+          const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
           
           // Match createdAt date range for current month
           dateMatch = {
@@ -530,10 +599,170 @@ async function run() {
       }
     });
 
+    // Analytics endpoint (used by Web Dashboard & Mobile App charts)
+    const getAnalyticsForUser = async (userId, monthParam, yearParam, trendMonths = 6) => {
+      const now = new Date();
+      const targetMonth = Number(monthParam) || now.getMonth() + 1;
+      const targetYear = Number(yearParam) || now.getFullYear();
+      const monthCount = Math.min(Math.max(Number(trendMonths) || 6, 1), 12);
+
+      const monthPrefix = `${targetYear}-${String(targetMonth).padStart(2, "0")}-`;
+      const monthDateRegex = new RegExp(`^${monthPrefix}`);
+
+      const [categoryRows, methodRows, monthTotalsRows] = await Promise.all([
+        transactionsCollection
+          .aggregate([
+            {
+              $match: {
+                userId,
+                transactionType: "expense",
+                date: { $regex: monthDateRegex },
+              },
+            },
+            {
+              $group: {
+                _id: "$category",
+                amount: { $sum: "$amount" },
+                count: { $sum: 1 },
+              },
+            },
+            { $sort: { amount: -1 } },
+          ])
+          .toArray(),
+        transactionsCollection
+          .aggregate([
+            {
+              $match: {
+                userId,
+                transactionType: "expense",
+                date: { $regex: monthDateRegex },
+              },
+            },
+            {
+              $group: {
+                _id: "$method",
+                amount: { $sum: "$amount" },
+                count: { $sum: 1 },
+              },
+            },
+            { $sort: { amount: -1 } },
+          ])
+          .toArray(),
+        transactionsCollection
+          .aggregate([
+            {
+              $match: {
+                userId,
+                date: { $regex: monthDateRegex },
+              },
+            },
+            {
+              $group: {
+                _id: "$transactionType",
+                total: { $sum: "$amount" },
+              },
+            },
+          ])
+          .toArray(),
+      ]);
+
+      const income = monthTotalsRows.find((r) => r._id === "income")?.total || 0;
+      const expense = monthTotalsRows.find((r) => r._id === "expense")?.total || 0;
+      const net = income - expense;
+      const savingsRate = income > 0 ? Math.round(((income - expense) / income) * 100) : 0;
+
+      const categoryBreakdown = categoryRows.map((row) => ({
+        category: row._id || "Miscellaneous",
+        amount: row.amount,
+        count: row.count,
+        percentage: expense > 0 ? Number(((row.amount / expense) * 100).toFixed(1)) : 0,
+      }));
+
+      const paymentMethods = methodRows.map((row) => ({
+        method: row._id || "Cash",
+        amount: row.amount,
+        count: row.count,
+      }));
+
+      // Build chronological monthly trend ending at targetMonth/targetYear
+      const trendSlots = [];
+      for (let i = monthCount - 1; i >= 0; i--) {
+        const d = new Date(targetYear, targetMonth - 1 - i, 1);
+        const y = d.getFullYear();
+        const m = d.getMonth() + 1;
+        trendSlots.push({
+          year: y,
+          month: m,
+          key: `${y}-${String(m).padStart(2, "0")}`,
+          label: d.toLocaleString("en-US", { month: "short" }),
+        });
+      }
+
+      const trendRegex = new RegExp(`^(${trendSlots.map((s) => s.key).join("|")})-`);
+      const trendAgg = await transactionsCollection
+        .aggregate([
+          {
+            $match: {
+              userId,
+              date: { $regex: trendRegex },
+            },
+          },
+          {
+            $group: {
+              _id: {
+                ym: { $substrBytes: ["$date", 0, 7] },
+                type: "$transactionType",
+              },
+              total: { $sum: "$amount" },
+            },
+          },
+        ])
+        .toArray();
+
+      const trendMap = {};
+      for (const row of trendAgg) {
+        const ym = row._id?.ym;
+        const t = row._id?.type;
+        if (!ym || !t) continue;
+        if (!trendMap[ym]) trendMap[ym] = { income: 0, expense: 0 };
+        trendMap[ym][t] = row.total;
+      }
+
+      const monthlyTrend = trendSlots.map((slot) => ({
+        year: slot.year,
+        month: slot.month,
+        label: slot.label,
+        income: trendMap[slot.key]?.income || 0,
+        expense: trendMap[slot.key]?.expense || 0,
+      }));
+
+      return {
+        period: { month: targetMonth, year: targetYear },
+        totals: { income, expense, net, savingsRate },
+        categoryBreakdown,
+        paymentMethods,
+        monthlyTrend,
+      };
+    };
+
+    app.get("/api/analytics", verifyToken, async (req, res) => {
+      try {
+        const userId = req.user.id;
+        const { month, year, months } = req.query;
+        const data = await getAnalyticsForUser(userId, month, year, months);
+        return res.json({ success: true, data });
+      } catch (error) {
+        return res.status(500).json({
+          success: false,
+          message: error.message,
+        });
+      }
+    });
+
     app.get("/api/transactions", verifyToken, async (req, res) => {
       try {
         const userId = req.user.id;
-        const { type, month, year } = req.query;
+        const { type, month, year, search, category, method } = req.query;
 
         const allowedTypes = ["income", "expense"];
         if (type && type !== "all" && !allowedTypes.includes(type)) {
@@ -547,6 +776,14 @@ async function run() {
 
         if (type && type !== "all") {
           query.transactionType = type;
+        }
+
+        if (category && category !== "all") {
+          query.category = category;
+        }
+
+        if (method && method !== "all") {
+          query.method = method;
         }
 
         // Add month/year filtering based on date field (YYYY-MM-DD format)
@@ -566,6 +803,23 @@ async function run() {
             `^${currentYear}-${String(month).padStart(2, "0")}-`
           );
           query.date = { $regex: regex };
+        }
+
+        // Search across category, note, method, and numeric amount
+        if (search && typeof search === "string" && search.trim()) {
+          const trimmed = search.trim();
+          const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const searchRegex = new RegExp(escaped, "i");
+          const orConditions = [
+            { category: { $regex: searchRegex } },
+            { note: { $regex: searchRegex } },
+            { method: { $regex: searchRegex } },
+          ];
+          const numericQuery = Number(trimmed);
+          if (Number.isFinite(numericQuery) && numericQuery > 0) {
+            orConditions.push({ amount: numericQuery });
+          }
+          query.$or = orConditions;
         }
 
         const pageNum = parseInt(req.query.page) || 1;
@@ -615,212 +869,311 @@ async function run() {
       }
     });
 
-    app.post("/api/transactions", verifyToken, async (req, res) => {
-      try {
-        const userId = req.user.id;
+    const createTransactionForUser = async (userId, payload) => {
+      const {
+        amount,
+        category,
+        method,
+        date,
+        time,
+        note,
+        attachment,
+        transactionType,
+      } = payload;
 
-        const {
-          amount,
-          category,
-          method,
-          date,
-          time,
-          note,
-          attachment,
-          transactionType,
-        } = req.body;
+      const numericAmount = Number(amount);
+      if (!Number.isFinite(numericAmount) || numericAmount <= 0 || !transactionType) {
+        return {
+          success: false,
+          status: 400,
+          code: "INVALID_INPUT",
+          message: "Valid positive amount and transactionType are required",
+        };
+      }
 
-        if (!amount || !transactionType) {
-          return res.status(400).json({
-            success: false,
-            message: "Amount and transactionType are required",
-          });
-        }
+      const allowedTypes = ["income", "expense"];
+      if (!allowedTypes.includes(transactionType)) {
+        return {
+          success: false,
+          status: 400,
+          code: "INVALID_TYPE",
+          message: "Invalid transaction type",
+        };
+      }
 
-        const allowedTypes = ["income", "expense"];
-        if (!allowedTypes.includes(transactionType)) {
-          return res.status(400).json({
-            success: false,
-            message: "Invalid transaction type",
-          });
-        }
+      const user = await usersCollection.findOne({
+        _id: new ObjectId(userId),
+      });
 
-        const user = await usersCollection.findOne({
-          _id: new ObjectId(userId),
+      if (!user) {
+        return {
+          success: false,
+          status: 404,
+          code: "USER_NOT_FOUND",
+          message: "User not found",
+        };
+      }
+
+      if (!user.isTransactionAllowed) {
+        return {
+          success: false,
+          status: 403,
+          code: "TRANSACTION_DISABLED",
+          message: "Transaction is disabled for your account.",
+        };
+      }
+
+      if (user.credits < 1) {
+        return {
+          success: false,
+          status: 403,
+          code: "NO_CREDITS",
+          message:
+            "No credits left. Please contact admin to add more credits to your account.",
+        };
+      }
+
+      const txDate =
+        date || new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString().split("T")[0];
+      const txTime =
+        time ||
+        new Date().toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
+          timeZone: "Asia/Dhaka",
         });
 
-        if (!user) {
-          return res.status(404).json({
-            success: false,
-            message: "User not found",
-          });
-        }
+      const newTransaction = {
+        userId,
+        amount: numericAmount,
+        category: category || "Others",
+        method: method || "Cash",
+        date: txDate,
+        time: txTime,
+        note: note || "",
+        attachment,
+        transactionType,
+        createdAt: new Date(),
+      };
 
-        if (!user.isTransactionAllowed) {
-          return res.status(403).json({
-            success: false,
-            message: "Transaction is disabled for your account.",
-          });
-        }
+      const result = await transactionsCollection.insertOne(newTransaction);
 
-        if (user.credits < 1) {
-          return res.status(403).json({
-            success: false,
-            message:
-              "No credits left. Please contact admin to add more credits to your account.",
-          });
-        }
-
-        const newTransaction = {
-          userId: userId,
-          amount: Number(amount),
-          category: category || "Others",
-          method: method || "Cash",
-          date,
-          time,
-          note,
-          attachment,
-          transactionType,
-          createdAt: new Date(),
+      if (!result.insertedId) {
+        return {
+          success: false,
+          status: 500,
+          code: "INSERT_FAILED",
+          message: "Failed to add transaction",
         };
+      }
 
-        const result = await transactionsCollection.insertOne(newTransaction);
+      const updateResult = await usersCollection.findOneAndUpdate(
+        { _id: new ObjectId(userId) },
+        { $inc: { credits: -1 } },
+        { returnDocument: "after" }
+      );
 
-        if (result.insertedId) {
-          const updateResult = await usersCollection.findOneAndUpdate(
-            { _id: new ObjectId(userId) },
-            { $inc: { credits: -1 } },
-            { returnDocument: "after" }
-          );
+      const newCredits = updateResult?.credits ?? 0;
+      let budgetAlert = null;
 
-          const newCredits = updateResult?.credits ?? 0;
+      // Notify when credits running low
+      if (newCredits === 50) {
+        await createNotification(
+          userId,
+          "warning",
+          "Credits Running Low",
+          `You have only ${newCredits} credits left. Contact admin to recharge.`
+        );
+      } else if (newCredits === 10) {
+        await createNotification(
+          userId,
+          "critical",
+          "Credits Almost Empty",
+          `Only ${newCredits} credits remaining! Contact admin immediately.`
+        );
+      }
 
-          // Notify when credits running low
-          if (newCredits === 50) {
-            await createNotification(
-              userId,
-              "warning",
-              "Credits Running Low",
-              `You have only ${newCredits} credits left. Contact admin to recharge.`
-            );
-          } else if (newCredits === 10) {
+      // Budget exceed check for expenses
+      if (transactionType === "expense") {
+        const now = new Date();
+        const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(txDate) ? txDate.split("-") : null;
+        const month = parsedDate ? Number(parsedDate[1]) : now.getMonth() + 1;
+        const year = parsedDate ? Number(parsedDate[0]) : now.getFullYear();
+        const dateRegex = new RegExp(`^${year}-${String(month).padStart(2, "0")}-`);
+
+        const budget = await budgetsCollection.findOne({
+          userId,
+          category: newTransaction.category,
+          month,
+          year,
+        });
+
+        if (budget) {
+          const spent = await transactionsCollection
+            .aggregate([
+              {
+                $match: {
+                  userId,
+                  transactionType: "expense",
+                  category: newTransaction.category,
+                  date: { $regex: dateRegex },
+                },
+              },
+              { $group: { _id: null, total: { $sum: "$amount" } } },
+            ])
+            .toArray();
+
+          const totalSpent = spent[0]?.total || 0;
+
+          if (totalSpent > budget.limit) {
+            budgetAlert = `Exceeded "${newTransaction.category}" budget (৳${totalSpent} / ৳${budget.limit})`;
             await createNotification(
               userId,
               "critical",
-              "Credits Almost Empty",
-              `Only ${newCredits} credits remaining! Contact admin immediately.`
+              "Budget Exceeded! 🚨",
+              `You've exceeded your "${newTransaction.category}" budget. Spent: ৳${totalSpent} / Limit: ৳${budget.limit}`
             );
-          }
-
-          // Budget exceed check for expenses
-          if (transactionType === "expense") {
-            const now = new Date();
-            const month = now.getMonth() + 1;
-            const year = now.getFullYear();
-            const dateRegex = new RegExp(
-              `^${year}-${String(month).padStart(2, "0")}-`
-            );
-
-            const budget = await budgetsCollection.findOne({
+          } else if (totalSpent >= budget.limit * 0.8) {
+            budgetAlert = `Used 80%+ of "${newTransaction.category}" budget (৳${totalSpent} / ৳${budget.limit})`;
+            await createNotification(
               userId,
-              category: category || "Others",
-              month,
-              year,
-            });
-
-            if (budget) {
-              const spent = await transactionsCollection
-                .aggregate([
-                  {
-                    $match: {
-                      userId,
-                      transactionType: "expense",
-                      category: category || "Others",
-                      date: { $regex: dateRegex },
-                    },
-                  },
-                  { $group: { _id: null, total: { $sum: "$amount" } } },
-                ])
-                .toArray();
-
-              const totalSpent = spent[0]?.total || 0;
-
-              if (totalSpent > budget.limit) {
-                await createNotification(
-                  userId,
-                  "critical",
-                  "Budget Exceeded! 🚨",
-                  `You've exceeded your "${category || "Others"}" budget. Spent: ৳${totalSpent} / Limit: ৳${budget.limit}`
-                );
-              } else if (totalSpent >= budget.limit * 0.8) {
-                await createNotification(
-                  userId,
-                  "warning",
-                  "Budget Warning ⚠️",
-                  `You've used 80%+ of "${category || "Others"}" budget. Spent: ৳${totalSpent} / Limit: ৳${budget.limit}`
-                );
-              }
-            }
-          }
-
-          // Check income goal achievement for income transactions
-          if (transactionType === "income") {
-            const now = new Date();
-            const currentMonth = now.getMonth() + 1;
-            const currentYear = now.getFullYear();
-            const dateRegex = new RegExp(
-              `^${currentYear}-${String(currentMonth).padStart(2, "0")}-`
+              "warning",
+              "Budget Warning ⚠️",
+              `You've used 80%+ of "${newTransaction.category}" budget. Spent: ৳${totalSpent} / Limit: ৳${budget.limit}`
             );
-
-            const incomeGoal = await incomeGoalsCollection.findOne({
-              userId,
-              month: currentMonth,
-              year: currentYear,
-            });
-
-            if (incomeGoal) {
-              const totalEarned = await transactionsCollection
-                .aggregate([
-                  {
-                    $match: {
-                      userId,
-                      transactionType: "income",
-                      date: { $regex: dateRegex },
-                    },
-                  },
-                  { $group: { _id: null, total: { $sum: "$amount" } } },
-                ])
-                .toArray();
-
-              const earned = totalEarned[0]?.total || 0;
-
-              if (earned >= incomeGoal.goalAmount) {
-                await createNotification(
-                  userId,
-                  "success",
-                  "Income Goal Achieved! 🎉",
-                  `Congratulations! You've reached your income goal of ৳${incomeGoal.goalAmount}. Earned: ৳${earned}`
-                );
-              } else if (earned >= incomeGoal.goalAmount * 0.8) {
-                await createNotification(
-                  userId,
-                  "info",
-                  "Almost There! 💪",
-                  `You've earned 80%+ of your income goal. Earned: ৳${earned} / Goal: ৳${incomeGoal.goalAmount}`
-                );
-              }
-            }
           }
+        }
+      }
 
-          return res.status(201).json({
-            success: true,
-            message: "Transaction added successfully.",
+      // Check income goal achievement for income transactions
+      if (transactionType === "income") {
+        const now = new Date();
+        const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(txDate) ? txDate.split("-") : null;
+        const currentMonth = parsedDate ? Number(parsedDate[1]) : now.getMonth() + 1;
+        const currentYear = parsedDate ? Number(parsedDate[0]) : now.getFullYear();
+        const dateRegex = new RegExp(
+          `^${currentYear}-${String(currentMonth).padStart(2, "0")}-`
+        );
+
+        const incomeGoal = await incomeGoalsCollection.findOne({
+          userId,
+          month: currentMonth,
+          year: currentYear,
+        });
+
+        if (incomeGoal) {
+          const totalEarned = await transactionsCollection
+            .aggregate([
+              {
+                $match: {
+                  userId,
+                  transactionType: "income",
+                  date: { $regex: dateRegex },
+                },
+              },
+              { $group: { _id: null, total: { $sum: "$amount" } } },
+            ])
+            .toArray();
+
+          const earned = totalEarned[0]?.total || 0;
+
+          if (earned >= incomeGoal.goalAmount) {
+            await createNotification(
+              userId,
+              "success",
+              "Income Goal Achieved! 🎉",
+              `Congratulations! You've reached your income goal of ৳${incomeGoal.goalAmount}. Earned: ৳${earned}`
+            );
+          } else if (earned >= incomeGoal.goalAmount * 0.8) {
+            await createNotification(
+              userId,
+              "info",
+              "Almost There! 💪",
+              `You've earned 80%+ of your income goal. Earned: ৳${earned} / Goal: ৳${incomeGoal.goalAmount}`
+            );
+          }
+        }
+      }
+
+      return {
+        success: true,
+        status: 201,
+        transaction: { _id: result.insertedId.toString(), ...newTransaction },
+        remainingCredits: newCredits,
+        budgetAlert,
+      };
+    };
+
+    const getFinancialSummaryForUser = async (userId, monthParam, yearParam) => {
+      const [balanceAgg, analytics, userDoc] = await Promise.all([
+        transactionsCollection
+          .aggregate([
+            { $match: { userId } },
+            {
+              $group: {
+                _id: null,
+                income: {
+                  $sum: { $cond: [{ $eq: ["$transactionType", "income"] }, "$amount", 0] },
+                },
+                expense: {
+                  $sum: { $cond: [{ $eq: ["$transactionType", "expense"] }, "$amount", 0] },
+                },
+              },
+            },
+          ])
+          .toArray(),
+        getAnalyticsForUser(userId, monthParam, yearParam, 3),
+        usersCollection.findOne({ _id: new ObjectId(userId) }, { projection: { credits: 1 } }),
+      ]);
+
+      const totalBalance = (balanceAgg[0]?.income || 0) - (balanceAgg[0]?.expense || 0);
+      const budgets = await budgetsCollection
+        .find({
+          userId,
+          month: analytics.period.month,
+          year: analytics.period.year,
+        })
+        .toArray();
+
+      return {
+        totalBalance,
+        credits: userDoc?.credits ?? 0,
+        period: analytics.period,
+        monthlyTotals: analytics.totals,
+        topExpenseCategories: analytics.categoryBreakdown.slice(0, 5),
+        budgets: budgets.map((b) => ({
+          category: b.category,
+          limit: b.limit,
+        })),
+      };
+    };
+
+    // AI Chatbot route (supports guest Q&A + authenticated transaction saving & insights)
+    app.use(
+      "/api",
+      createChatRoutes(optionalVerifyToken, {
+        createTransactionForUser,
+        getFinancialSummaryForUser,
+      })
+    );
+
+    app.post("/api/transactions", verifyToken, async (req, res) => {
+      try {
+        const result = await createTransactionForUser(req.user.id, req.body);
+
+        if (!result.success) {
+          return res.status(result.status || 400).json({
+            success: false,
+            message: result.message,
           });
         }
 
-        return res.status(500).json({
-          success: false,
-          message: "Failed to add transaction",
+        return res.status(201).json({
+          success: true,
+          message: "Transaction added successfully.",
+          data: result.transaction,
+          remainingCredits: result.remainingCredits,
         });
       } catch (error) {
         return res.status(500).json({

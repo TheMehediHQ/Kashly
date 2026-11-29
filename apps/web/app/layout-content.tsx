@@ -18,11 +18,11 @@ export function LayoutContent({
   return (
     <div className="flex flex-col min-h-screen bg-(--background) text-(--foreground) transition-colors duration-300">
       {!isDashboardPage && <Navbar />}
-      <div >
+      <div>
         {children}
       </div>
       {!isDashboardPage && <Footer />}
-      {!isDashboardPage && <ChatWidget />}
+      <ChatWidget />
     </div>
   );
 }

@@ -1,6 +1,11 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useAuth as useClerkAuth } from "@clerk/nextjs";
+import axios from "axios";
+import toast from "react-hot-toast";
 import {
   MessageSquare,
   X,
@@ -11,28 +16,66 @@ import {
   User,
   AlertCircle,
   Loader2,
+  CheckCircle2,
+  Trash2,
+  ArrowUpRight,
+  ArrowDownLeft,
 } from "lucide-react";
+import { useAuth } from "@/app/context/AuthContext";
+import { formatBDT, notifyKashlyDataUpdated } from "@/app/lib/kashlyEvents";
+
+export interface ChatTransactionData {
+  _id?: string;
+  transactionType: "income" | "expense";
+  amount: number;
+  category: string;
+  method: string;
+  date: string;
+  time?: string;
+  note?: string;
+}
+
+export interface ChatAction {
+  type:
+    | "transaction_saved"
+    | "transaction_preview"
+    | "auth_required"
+    | "transaction_error"
+    | "transaction_undone"
+    | "transaction_dismissed";
+  transaction?: ChatTransactionData;
+  remainingCredits?: number;
+  message?: string;
+}
 
 export interface ChatMessage {
   id: string;
   role: "user" | "model" | "assistant";
   content: string;
   timestamp: Date;
+  action?: ChatAction;
 }
 
 const INITIAL_WELCOME_MESSAGE: ChatMessage = {
   id: "welcome-msg",
   role: "model",
   content:
-    "👋 **Hello! I'm your Kashly Financial Assistant.**\n\nI can help you analyze spending, create category budgets, explain financial strategies (like the 50/30/20 rule), or guide you through Kashly features.\n\nHow can I help you take control of your finances today?",
+    "👋 **Hello! I'm Kashly AI.**\n\nYou can ask financial questions **or log transactions naturally** in Bangla, Banglish, or English—for example:\n* *\"আজ চা ৫০ টাকা ক্যাশে খরচ করেছি\"*\n* *\"Got 5000 freelance income via bKash\"*\n* *\"এই মাসে মোট কত খরচ হয়েছে?\"*",
   timestamp: new Date(),
 };
 
-const SUGGESTED_PROMPTS = [
+const GUEST_SUGGESTED_PROMPTS = [
   "💡 How do I set up a budget in Kashly?",
   "📊 Explain the 50/30/20 budgeting rule",
   "💰 How do I reduce my monthly expenses?",
   "💳 What's the best way to build an emergency fund?",
+];
+
+const AUTH_SUGGESTED_PROMPTS = [
+  "☕ আজ চা ৫০ টাকা ক্যাশে খরচ করেছি",
+  "🛒 Paid 1200 for Groceries via bKash",
+  "📊 এই মাসে মোট কত খরচ হয়েছে?",
+  "💵 Got 5000 freelancing income via Bank",
 ];
 
 function MarkdownRenderer({ content }: { content: string }) {
@@ -44,42 +87,51 @@ function MarkdownRenderer({ content }: { content: string }) {
         const trimmed = line.trim();
         if (!trimmed) return <div key={lineIdx} className="h-1.5" />;
 
-        // Horizontal divider
         if (trimmed === "---" || trimmed === "***" || trimmed === "___") {
           return <hr key={lineIdx} className="border-zinc-800 my-2" />;
         }
 
-        // Markdown Headings (###, ##, #)
         if (trimmed.startsWith("#### ")) {
           return (
-            <h5 key={lineIdx} className="text-white font-semibold text-xs tracking-wide uppercase mt-2 mb-1">
+            <h5
+              key={lineIdx}
+              className="text-white font-semibold text-xs tracking-wide uppercase mt-2 mb-1"
+            >
               {formatInline(trimmed.slice(5))}
             </h5>
           );
         }
         if (trimmed.startsWith("### ")) {
           return (
-            <h4 key={lineIdx} className="text-white font-bold text-sm tracking-wide mt-2.5 mb-1 flex items-center gap-1.5">
+            <h4
+              key={lineIdx}
+              className="text-white font-bold text-sm tracking-wide mt-2.5 mb-1 flex items-center gap-1.5"
+            >
               {formatInline(trimmed.slice(4))}
             </h4>
           );
         }
         if (trimmed.startsWith("## ")) {
           return (
-            <h3 key={lineIdx} className="text-white font-bold text-base tracking-wide mt-3 mb-1.5">
+            <h3
+              key={lineIdx}
+              className="text-white font-bold text-base tracking-wide mt-3 mb-1.5"
+            >
               {formatInline(trimmed.slice(3))}
             </h3>
           );
         }
         if (trimmed.startsWith("# ")) {
           return (
-            <h2 key={lineIdx} className="text-[#1FBFD8] font-bold text-base tracking-wide mt-3.5 mb-2">
+            <h2
+              key={lineIdx}
+              className="text-[#1FBFD8] font-bold text-base tracking-wide mt-3.5 mb-2"
+            >
               {formatInline(trimmed.slice(2))}
             </h2>
           );
         }
 
-        // Bullet lists (*, -, •)
         if (trimmed.startsWith("* ") || trimmed.startsWith("- ") || trimmed.startsWith("• ")) {
           const itemText = trimmed.slice(2);
           return (
@@ -90,7 +142,6 @@ function MarkdownRenderer({ content }: { content: string }) {
           );
         }
 
-        // Numbered lists (e.g. 1. Step title)
         const numberedMatch = trimmed.match(/^(\d+)\.\s+(.*)/);
         if (numberedMatch) {
           return (
@@ -105,21 +156,31 @@ function MarkdownRenderer({ content }: { content: string }) {
           );
         }
 
-        // Regular paragraph
-        return <p key={lineIdx} className="text-zinc-300">{formatInline(line)}</p>;
+        return (
+          <p key={lineIdx} className="text-zinc-300">
+            {formatInline(line)}
+          </p>
+        );
       })}
     </div>
   );
 }
 
 function formatInline(text: string): React.ReactNode {
-  const parts = text.split(/(\*\*.*?\*\*|`.*?`)/g);
+  const parts = text.split(/(\*\*.*?\*\*|\*[^*]+\*|`.*?`)/g);
   return parts.map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
         <strong key={index} className="font-semibold text-white">
           {part.slice(2, -2)}
         </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return (
+        <em key={index} className="italic text-zinc-200">
+          {part.slice(1, -1)}
+        </em>
       );
     }
     if (part.startsWith("`") && part.endsWith("`")) {
@@ -137,15 +198,25 @@ function formatInline(text: string): React.ReactNode {
 }
 
 export default function ChatWidget() {
+  const pathname = usePathname();
+  const isDashboard = pathname?.startsWith("/dashboard");
+  const { isSignedIn, getToken } = useClerkAuth();
+  const { user, setUser } = useAuth();
+
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_WELCOME_MESSAGE]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [autoSave, setAutoSave] = useState(true);
+  const [busyActionId, setBusyActionId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [hasUnread, setHasUnread] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const msgCounterRef = useRef(0);
+
+  const apiBase = process.env.NEXT_PUBLIC_API_URL || "";
 
   const scrollToBottom = (behavior: ScrollBehavior = "smooth") => {
     messagesEndRef.current?.scrollIntoView({ behavior });
@@ -154,7 +225,6 @@ export default function ChatWidget() {
   useEffect(() => {
     if (isOpen) {
       scrollToBottom("auto");
-      setHasUnread(false);
       setTimeout(() => textareaRef.current?.focus(), 150);
     }
   }, [isOpen]);
@@ -170,7 +240,6 @@ export default function ChatWidget() {
     }
   }, [inputValue]);
 
-  // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) setIsOpen(false);
@@ -178,6 +247,22 @@ export default function ChatWidget() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
+
+  const getLocalDateString = () => {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  };
+
+  const getLocalTimeString = () => {
+    return new Date().toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+  };
 
   const handleSendMessage = async (textToSend?: string) => {
     const messageText = (textToSend || inputValue).trim();
@@ -187,8 +272,9 @@ export default function ChatWidget() {
     setInputValue("");
     if (textareaRef.current) textareaRef.current.style.height = "auto";
 
+    msgCounterRef.current += 1;
     const userMessage: ChatMessage = {
-      id: `user-${Date.now()}`,
+      id: `user-${msgCounterRef.current}`,
       role: "user",
       content: messageText,
       timestamp: new Date(),
@@ -204,26 +290,73 @@ export default function ChatWidget() {
         content: m.content,
       }));
 
-      const apiEndpoint = process.env.NEXT_PUBLIC_API_URL
-        ? `${process.env.NEXT_PUBLIC_API_URL}/api/chat`
-        : "/api/chat";
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
 
-      const res = await fetch(apiEndpoint, {
+      if (isSignedIn) {
+        try {
+          const token = await getToken();
+          if (token) {
+            headers.Authorization = `Bearer ${token}`;
+          }
+        } catch {
+          // ignore token fetch error
+        }
+      }
+
+      const res = await fetch(`${apiBase}/api/chat`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: messageText, history }),
+        headers,
+        credentials: "include",
+        body: JSON.stringify({
+          message: messageText,
+          history,
+          autoSave,
+          clientDate: getLocalDateString(),
+          clientTime: getLocalTimeString(),
+        }),
       });
 
-      const data = await res.json();
+      const rawText = await res.text();
+      let data: {
+        success?: boolean;
+        reply?: string;
+        error?: string;
+        action?: ChatAction;
+      } = {};
+
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        throw new Error(
+          res.status >= 500
+            ? "AI server timed out or returned an unexpected error. Please try again."
+            : rawText || "Unexpected response from server."
+        );
+      }
+
       if (!res.ok || !data.success) {
         throw new Error(data.error || "Failed to receive a response from AI.");
       }
 
+      const action: ChatAction | undefined = data.action;
+
+      if (action?.type === "transaction_saved") {
+        if (typeof action.remainingCredits === "number" && user) {
+          setUser({ ...user, credits: action.remainingCredits });
+        }
+        notifyKashlyDataUpdated();
+        toast.success("Transaction saved via Kashly AI");
+      }
+
+      msgCounterRef.current += 1;
       const botMessage: ChatMessage = {
-        id: `model-${Date.now()}`,
+        id: `model-${msgCounterRef.current}`,
         role: "model",
         content: data.reply || "No response received.",
         timestamp: new Date(),
+        action,
       };
 
       setMessages((prev) => [...prev, botMessage]);
@@ -239,6 +372,98 @@ export default function ChatWidget() {
     }
   };
 
+  const handleConfirmPreview = async (messageId: string, tx: ChatTransactionData) => {
+    setBusyActionId(messageId);
+    try {
+      const token = isSignedIn ? await getToken() : null;
+      const res = await axios.post(`${apiBase}/api/transactions`, tx, {
+        withCredentials: true,
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
+
+      if (res.data?.success) {
+        if (typeof res.data.remainingCredits === "number" && user) {
+          setUser({ ...user, credits: res.data.remainingCredits });
+        } else if (user) {
+          setUser({ ...user, credits: Math.max(0, (user.credits ?? 1) - 1) });
+        }
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === messageId
+              ? {
+                  ...m,
+                  action: {
+                    type: "transaction_saved",
+                    transaction: res.data.data || tx,
+                    remainingCredits: res.data.remainingCredits,
+                  },
+                }
+              : m
+          )
+        );
+        notifyKashlyDataUpdated();
+        toast.success("Transaction saved!");
+      }
+    } catch (err) {
+      const errMsg =
+        axios.isAxiosError(err) && err.response?.data?.message
+          ? err.response.data.message
+          : "Failed to save transaction";
+      toast.error(errMsg);
+    } finally {
+      setBusyActionId(null);
+    }
+  };
+
+  const handleUndoTransaction = async (messageId: string, txId?: string) => {
+    if (!txId) return;
+    setBusyActionId(messageId);
+    try {
+      const token = isSignedIn ? await getToken() : null;
+      const res = await axios.delete(`${apiBase}/api/transactions/${txId}`, {
+        withCredentials: true,
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
+      if (res.data?.success) {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === messageId && m.action
+              ? {
+                  ...m,
+                  action: {
+                    ...m.action,
+                    type: "transaction_undone",
+                  },
+                }
+              : m
+          )
+        );
+        notifyKashlyDataUpdated();
+        toast.success("Transaction removed");
+      }
+    } catch {
+      toast.error("Failed to remove transaction");
+    } finally {
+      setBusyActionId(null);
+    }
+  };
+
+  const handleDismissPreview = (messageId: string) => {
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === messageId && m.action
+          ? {
+              ...m,
+              action: {
+                ...m.action,
+                type: "transaction_dismissed",
+              },
+            }
+          : m
+      )
+    );
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
@@ -251,14 +476,20 @@ export default function ChatWidget() {
     setError(null);
   };
 
+  const prompts = isSignedIn ? AUTH_SUGGESTED_PROMPTS : GUEST_SUGGESTED_PROMPTS;
+
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div
+      className={`fixed right-4 sm:right-6 z-50 flex flex-col items-end ${
+        isDashboard ? "bottom-20 md:bottom-6" : "bottom-6"
+      }`}
+    >
       {/* ── Chat Modal ── */}
       {isOpen && (
         <div
           role="dialog"
           aria-label="Kashly AI Chatbot"
-          className={`
+          className="
             fixed sm:absolute bottom-0 right-0 sm:bottom-16 sm:right-0
             w-full sm:w-[420px] h-[85vh] sm:h-[600px] sm:max-h-[82vh]
             flex flex-col
@@ -267,7 +498,7 @@ export default function ChatWidget() {
             shadow-2xl shadow-black/80
             backdrop-blur-md overflow-hidden
             animate-in fade-in zoom-in-95 duration-200
-          `}
+          "
         >
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3.5 border-b border-zinc-800/80 bg-zinc-950/80">
@@ -282,16 +513,36 @@ export default function ChatWidget() {
                     Kashly AI
                   </h3>
                   <span className="rounded bg-[#1FBFD8]/10 px-1.5 py-0.5 text-[10px] font-medium text-[#1FBFD8] border border-[#1FBFD8]/20">
-                    Gemini Flash
+                    Smart Entry
                   </span>
                 </div>
                 <p className="text-[11px] text-zinc-400">
-                  Smart Personal Finance Assistant
+                  {isSignedIn
+                    ? "Chat or log income/expenses in any language"
+                    : "Smart Personal Finance Assistant"}
                 </p>
               </div>
             </div>
 
             <div className="flex items-center space-x-1">
+              {isSignedIn && (
+                <button
+                  type="button"
+                  onClick={() => setAutoSave((prev) => !prev)}
+                  title={
+                    autoSave
+                      ? "Auto-save ON: AI saves transactions immediately"
+                      : "Preview Mode: AI asks confirmation before saving"
+                  }
+                  className={`px-2 py-1 rounded-lg text-[10px] font-mono font-semibold border transition-colors cursor-pointer ${
+                    autoSave
+                      ? "bg-[#BDFE00]/10 text-[#BDFE00] border-[#BDFE00]/30"
+                      : "bg-zinc-900 text-zinc-400 border-zinc-700"
+                  }`}
+                >
+                  {autoSave ? "Auto-Save" : "Preview"}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleClearChat}
@@ -317,6 +568,9 @@ export default function ChatWidget() {
           <div className="flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth">
             {messages.map((message) => {
               const isUser = message.role === "user";
+              const action = message.action;
+              const tx = action?.transaction;
+              const isActionBusy = busyActionId === message.id;
 
               return (
                 <div
@@ -331,7 +585,7 @@ export default function ChatWidget() {
 
                   <div
                     className={`
-                      max-w-[84%] rounded-2xl px-4 py-3 text-sm
+                      max-w-[85%] rounded-2xl px-4 py-3 text-sm
                       ${
                         isUser
                           ? "bg-[#1FBFD8] text-zinc-950 font-medium rounded-br-xs shadow-md shadow-[#1FBFD8]/10"
@@ -345,6 +599,118 @@ export default function ChatWidget() {
                       </p>
                     ) : (
                       <MarkdownRenderer content={message.content} />
+                    )}
+
+                    {/* Action Card: Saved / Preview / Auth Required / Undone */}
+                    {action && tx && (
+                      <div className="mt-3 rounded-xl border border-white/10 bg-[#0B0F17] p-3 text-xs space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-[10px] font-bold uppercase ${
+                              tx.transactionType === "income"
+                                ? "bg-emerald-500/15 text-emerald-400"
+                                : "bg-rose-500/15 text-rose-400"
+                            }`}
+                          >
+                            {tx.transactionType === "income" ? (
+                              <ArrowUpRight className="w-3 h-3" />
+                            ) : (
+                              <ArrowDownLeft className="w-3 h-3" />
+                            )}
+                            {tx.transactionType}
+                          </span>
+                          <span className="font-mono text-[10px] text-zinc-400">
+                            {tx.date}
+                          </span>
+                        </div>
+
+                        <div className="flex items-baseline justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="font-semibold text-white truncate">
+                              {tx.category}
+                            </p>
+                            <p className="text-[11px] text-zinc-400 truncate">
+                              {tx.method}
+                              {tx.note ? ` • ${tx.note}` : ""}
+                            </p>
+                          </div>
+                          <p
+                            className={`text-base font-extrabold font-mono shrink-0 ${
+                              tx.transactionType === "income"
+                                ? "text-[#BDFE00]"
+                                : "text-rose-400"
+                            }`}
+                          >
+                            {tx.transactionType === "income" ? "+" : "-"}
+                            {formatBDT(tx.amount)}
+                          </p>
+                        </div>
+
+                        {action.type === "transaction_saved" && (
+                          <div className="flex items-center justify-between pt-2 border-t border-white/10">
+                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-medium">
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              Saved to Wallet
+                            </span>
+                            {tx._id && (
+                              <button
+                                type="button"
+                                disabled={isActionBusy}
+                                onClick={() => handleUndoTransaction(message.id, tx._id)}
+                                className="inline-flex items-center gap-1 text-[11px] text-rose-400 hover:text-rose-300 font-medium cursor-pointer disabled:opacity-50"
+                              >
+                                <Trash2 className="w-3 h-3" />
+                                {isActionBusy ? "Removing..." : "Undo"}
+                              </button>
+                            )}
+                          </div>
+                        )}
+
+                        {action.type === "transaction_undone" && (
+                          <p className="pt-2 border-t border-white/10 text-[11px] text-zinc-500 italic">
+                            Transaction removed from wallet.
+                          </p>
+                        )}
+
+                        {action.type === "transaction_preview" && (
+                          <div className="flex items-center gap-2 pt-2 border-t border-white/10">
+                            <button
+                              type="button"
+                              disabled={isActionBusy}
+                              onClick={() => handleConfirmPreview(message.id, tx)}
+                              className="flex-1 py-1.5 px-3 rounded-lg bg-[#BDFE00] text-black font-semibold text-xs hover:bg-[#aef000] transition-colors cursor-pointer disabled:opacity-50"
+                            >
+                              {isActionBusy ? "Saving..." : "Confirm & Save"}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isActionBusy}
+                              onClick={() => handleDismissPreview(message.id)}
+                              className="py-1.5 px-2.5 rounded-lg bg-white/5 text-zinc-300 hover:bg-white/10 text-xs cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        )}
+
+                        {action.type === "transaction_dismissed" && (
+                          <p className="pt-2 border-t border-white/10 text-[11px] text-zinc-500 italic">
+                            Cancelled.
+                          </p>
+                        )}
+
+                        {action.type === "auth_required" && (
+                          <div className="pt-2 border-t border-white/10">
+                            <Link
+                              href="/login"
+                              onClick={() => setIsOpen(false)}
+                              className="block w-full text-center py-1.5 px-3 rounded-lg bg-[#1FBFD8] text-zinc-950 font-semibold text-xs hover:bg-[#1bb0c7] transition-colors"
+                            >
+                              Sign in to Save Transaction
+                            </Link>
+                          </div>
+                        )}
+                      </div>
                     )}
 
                     <div
@@ -372,10 +738,10 @@ export default function ChatWidget() {
             {messages.length === 1 && !isLoading && (
               <div className="pt-2">
                 <p className="text-[11px] font-medium text-zinc-400 mb-2 px-1">
-                  Suggested topics:
+                  {isSignedIn ? "Try quick commands:" : "Suggested topics:"}
                 </p>
                 <div className="grid grid-cols-1 gap-1.5">
-                  {SUGGESTED_PROMPTS.map((prompt, idx) => (
+                  {prompts.map((prompt, idx) => (
                     <button
                       key={idx}
                       type="button"
@@ -437,7 +803,11 @@ export default function ChatWidget() {
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Ask Kashly AI anything... (Enter to send)"
+                  placeholder={
+                    isSignedIn
+                      ? 'e.g. "আজ চা ৫০ টাকা ক্যাশে খরচ করেছি"'
+                      : "Ask Kashly AI anything... (Enter to send)"
+                  }
                   rows={1}
                   disabled={isLoading}
                   className="w-full resize-none rounded-xl bg-zinc-900 text-zinc-100 placeholder-zinc-500 border border-zinc-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#1FBFD8] focus:border-[#1FBFD8] transition-colors disabled:opacity-50"
@@ -471,7 +841,7 @@ export default function ChatWidget() {
                 Shift + Enter for new line
               </span>
               <span className="text-[10px] text-zinc-500">
-                Powered by Gemini Gemini Flash
+                Powered by Gemini Flash
               </span>
             </div>
           </div>
@@ -481,22 +851,28 @@ export default function ChatWidget() {
       {/* ── Floating Toggle Button ── */}
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() =>
+          setIsOpen((prev) => {
+            const next = !prev;
+            if (next) setHasUnread(false);
+            return next;
+          })
+        }
         aria-label={isOpen ? "Close AI chat" : "Open AI chat"}
         aria-expanded={isOpen}
-        className={`
+        className="
           relative flex items-center justify-center
-          w-14 h-14 rounded-full
+          w-13 h-13 sm:w-14 sm:h-14 rounded-full
           bg-[#1FBFD8] hover:bg-[#1bb0c7] text-zinc-950
           shadow-lg shadow-[#1FBFD8]/30
           transition-transform hover:scale-105 active:scale-95 duration-200
           cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1FBFD8]/60 focus:ring-offset-2 focus:ring-offset-[#09090b]
-        `}
+        "
       >
         {isOpen ? (
-          <X className="w-6 h-6 transition-transform rotate-0 duration-200" />
+          <X className="w-6 h-6 transition-transform duration-200" />
         ) : (
-          <MessageSquare className="w-6 h-6 transition-transform rotate-0 duration-200" />
+          <MessageSquare className="w-6 h-6 transition-transform duration-200" />
         )}
 
         {/* Unread indicator */}

@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { FiRefreshCw, FiArchive } from "react-icons/fi";
 import Link from "next/link";
 import axios from "axios";
+import { KASHLY_DATA_UPDATED_EVENT } from "@/app/lib/kashlyEvents";
 
 import MainBalance from "./components/MainBalance";
 import TransactionModal from "./components/TransactionModal";
@@ -37,6 +38,14 @@ const Wallet = () => {
     setSummaryLoading(true);
     setRefreshKey((prev) => prev + 1);
   }, []);
+
+  useEffect(() => {
+    const onDataUpdated = () => handleRefresh();
+    window.addEventListener(KASHLY_DATA_UPDATED_EVENT, onDataUpdated);
+    return () => {
+      window.removeEventListener(KASHLY_DATA_UPDATED_EVENT, onDataUpdated);
+    };
+  }, [handleRefresh]);
 
   useEffect(() => {
     let active = true;

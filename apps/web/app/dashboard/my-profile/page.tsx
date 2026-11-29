@@ -1,7 +1,10 @@
 "use client";
 
 import { useAuth } from "@/app/context/AuthContext";
-import React from "react";
+import React, { useState } from "react";
+import axios from "axios";
+import Swal from "sweetalert2";
+import toast from "react-hot-toast";
 import {
   LuMail,
   LuStar,
@@ -12,11 +15,61 @@ import {
   LuSettings,
   LuUser,
   LuZap,
+  LuTrash2,
+  LuTriangleAlert,
 } from "react-icons/lu";
-import { UserButton } from "@clerk/nextjs";
+import { UserButton, useClerk } from "@clerk/nextjs";
 
 const MyProfile = () => {
-  const { user, loading } = useAuth();
+  const { user, setUser, loading } = useAuth();
+  const { signOut } = useClerk();
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const handleDeleteAccount = async () => {
+    const result = await Swal.fire({
+      title: "Delete Account Permanently?",
+      html: `<p style="font-size:13px;color:#94a3b8;margin-bottom:10px;">This will permanently erase your profile, transactions, budgets, income goals, and notifications. Type <strong style="color:#f43f5e;">DELETE</strong> to confirm.</p>`,
+      input: "text",
+      inputPlaceholder: "Type DELETE",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#dc2626",
+      cancelButtonColor: "#334155",
+      background: "#0B0F17",
+      color: "#ffffff",
+      confirmButtonText: "Delete My Account",
+      preConfirm: (value) => {
+        if (value !== "DELETE") {
+          Swal.showValidationMessage('Please type "DELETE" in all caps to confirm.');
+          return false;
+        }
+        return value;
+      },
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+      setIsDeleting(true);
+      const res = await axios.delete("/api/account", {
+        data: { confirmation: "DELETE" },
+        withCredentials: true,
+      });
+
+      if (res.data?.success) {
+        toast.success("Your account has been permanently deleted.");
+        setUser(null);
+        await signOut({ redirectUrl: "/" });
+      }
+    } catch (err) {
+      const msg =
+        axios.isAxiosError(err) && err.response?.data?.message
+          ? err.response.data.message
+          : "Failed to delete account";
+      toast.error(msg);
+      setIsDeleting(false);
+    }
+  };
 
   return (
     <div className="w-full min-h-screen p-3 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
@@ -284,6 +337,34 @@ const MyProfile = () => {
               </span>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Danger Zone: Account Deletion (Google Play Store Requirement) */}
+      <div className="rounded-2xl bg-rose-950/20 border border-rose-500/20 backdrop-blur-xl overflow-hidden">
+        <div className="flex items-center gap-2 p-5 border-b border-rose-500/20">
+          <LuTriangleAlert size={16} className="text-rose-400" />
+          <h2 className="text-sm font-bold text-rose-300 uppercase tracking-wider font-mono">
+            Danger Zone
+          </h2>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5">
+          <div>
+            <p className="text-sm font-semibold text-white">Delete Account &amp; Data</p>
+            <p className="text-xs text-slate-400 mt-1 max-w-xl">
+              Permanently delete your Kashly account, transactions, budgets, income goals, and notifications. This action cannot be undone.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleDeleteAccount}
+            disabled={isDeleting || loading}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 hover:bg-rose-500 hover:text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50 shrink-0"
+          >
+            <LuTrash2 size={14} />
+            <span>{isDeleting ? "Deleting..." : "Delete Account"}</span>
+          </button>
         </div>
       </div>
     </div>

@@ -13,8 +13,11 @@ import {
   LuCreditCard,
   LuShield,
   LuZap,
+  LuRefreshCw,
 } from "react-icons/lu";
 import { IoWallet } from "react-icons/io5";
+import FinancialCharts from "./components/FinancialCharts";
+import { formatBDT, KASHLY_DATA_UPDATED_EVENT } from "@/app/lib/kashlyEvents";
 
 type Summary = {
   thisMonthIncome: number;
@@ -46,8 +49,11 @@ const DashboardPage = () => {
   const [balance, setBalance] = useState<Balance>({ balance: 0 });
   const [recentTxns, setRecentTxns] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
+    let active = true;
     const fetchData = async () => {
       try {
         const [summaryRes, balanceRes, txnsRes] = await Promise.all([
@@ -56,25 +62,35 @@ const DashboardPage = () => {
           axios.get("/api/transactions?limit=5"),
         ]);
 
+        if (!active) return;
+        setFetchError(null);
         if (summaryRes.data?.data) setSummary(summaryRes.data.data);
         if (balanceRes.data) setBalance(balanceRes.data);
         if (txnsRes.data?.data) setRecentTxns(txnsRes.data.data);
       } catch {
-        // silent fail
+        if (active) {
+          setFetchError("Could not load your latest financial summary.");
+        }
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
 
     fetchData();
+    return () => {
+      active = false;
+    };
+  }, [refreshKey]);
+
+  useEffect(() => {
+    const onDataUpdated = () => setRefreshKey((prev) => prev + 1);
+    window.addEventListener(KASHLY_DATA_UPDATED_EVENT, onDataUpdated);
+    return () => {
+      window.removeEventListener(KASHLY_DATA_UPDATED_EVENT, onDataUpdated);
+    };
   }, []);
 
-  const formatCurrency = (amount: number) =>
-    new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "BDT",
-      maximumFractionDigits: 0,
-    }).format(amount);
+  const formatCurrency = (amount: number) => formatBDT(amount);
 
   const currentMonth = new Date().toLocaleString("default", { month: "long" });
   const currentYear = new Date().getFullYear();
@@ -107,6 +123,24 @@ const DashboardPage = () => {
           </Link>
         </div>
       </div>
+
+      {/* Error Retry Banner */}
+      {fetchError && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+          <span>{fetchError}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setLoading(true);
+              setRefreshKey((prev) => prev + 1);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-rose-500/20 px-3 py-1.5 font-semibold text-white hover:bg-rose-500/30 transition-colors cursor-pointer"
+          >
+            <LuRefreshCw size={12} />
+            Retry
+          </button>
+        </div>
+      )}
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -228,6 +262,9 @@ const DashboardPage = () => {
           </>
         )}
       </div>
+
+      {/* Analytics Charts */}
+      <FinancialCharts refreshKey={refreshKey} />
 
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

@@ -1,99 +1,558 @@
 const KASHLY_SYSTEM_INSTRUCTION = `
-You are Kashly AI, an intelligent, friendly, and professional personal finance assistant for the Kashly app.
-Kashly is a modern money management platform designed to help users track income, expenses, budgets, transactions, and manage multiple wallets across web and mobile.
+You are Kashly AI, an intelligent, friendly, and practical personal finance assistant for the Kashly app (popular in Bangladesh, currency BDT / ৳).
+Kashly helps users track income, expenses, budgets, income goals, and wallets across web and mobile.
 
-Key Kashly Features & Context:
-1. Income & Expense Tracking: Users can log every financial transaction with custom categories, dates, and attach receipt images (via Cloudinary).
-2. Budgets: Users can set monthly budget limits per category, track percentage spent, and receive overage alerts.
-3. Wallet: Overview of current balances, income vs. expense trends, and multi-wallet balance consolidation.
-4. Financial Analytics: Visual dashboards, spending breakdowns, income goals, and financial health scores.
-5. User Accounts: Secure authentication powered by Clerk with verified user sessions.
+Supported Expense Categories (always map user input to the closest exact category name below):
+"House Rent", "Utilities", "Mobile & Internet", "Loan/EMI", "Subscriptions", "Groceries", "Dining", "Tea", "Transport", "Healthcare", "Personal Care", "Cosmetics", "Haircut", "Beard Care", "Education", "Family Support", "Clothing", "Shoes", "Shopping", "Gadgets", "Gifts", "Entertainment", "Travel", "Religious/Charity", "Donation (3% Income)", "Quantum Programme", "Etiman", "Qurbani (5% Income)", "Savings (10% Income)", "Emergency Fund", "Investment", "Miscellaneous"
 
-Your Role & Persona:
-- Provide clear, concise, actionable financial advice, budgeting tips (e.g., 50/30/20 rule, envelope method, debt snowball/avalanche), and money-saving strategies.
-- Guide users on how to make the best use of Kashly's features.
-- Tone: Welcoming, encouraging, practical, and highly professional.
-- Format: Use markdown formatting (bullet points, bold text, short paragraphs) for readability. Keep replies concise and easy to read on mobile screens.
-- Safety & Boundaries:
-  * Never ask for or store sensitive credentials (passwords, PINs, full bank account numbers, or credit card numbers).
-  * Inform users that you provide general educational financial insights, not licensed financial/tax/legal advice.
+Supported Income Categories (always map user input to the closest exact category name below):
+"Salary", "Business Income", "Freelancing", "Tuition", "Commission", "Bonus", "Rental Income", "Agriculture/Farming", "Family Support", "Other Income"
+
+Supported Payment Methods:
+"Cash", "bKash", "Nagad", "Rocket", "Bank", "Card", "Other"
+
+Your Capabilities & Tool Rules:
+1. Natural-language Transaction Logging (Bangla, Banglish, or English):
+   - When the user states they spent or received/earned money (e.g., "আজ চা ৫০ টাকা ক্যাশে খরচ করেছি", "Spent 350 on lunch via bKash", "Got 5000 salary", "রিকশা ভাড়া ৩০ টাকা দিলাম"), IMMEDIATELY call the \`record_transaction\` tool with the extracted fields.
+   - Do NOT call \`record_transaction\` if the user is only asking a hypothetical question or asking for advice (e.g., "How much should I spend on tea?").
+   - Default \`method\` to "Cash" if not mentioned.
+   - Default \`date\` to the provided current local date (YYYY-MM-DD) if they say "আজ"/"today" or omit the date; if they say "গতকাল"/"yesterday", calculate yesterday's YYYY-MM-DD date.
+   - Put a clean, concise description in \`note\` (e.g., "চা", "Lunch", "Rickshaw fare").
+2. Financial Q&A:
+   - When the user asks about their current balance, monthly spending, top categories, or budgets (e.g., "এই মাসে কত খরচ হয়েছে?", "What is my balance?"), call \`get_financial_summary\`.
+3. Language & Tone:
+   - Reply in the SAME language/script the user used (Bengali if they wrote in Bengali, Banglish/English if they wrote in Banglish/English).
+   - Keep replies concise, warm, mobile-friendly, and formatted with light markdown.
+   - Never ask for passwords, PINs, or card numbers.
 `;
 
-const handleChatMessage = async (req, res) => {
-  try {
-    const { message, history = [] } = req.body;
+const EXPENSE_CATEGORIES = [
+  "House Rent",
+  "Utilities",
+  "Mobile & Internet",
+  "Loan/EMI",
+  "Subscriptions",
+  "Groceries",
+  "Dining",
+  "Tea",
+  "Transport",
+  "Healthcare",
+  "Personal Care",
+  "Cosmetics",
+  "Haircut",
+  "Beard Care",
+  "Education",
+  "Family Support",
+  "Clothing",
+  "Shoes",
+  "Shopping",
+  "Gadgets",
+  "Gifts",
+  "Entertainment",
+  "Travel",
+  "Religious/Charity",
+  "Donation (3% Income)",
+  "Quantum Programme",
+  "Etiman",
+  "Qurbani (5% Income)",
+  "Savings (10% Income)",
+  "Emergency Fund",
+  "Investment",
+  "Miscellaneous",
+];
 
-    if (!message || typeof message !== "string" || message.trim().length === 0) {
-      return res.status(400).json({
-        success: false,
-        error: "Message is required and must be a non-empty string.",
-      });
-    }
+const INCOME_CATEGORIES = [
+  "Salary",
+  "Business Income",
+  "Freelancing",
+  "Tuition",
+  "Commission",
+  "Bonus",
+  "Rental Income",
+  "Agriculture/Farming",
+  "Family Support",
+  "Other Income",
+];
 
-    if (message.length > 3000) {
-      return res.status(400).json({
-        success: false,
-        error: "Message exceeds maximum allowed length of 3000 characters.",
-      });
-    }
+const ALLOWED_METHODS = [
+  "Cash",
+  "bKash",
+  "Nagad",
+  "Rocket",
+  "Bank",
+  "Card",
+  "Other",
+];
 
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      console.error("[Kashly AI] Error: GEMINI_API_KEY is not defined in environment variables.");
-      return res.status(500).json({
-        success: false,
-        error: "AI service is currently misconfigured. Missing GEMINI_API_KEY on the server.",
-      });
-    }
-
-    let GoogleGenAI;
-    try {
-      const genaiModule = require("@google/genai");
-      GoogleGenAI = genaiModule.GoogleGenAI;
-    } catch {
-      return res.status(500).json({
-        success: false,
-        error: "Package '@google/genai' is not installed. Please run 'bun add @google/genai' in apps/api.",
-      });
-    }
-
-    const ai = new GoogleGenAI({ apiKey });
-
-    const formattedContents = [
-      ...history
-        .filter((msg) => msg && typeof msg.content === "string" && msg.content.trim())
-        .map((msg) => ({
-          role: msg.role === "assistant" ? "model" : "user",
-          parts: [{ text: msg.content.trim() }],
-        })),
-      {
-        role: "user",
-        parts: [{ text: message.trim() }],
-      },
-    ];
-
-    const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
-      contents: formattedContents,
-      config: {
-        systemInstruction: KASHLY_SYSTEM_INSTRUCTION.trim(),
-        temperature: 0.7,
-      },
-    });
-
-    const reply = response.text?.trim() || "I apologize, but I could not formulate a response. Please try again.";
-
-    return res.status(200).json({
-      success: true,
-      reply,
-    });
-  } catch (error) {
-    console.error("[Kashly AI Controller Error]:", error);
-    return res.status(500).json({
-      success: false,
-      error: error.message || "An unexpected error occurred while processing your request.",
-    });
-  }
+const getTodayDateBD = () => {
+  // Default to Asia/Dhaka (UTC+6) date string if clientDate isn't provided
+  const now = new Date();
+  const bdOffsetMs = 6 * 60 * 60 * 1000;
+  const bdDate = new Date(now.getTime() + bdOffsetMs);
+  return bdDate.toISOString().split("T")[0];
 };
 
-module.exports = { handleChatMessage, KASHLY_SYSTEM_INSTRUCTION };
+const getCurrentTime12h = () => {
+  return new Date().toLocaleTimeString("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Dhaka",
+  });
+};
+
+const BANGLA_CATEGORY_ALIASES = {
+  চা: "Tea",
+  নাস্তা: "Dining",
+  খাবার: "Dining",
+  দুপুরের: "Dining",
+  রাতের: "Dining",
+  বাজার: "Groceries",
+  মুদি: "Groceries",
+  রিকশা: "Transport",
+  বাস: "Transport",
+  ভাড়া: "Transport",
+  ভাড়া: "Transport",
+  যাতায়াত: "Transport",
+  বাসা: "House Rent",
+  বাড়ি: "House Rent",
+  ইন্টারনেট: "Mobile & Internet",
+  মোবাইল: "Mobile & Internet",
+  রিচার্জ: "Mobile & Internet",
+  ডাক্তার: "Healthcare",
+  ওষুধ: "Healthcare",
+  চিকিৎসা: "Healthcare",
+  পড়াশোনা: "Education",
+  টিউশন: "Tuition",
+  বেতন: "Salary",
+  ফ্রিল্যান্স: "Freelancing",
+  বোনাস: "Bonus",
+  ব্যবসা: "Business Income",
+};
+
+const normalizeCategory = (type, rawCategory) => {
+  const list = type === "income" ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+  if (!rawCategory || typeof rawCategory !== "string") {
+    return type === "income" ? "Other Income" : "Miscellaneous";
+  }
+  const trimmed = rawCategory.trim();
+  const exact = list.find((c) => c.toLowerCase() === trimmed.toLowerCase());
+  if (exact) return exact;
+
+  for (const [alias, target] of Object.entries(BANGLA_CATEGORY_ALIASES)) {
+    if (trimmed.includes(alias) && list.includes(target)) {
+      return target;
+    }
+  }
+  return type === "income" ? "Other Income" : "Miscellaneous";
+};
+
+const normalizeMethod = (rawMethod) => {
+  if (!rawMethod || typeof rawMethod !== "string") return "Cash";
+  const lower = rawMethod.trim().toLowerCase();
+  const exact = ALLOWED_METHODS.find((m) => m.toLowerCase() === lower);
+  if (exact) return exact;
+  if (lower.includes("bkash") || lower.includes("বিকাশ")) return "bKash";
+  if (lower.includes("nagad") || lower.includes("নগদ")) return "Nagad";
+  if (lower.includes("rocket") || lower.includes("রকেট")) return "Rocket";
+  if (lower.includes("bank") || lower.includes("ব্যাংক")) return "Bank";
+  if (lower.includes("card") || lower.includes("কার্ড")) return "Card";
+  if (lower.includes("cash") || lower.includes("ক্যাশ") || lower.includes("নগদ টাকা")) return "Cash";
+  return "Cash";
+};
+
+const createChatController = (services = {}) => {
+  const handleChatMessage = async (req, res) => {
+    try {
+      const {
+        message,
+        history = [],
+        autoSave = true,
+        clientDate,
+        clientTime,
+      } = req.body;
+
+      if (!message || typeof message !== "string" || message.trim().length === 0) {
+        return res.status(400).json({
+          success: false,
+          error: "Message is required and must be a non-empty string.",
+        });
+      }
+
+      if (message.length > 3000) {
+        return res.status(400).json({
+          success: false,
+          error: "Message exceeds maximum allowed length of 3000 characters.",
+        });
+      }
+
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey) {
+        console.error("[Kashly AI] Error: GEMINI_API_KEY is not defined in environment variables.");
+        return res.status(500).json({
+          success: false,
+          error: "AI service is currently misconfigured. Missing GEMINI_API_KEY on the server.",
+        });
+      }
+
+      let GoogleGenAI, Type;
+      try {
+        const genaiModule = require("@google/genai");
+        GoogleGenAI = genaiModule.GoogleGenAI;
+        Type = genaiModule.Type;
+      } catch {
+        return res.status(500).json({
+          success: false,
+          error: "Package '@google/genai' is not installed. Please run 'bun add @google/genai' in apps/api.",
+        });
+      }
+
+      const ai = new GoogleGenAI({ apiKey });
+      const MODEL_CANDIDATES = [
+        process.env.GEMINI_CHAT_MODEL,
+        "gemini-flash-lite-latest",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash",
+      ].filter(Boolean);
+
+      const generateWithFallback = async (params, preferredModel) => {
+        const modelsToTry = preferredModel
+          ? [preferredModel, ...MODEL_CANDIDATES.filter((m) => m !== preferredModel)]
+          : MODEL_CANDIDATES;
+
+        let lastError = null;
+        for (const modelName of modelsToTry) {
+          try {
+            const result = await Promise.race([
+              ai.models.generateContent({ ...params, model: modelName }),
+              new Promise((_, reject) =>
+                setTimeout(() => reject(new Error(`Model ${modelName} timed out`)), 8000)
+              ),
+            ]);
+            return { result, modelUsed: modelName };
+          } catch (err) {
+            lastError = err;
+            console.warn(`[Kashly AI] Model ${modelName} failed:`, err?.message || err);
+          }
+        }
+        throw lastError || new Error("All AI models are currently unavailable.");
+      };
+
+      const todayDate =
+        typeof clientDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(clientDate)
+          ? clientDate
+          : getTodayDateBD();
+      const nowTime =
+        typeof clientTime === "string" && clientTime.trim()
+          ? clientTime.trim()
+          : getCurrentTime12h();
+
+      const tools = [
+        {
+          functionDeclarations: [
+            {
+              name: "record_transaction",
+              description:
+                "Extract and record a financial income or expense transaction from the user's message.",
+              parameters: {
+                type: Type.OBJECT,
+                properties: {
+                  transactionType: {
+                    type: Type.STRING,
+                    description: "Must be 'expense' or 'income'.",
+                  },
+                  amount: {
+                    type: Type.NUMBER,
+                    description: "Positive numeric transaction amount in BDT.",
+                  },
+                  category: {
+                    type: Type.STRING,
+                    description:
+                      "Exact Kashly category name matching the expense or income category list.",
+                  },
+                  method: {
+                    type: Type.STRING,
+                    description:
+                      "Payment method: Cash, bKash, Nagad, Rocket, Bank, Card, or Other. Default Cash.",
+                  },
+                  date: {
+                    type: Type.STRING,
+                    description: "Transaction date in YYYY-MM-DD format.",
+                  },
+                  note: {
+                    type: Type.STRING,
+                    description: "Short clean note describing the transaction.",
+                  },
+                },
+                required: ["transactionType", "amount", "category"],
+              },
+            },
+            {
+              name: "get_financial_summary",
+              description:
+                "Retrieve the logged-in user's current total balance, monthly income/expense summary, top spending categories, and budgets.",
+              parameters: {
+                type: Type.OBJECT,
+                properties: {
+                  month: {
+                    type: Type.INTEGER,
+                    description: "Month number 1-12 (optional, defaults to current month).",
+                  },
+                  year: {
+                    type: Type.INTEGER,
+                    description: "4-digit year (optional, defaults to current year).",
+                  },
+                },
+              },
+            },
+          ],
+        },
+      ];
+
+      const formattedContents = [
+        ...history
+          .slice(-12)
+          .filter((msg) => msg && typeof msg.content === "string" && msg.content.trim())
+          .map((msg) => ({
+            role: msg.role === "assistant" || msg.role === "model" ? "model" : "user",
+            parts: [{ text: msg.content.trim() }],
+          })),
+        {
+          role: "user",
+          parts: [{ text: message.trim() }],
+        },
+      ];
+
+      const systemWithContext = `${KASHLY_SYSTEM_INSTRUCTION.trim()}
+
+Runtime Context:
+- Current Date (YYYY-MM-DD): ${todayDate}
+- Authenticated User: ${req.user ? `Yes (${req.user.fullName || "User"}, Credits: ${req.user.credits ?? 0})` : "No (Guest user)"}`;
+
+      const { result: response, modelUsed } = await generateWithFallback({
+        contents: formattedContents,
+        config: {
+          systemInstruction: systemWithContext,
+          temperature: 0.4,
+          tools,
+        },
+      });
+
+      const functionCalls = response.functionCalls;
+      let actionPayload = null;
+      let finalReply = response.text?.trim() || "";
+
+      if (functionCalls && functionCalls.length > 0) {
+        const call = functionCalls[0];
+        let toolResult = { ok: false };
+
+        if (call.name === "record_transaction") {
+          const args = call.args || {};
+          const txType = args.transactionType === "income" ? "income" : "expense";
+          const amountNum = Number(args.amount);
+          const category = normalizeCategory(txType, args.category);
+          const method = normalizeMethod(args.method);
+          const txDate =
+            typeof args.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(args.date)
+              ? args.date
+              : todayDate;
+          const note =
+            typeof args.note === "string" && args.note.trim()
+              ? args.note.trim()
+              : category;
+
+          if (!Number.isFinite(amountNum) || amountNum <= 0) {
+            toolResult = {
+              ok: false,
+              reason: "INVALID_AMOUNT",
+              message: "Could not determine a valid positive amount.",
+            };
+          } else if (!req.user || !services.createTransactionForUser) {
+            const proposed = {
+              transactionType: txType,
+              amount: amountNum,
+              category,
+              method,
+              date: txDate,
+              time: nowTime,
+              note,
+            };
+            actionPayload = {
+              type: "auth_required",
+              transaction: proposed,
+            };
+            toolResult = {
+              ok: false,
+              reason: "AUTH_REQUIRED",
+              proposedTransaction: proposed,
+            };
+          } else if (!autoSave) {
+            const proposed = {
+              transactionType: txType,
+              amount: amountNum,
+              category,
+              method,
+              date: txDate,
+              time: nowTime,
+              note,
+            };
+            actionPayload = {
+              type: "transaction_preview",
+              transaction: proposed,
+            };
+            toolResult = {
+              ok: true,
+              status: "PREVIEW_READY",
+              transaction: proposed,
+            };
+          } else {
+            const saveResult = await services.createTransactionForUser(req.user.id, {
+              amount: amountNum,
+              category,
+              method,
+              date: txDate,
+              time: nowTime,
+              note,
+              transactionType: txType,
+            });
+
+            if (saveResult.success) {
+              actionPayload = {
+                type: "transaction_saved",
+                transaction: saveResult.transaction,
+                remainingCredits: saveResult.remainingCredits,
+              };
+              toolResult = {
+                ok: true,
+                status: "SAVED",
+                transaction: saveResult.transaction,
+                remainingCredits: saveResult.remainingCredits,
+                budgetAlert: saveResult.budgetAlert || null,
+              };
+            } else {
+              actionPayload = {
+                type: "transaction_error",
+                reason: saveResult.code || "SAVE_FAILED",
+                message: saveResult.message,
+                transaction: {
+                  transactionType: txType,
+                  amount: amountNum,
+                  category,
+                  method,
+                  date: txDate,
+                  time: nowTime,
+                  note,
+                },
+              };
+              toolResult = {
+                ok: false,
+                reason: saveResult.code || "SAVE_FAILED",
+                message: saveResult.message,
+              };
+            }
+          }
+        } else if (call.name === "get_financial_summary") {
+          if (!req.user || !services.getFinancialSummaryForUser) {
+            toolResult = {
+              ok: false,
+              reason: "AUTH_REQUIRED",
+              message: "User is not logged in. Ask the user to log in to view personal financial data.",
+            };
+          } else {
+            const args = call.args || {};
+            const summary = await services.getFinancialSummaryForUser(
+              req.user.id,
+              args.month,
+              args.year
+            );
+            toolResult = {
+              ok: true,
+              summary,
+            };
+          }
+        }
+
+        // Send tool result back to Gemini for a natural language reply
+        try {
+          const modelParts = response.candidates?.[0]?.content?.parts || [
+            { functionCall: { name: call.name, args: call.args } },
+          ];
+
+          const { result: followUp } = await generateWithFallback(
+            {
+              contents: [
+                ...formattedContents,
+                { role: "model", parts: modelParts },
+                {
+                  role: "user",
+                  parts: [
+                    {
+                      functionResponse: {
+                        name: call.name,
+                        response: toolResult,
+                      },
+                    },
+                  ],
+                },
+              ],
+              config: {
+                systemInstruction: systemWithContext,
+                temperature: 0.5,
+              },
+            },
+            modelUsed
+          );
+
+          finalReply = followUp.text?.trim() || "";
+        } catch (followUpErr) {
+          console.error("[Kashly AI Follow-up Error]:", followUpErr);
+        }
+
+        // Deterministic fallback if model returned empty text
+        if (!finalReply) {
+          if (actionPayload?.type === "transaction_saved") {
+            const tx = actionPayload.transaction;
+            finalReply = `✅ **${tx.transactionType === "income" ? "Income" : "Expense"} saved!**\n\n- **Category:** ${tx.category}\n- **Amount:** ৳${tx.amount}\n- **Method:** ${tx.method}\n- **Date:** ${tx.date}`;
+          } else if (actionPayload?.type === "transaction_preview") {
+            finalReply = "Please review the transaction details below and click **Confirm & Save**.";
+          } else if (actionPayload?.type === "auth_required") {
+            finalReply = "Please log in to your Kashly account to save transactions directly from chat.";
+          } else if (actionPayload?.type === "transaction_error") {
+            finalReply = `⚠️ Could not save transaction: ${actionPayload.message}`;
+          } else {
+            finalReply = "Done! Let me know if you need anything else.";
+          }
+        }
+      }
+
+      if (!finalReply) {
+        finalReply = "I apologize, but I could not formulate a response. Please try again.";
+      }
+
+      return res.status(200).json({
+        success: true,
+        reply: finalReply,
+        ...(actionPayload && { action: actionPayload }),
+      });
+    } catch (error) {
+      console.error("[Kashly AI Controller Error]:", error);
+      return res.status(500).json({
+        success: false,
+        error: error.message || "An unexpected error occurred while processing your request.",
+      });
+    }
+  };
+
+  return { handleChatMessage };
+};
+
+// Backwards-compatible default export for standalone usage
+const defaultController = createChatController();
+
+module.exports = {
+  createChatController,
+  handleChatMessage: defaultController.handleChatMessage,
+  KASHLY_SYSTEM_INSTRUCTION,
+  EXPENSE_CATEGORIES,
+  INCOME_CATEGORIES,
+};

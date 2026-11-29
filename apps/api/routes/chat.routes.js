@@ -1,8 +1,17 @@
 const express = require("express");
-const { handleChatMessage } = require("../controllers/chat.controller");
+const { createChatController } = require("../controllers/chat.controller");
 
-const router = express.Router();
+const createChatRoutes = (optionalAuthMiddleware, services) => {
+  const router = express.Router();
+  const { handleChatMessage } = createChatController(services);
 
-router.post("/chat", handleChatMessage);
+  if (optionalAuthMiddleware) {
+    router.post("/chat", optionalAuthMiddleware, handleChatMessage);
+  } else {
+    router.post("/chat", handleChatMessage);
+  }
 
-module.exports = router;
+  return router;
+};
+
+module.exports = createChatRoutes;
