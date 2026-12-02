@@ -25,6 +25,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Kashly - Manage Your Finances",
   description: "Track income, expenses, and budgets with Kashly",
+  icons: {
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",

@@ -10,6 +10,6 @@ export default clerkMiddleware(async (auth, req) => {
 
 export const config = {
   matcher: [
-    "/((?!_next|[^?]*\\.(?:html?|svg|gif|txt|jpg|png|webp|bmp|ico|wasm|js|css|xml|map)(?:$|\\?)).*)",
+    "/((?!_next|manifest\\.webmanifest|sw\\.js|[^?]*\\.(?:html?|svg|gif|txt|jpg|png|webp|bmp|ico|wasm|js|css|xml|map|webmanifest|json)(?:$|\\?)).*)",
   ],
 };
