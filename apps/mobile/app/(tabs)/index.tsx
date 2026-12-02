@@ -5,6 +5,8 @@ import {
   ScrollView,
   RefreshControl,
   TouchableOpacity,
+  Modal,
+  FlatList,
   StyleSheet,
   ActivityIndicator,
 } from "react-native";
@@ -30,6 +32,30 @@ interface CategoryStat {
   percentage: number;
 }
 
+interface MonthlyTrendItem {
+  year: number;
+  month: number;
+  label: string;
+  income: number;
+  expense: number;
+}
+
+interface IncomeGoal {
+  _id: string;
+  goalAmount: number;
+  earned: number;
+  month: number;
+  year: number;
+}
+
+interface NotificationItem {
+  _id: string;
+  type: "success" | "warning" | "critical" | "info";
+  title: string;
+  message: string;
+  read: boolean;
+}
+
 export default function DashboardTab() {
   const router = useRouter();
   const { user, refreshKey, triggerRefresh, fetchMe } = useApp();
@@ -39,18 +65,27 @@ export default function DashboardTab() {
   const [expense, setExpense] = useState(0);
   const [savingsRate, setSavingsRate] = useState(0);
   const [topCategories, setTopCategories] = useState<CategoryStat[]>([]);
+  const [monthlyTrend, setMonthlyTrend] = useState<MonthlyTrendItem[]>([]);
+  const [incomeGoal, setIncomeGoal] = useState<IncomeGoal | null>(null);
   const [recentTxns, setRecentTxns] = useState<TransactionItem[]>([]);
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [notifModal, setNotifModal] = useState(false);
+
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
   const loadDashboard = useCallback(async () => {
     try {
-      const [balRes, sumRes, txRes, anaRes] = await Promise.all([
-        api.get("/api/balance"),
-        api.get("/api/summary"),
-        api.get("/api/transactions?limit=5"),
-        api.get("/api/analytics?months=3"),
-      ]);
+      const [balRes, sumRes, txRes, anaRes, goalRes, notifRes] =
+        await Promise.all([
+          api.get("/api/balance"),
+          api.get("/api/summary"),
+          api.get("/api/transactions?limit=5"),
+          api.get("/api/analytics?months=6"),
+          api.get("/api/income-goals"),
+          api.get("/api/notifications"),
+        ]);
 
       if (typeof balRes.data?.balance === "number") {
         setBalance(balRes.data.balance);
@@ -67,6 +102,14 @@ export default function DashboardTab() {
         setTopCategories(
           (anaRes.data.data.categoryBreakdown || []).slice(0, 4)
         );
+        setMonthlyTrend(anaRes.data.data.monthlyTrend || []);
+      }
+      if (goalRes.data?.success) {
+        setIncomeGoal(goalRes.data.data || null);
+      }
+      if (notifRes.data?.success) {
+        setNotifications(notifRes.data.notifications || []);
+        setUnreadCount(notifRes.data.unreadCount || 0);
       }
     } catch {
       // keep existing state on transient error
@@ -85,6 +128,38 @@ export default function DashboardTab() {
     await Promise.all([loadDashboard(), fetchMe()]);
     triggerRefresh();
   };
+
+  const markAllRead = async () => {
+    try {
+      await api.patch("/api/notifications/read", {});
+      setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+      setUnreadCount(0);
+    } catch {
+      // ignore
+    }
+  };
+
+  const deleteNotification = async (id: string) => {
+    try {
+      await api.delete(`/api/notifications/${id}`);
+      const target = notifications.find((n) => n._id === id);
+      setNotifications((prev) => prev.filter((n) => n._id !== id));
+      if (target && !target.read) {
+        setUnreadCount((c) => Math.max(0, c - 1));
+      }
+    } catch {
+      // ignore
+    }
+  };
+
+  const maxTrend = Math.max(
+    1,
+    ...monthlyTrend.flatMap((m) => [m.income, m.expense])
+  );
+
+  const goalPct = incomeGoal
+    ? Math.min((incomeGoal.earned / incomeGoal.goalAmount) * 100, 100)
+    : 0;
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
@@ -113,9 +188,31 @@ export default function DashboardTab() {
               </Text>
             </Text>
           </View>
-          <View style={styles.creditsPill}>
-            <Ionicons name="flash" size={13} color={COLORS.secondary} />
-            <Text style={styles.creditsText}>{user?.credits ?? 0} Credits</Text>
+
+          <View style={styles.headerRight}>
+            <TouchableOpacity
+              onPress={() => setNotifModal(true)}
+              style={styles.bellBtn}
+            >
+              <Ionicons
+                name="notifications-outline"
+                size={18}
+                color={COLORS.text}
+              />
+              {unreadCount > 0 && (
+                <View style={styles.bellBadge}>
+                  <Text style={styles.bellBadgeText}>
+                    {unreadCount > 9 ? "9+" : unreadCount}
+                  </Text>
+                </View>
+              )}
+            </TouchableOpacity>
+            <View style={styles.creditsPill}>
+              <Ionicons name="flash" size={13} color={COLORS.secondary} />
+              <Text style={styles.creditsText}>
+                {user?.credits ?? 0} Credits
+              </Text>
+            </View>
           </View>
         </View>
 
@@ -158,6 +255,43 @@ export default function DashboardTab() {
               </View>
             </View>
 
+            {/* Current Month Income Goal Card */}
+            <View style={styles.card}>
+              <View style={styles.sectionHeader}>
+                <Text style={styles.sectionTitle}>MONTHLY INCOME GOAL</Text>
+                <TouchableOpacity onPress={() => router.push("/(tabs)/budgets")}>
+                  <Text style={styles.linkText}>
+                    {incomeGoal ? "Manage →" : "Set Goal →"}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+              {incomeGoal ? (
+                <>
+                  <View style={styles.goalRow}>
+                    <Text style={styles.goalVal}>
+                      {formatBDT(incomeGoal.earned)}{" "}
+                      <Text style={styles.goalOf}>
+                        / {formatBDT(incomeGoal.goalAmount)}
+                      </Text>
+                    </Text>
+                    <Text style={styles.goalPct}>{goalPct.toFixed(0)}%</Text>
+                  </View>
+                  <View style={styles.progressTrack}>
+                    <View
+                      style={[
+                        styles.progressFill,
+                        { width: `${goalPct}%` },
+                      ]}
+                    />
+                  </View>
+                </>
+              ) : (
+                <Text style={styles.mutedSmall}>
+                  No income goal set for this month yet.
+                </Text>
+              )}
+            </View>
+
             {/* Quick Actions */}
             <View style={styles.row2}>
               <TouchableOpacity
@@ -165,7 +299,11 @@ export default function DashboardTab() {
                 onPress={() => router.push("/(tabs)/wallet")}
                 activeOpacity={0.85}
               >
-                <Ionicons name="add-circle-outline" size={18} color={COLORS.black} />
+                <Ionicons
+                  name="add-circle-outline"
+                  size={18}
+                  color={COLORS.black}
+                />
                 <Text style={[styles.actionText, { color: COLORS.black }]}>
                   Add Entry
                 </Text>
@@ -189,10 +327,88 @@ export default function DashboardTab() {
               </TouchableOpacity>
             </View>
 
+            {/* 6-Month Cash Flow Chart */}
+            {monthlyTrend.length > 0 && (
+              <View style={styles.card}>
+                <View style={styles.sectionHeader}>
+                  <Text style={styles.sectionTitle}>6-MONTH CASH FLOW</Text>
+                  <View style={styles.legendRow}>
+                    <View style={styles.legendItem}>
+                      <View
+                        style={[
+                          styles.legendBox,
+                          { backgroundColor: COLORS.primary },
+                        ]}
+                      />
+                      <Text style={styles.legendTxt}>In</Text>
+                    </View>
+                    <View style={styles.legendItem}>
+                      <View
+                        style={[
+                          styles.legendBox,
+                          { backgroundColor: COLORS.danger },
+                        ]}
+                      />
+                      <Text style={styles.legendTxt}>Out</Text>
+                    </View>
+                  </View>
+                </View>
+
+                <View style={styles.chartArea}>
+                  {monthlyTrend.map((m) => {
+                    const inH = Math.max(
+                      m.income > 0 ? 6 : 2,
+                      Math.round((m.income / maxTrend) * 90)
+                    );
+                    const outH = Math.max(
+                      m.expense > 0 ? 6 : 2,
+                      Math.round((m.expense / maxTrend) * 90)
+                    );
+                    return (
+                      <View
+                        key={`${m.year}-${m.month}`}
+                        style={styles.chartCol}
+                      >
+                        <View style={styles.barsPair}>
+                          <View
+                            style={[
+                              styles.bar,
+                              {
+                                height: inH,
+                                backgroundColor:
+                                  m.income > 0
+                                    ? COLORS.primary
+                                    : COLORS.border,
+                              },
+                            ]}
+                          />
+                          <View
+                            style={[
+                              styles.bar,
+                              {
+                                height: outH,
+                                backgroundColor:
+                                  m.expense > 0
+                                    ? COLORS.danger
+                                    : COLORS.border,
+                              },
+                            ]}
+                          />
+                        </View>
+                        <Text style={styles.chartLabel}>{m.label}</Text>
+                      </View>
+                    );
+                  })}
+                </View>
+              </View>
+            )}
+
             {/* Top Categories */}
             {topCategories.length > 0 && (
               <View style={styles.card}>
-                <Text style={styles.sectionTitle}>TOP SPENDING THIS MONTH</Text>
+                <Text style={[styles.sectionTitle, { marginBottom: 10 }]}>
+                  TOP SPENDING THIS MONTH
+                </Text>
                 {topCategories.map((cat) => (
                   <View key={cat.category} style={styles.catRow}>
                     <View style={styles.catHeader}>
@@ -272,6 +488,62 @@ export default function DashboardTab() {
             </View>
           </>
         )}
+
+        {/* Notifications Modal */}
+        <Modal
+          visible={notifModal}
+          animationType="slide"
+          transparent
+          onRequestClose={() => setNotifModal(false)}
+        >
+          <View style={styles.modalBackdrop}>
+            <View style={styles.modalCard}>
+              <View style={styles.modalHeader}>
+                <Text style={styles.modalTitle}>NOTIFICATIONS</Text>
+                <View style={styles.modalHeaderRight}>
+                  {unreadCount > 0 && (
+                    <TouchableOpacity onPress={markAllRead}>
+                      <Text style={styles.linkText}>Mark all read</Text>
+                    </TouchableOpacity>
+                  )}
+                  <TouchableOpacity onPress={() => setNotifModal(false)}>
+                    <Ionicons name="close" size={22} color={COLORS.textMuted} />
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              <FlatList
+                data={notifications}
+                keyExtractor={(item) => item._id}
+                ListEmptyComponent={
+                  <Text style={styles.emptyText}>No notifications yet.</Text>
+                }
+                renderItem={({ item }) => (
+                  <View
+                    style={[
+                      styles.notifRow,
+                      !item.read && { borderColor: COLORS.primary },
+                    ]}
+                  >
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.notifTitle}>{item.title}</Text>
+                      <Text style={styles.notifMsg}>{item.message}</Text>
+                    </View>
+                    <TouchableOpacity
+                      onPress={() => deleteNotification(item._id)}
+                    >
+                      <Ionicons
+                        name="trash-outline"
+                        size={15}
+                        color={COLORS.textDim}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                )}
+              />
+            </View>
+          </View>
+        </Modal>
       </ScrollView>
     </SafeAreaView>
   );
@@ -287,6 +559,26 @@ const styles = StyleSheet.create({
     alignItems: "flex-end",
     marginBottom: 4,
   },
+  headerRight: { flexDirection: "row", alignItems: "center", gap: 8 },
+  bellBtn: {
+    padding: 7,
+    backgroundColor: COLORS.card,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    position: "relative",
+  },
+  bellBadge: {
+    position: "absolute",
+    top: -4,
+    right: -4,
+    backgroundColor: COLORS.danger,
+    minWidth: 16,
+    height: 16,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 3,
+  },
+  bellBadgeText: { color: COLORS.text, fontSize: 9, fontWeight: "900" },
   badge: {
     flexDirection: "row",
     alignItems: "center",
@@ -367,6 +659,15 @@ const styles = StyleSheet.create({
   row2: { flexDirection: "row", gap: 12 },
   halfCard: { flex: 1 },
   statValue: { fontSize: 20, fontWeight: "900", marginTop: 2 },
+  goalRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "baseline",
+    marginBottom: 8,
+  },
+  goalVal: { color: COLORS.primary, fontSize: 16, fontWeight: "900" },
+  goalOf: { color: COLORS.textMuted, fontSize: 12, fontWeight: "600" },
+  goalPct: { color: COLORS.primary, fontSize: 12, fontWeight: "800" },
   actionBtn: {
     flex: 1,
     flexDirection: "row",
@@ -380,14 +681,40 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 12,
+    marginBottom: 10,
   },
   sectionTitle: {
     color: COLORS.textMuted,
     fontSize: 11,
     fontWeight: "800",
     letterSpacing: 1.2,
-    marginBottom: 10,
+  },
+  legendRow: { flexDirection: "row", gap: 10 },
+  legendItem: { flexDirection: "row", alignItems: "center", gap: 4 },
+  legendBox: { width: 8, height: 8 },
+  legendTxt: { color: COLORS.textMuted, fontSize: 10, fontWeight: "700" },
+  chartArea: {
+    flexDirection: "row",
+    alignItems: "flex-end",
+    justifyContent: "space-between",
+    height: 116,
+    paddingTop: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
+  },
+  chartCol: { flex: 1, alignItems: "center", justifyContent: "flex-end" },
+  barsPair: {
+    flexDirection: "row",
+    alignItems: "flex-end",
+    gap: 3,
+    marginBottom: 6,
+  },
+  bar: { width: 10 },
+  chartLabel: {
+    color: COLORS.textDim,
+    fontSize: 10,
+    fontWeight: "700",
+    paddingBottom: 4,
   },
   catRow: { marginBottom: 10 },
   catHeader: {
@@ -423,4 +750,42 @@ const styles = StyleSheet.create({
   txCat: { color: COLORS.text, fontSize: 14, fontWeight: "700" },
   txMeta: { color: COLORS.textDim, fontSize: 11, marginTop: 1 },
   txAmount: { fontSize: 14, fontWeight: "800" },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.8)",
+    justifyContent: "flex-end",
+  },
+  modalCard: {
+    backgroundColor: COLORS.bg,
+    borderTopWidth: 1,
+    borderColor: COLORS.border,
+    padding: 20,
+    maxHeight: "75%",
+  },
+  modalHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 14,
+  },
+  modalHeaderRight: { flexDirection: "row", alignItems: "center", gap: 14 },
+  modalTitle: {
+    color: COLORS.primary,
+    fontSize: 13,
+    fontWeight: "900",
+    letterSpacing: 1.4,
+  },
+  notifRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    gap: 10,
+    backgroundColor: COLORS.card,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: 12,
+    marginBottom: 8,
+  },
+  notifTitle: { color: COLORS.text, fontSize: 13, fontWeight: "700" },
+  notifMsg: { color: COLORS.textMuted, fontSize: 12, marginTop: 2 },
 });

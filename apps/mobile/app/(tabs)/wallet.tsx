@@ -42,16 +42,20 @@ export default function WalletTab() {
   const [filterType, setFilterType] = useState<"all" | "income" | "expense">(
     "all"
   );
+  const [methodFilter, setMethodFilter] = useState<string>("all");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
-  // Add Transaction Modal
+  // Add / Edit Transaction Modal
   const [modalVisible, setModalVisible] = useState(false);
+  const [editingTxId, setEditingTxId] = useState<string | null>(null);
   const [txType, setTxType] = useState<"income" | "expense">("expense");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState(EXPENSE_CATEGORIES[0]);
   const [method, setMethod] = useState("Cash");
+  const [txDate, setTxDate] = useState("");
+  const [txTime, setTxTime] = useState("");
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -62,6 +66,7 @@ export default function WalletTab() {
         limit: "50",
       });
       if (search.trim()) params.append("search", search.trim());
+      if (methodFilter !== "all") params.append("method", methodFilter);
 
       const res = await api.get(`/api/transactions?${params.toString()}`);
       if (Array.isArray(res.data?.data)) {
@@ -73,7 +78,7 @@ export default function WalletTab() {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [filterType, search]);
+  }, [filterType, methodFilter, search]);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -82,7 +87,7 @@ export default function WalletTab() {
     return () => clearTimeout(t);
   }, [loadTransactions, refreshKey]);
 
-  const openModal = (type: "income" | "expense") => {
+  const openNewModal = (type: "income" | "expense") => {
     if ((user?.credits ?? 0) < 1) {
       Alert.alert(
         "No Credits Left",
@@ -90,13 +95,35 @@ export default function WalletTab() {
       );
       return;
     }
+    const now = new Date();
+    setEditingTxId(null);
     setTxType(type);
     setCategory(
       type === "income" ? INCOME_CATEGORIES[0] : EXPENSE_CATEGORIES[0]
     );
     setMethod("Cash");
+    setTxDate(now.toISOString().split("T")[0]);
+    setTxTime(
+      now.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      })
+    );
     setAmount("");
     setNote("");
+    setModalVisible(true);
+  };
+
+  const openEditModal = (tx: Transaction) => {
+    setEditingTxId(tx._id);
+    setTxType(tx.transactionType);
+    setAmount(String(tx.amount));
+    setCategory(tx.category);
+    setMethod(tx.method || "Cash");
+    setTxDate(tx.date);
+    setTxTime(tx.time || "12:00 PM");
+    setNote(tx.note || "");
     setModalVisible(true);
   };
 
@@ -109,42 +136,51 @@ export default function WalletTab() {
 
     setSubmitting(true);
     try {
-      const now = new Date();
-      const dateStr = now.toISOString().split("T")[0];
-      const timeStr = now.toLocaleTimeString("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true,
-      });
+      if (editingTxId) {
+        const res = await api.put(`/api/transactions/${editingTxId}`, {
+          amount: num,
+          category,
+          method,
+          date: txDate,
+          time: txTime,
+          note: note.trim(),
+        });
 
-      const res = await api.post("/api/transactions", {
-        amount: num,
-        category,
-        method,
-        date: dateStr,
-        time: timeStr,
-        note: note.trim(),
-        transactionType: txType,
-      });
-
-      if (res.data?.success) {
-        if (user) {
-          setUser({
-            ...user,
-            credits:
-              typeof res.data.remainingCredits === "number"
-                ? res.data.remainingCredits
-                : Math.max(0, (user.credits ?? 1) - 1),
-          });
+        if (res.data?.success) {
+          setModalVisible(false);
+          triggerRefresh();
+          loadTransactions();
         }
-        setModalVisible(false);
-        triggerRefresh();
-        loadTransactions();
+      } else {
+        const res = await api.post("/api/transactions", {
+          amount: num,
+          category,
+          method,
+          date: txDate,
+          time: txTime,
+          note: note.trim(),
+          transactionType: txType,
+        });
+
+        if (res.data?.success) {
+          if (user) {
+            setUser({
+              ...user,
+              credits:
+                typeof res.data.remainingCredits === "number"
+                  ? res.data.remainingCredits
+                  : Math.max(0, (user.credits ?? 1) - 1),
+            });
+          }
+          setModalVisible(false);
+          triggerRefresh();
+          loadTransactions();
+        }
       }
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message || "Failed to add transaction";
+          ?.message || "Failed to save transaction";
       Alert.alert("Error", msg);
     } finally {
       setSubmitting(false);
@@ -181,7 +217,7 @@ export default function WalletTab() {
           <Text style={styles.title}>Wallet &amp; Cash Flow</Text>
           <View style={styles.actionRow}>
             <TouchableOpacity
-              onPress={() => openModal("income")}
+              onPress={() => openNewModal("income")}
               style={[styles.addBtn, { backgroundColor: COLORS.primary }]}
             >
               <Ionicons name="add" size={16} color={COLORS.black} />
@@ -190,7 +226,7 @@ export default function WalletTab() {
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={() => openModal("expense")}
+              onPress={() => openNewModal("expense")}
               style={[styles.addBtn, { backgroundColor: COLORS.danger }]}
             >
               <Ionicons name="remove" size={16} color={COLORS.text} />
@@ -201,7 +237,7 @@ export default function WalletTab() {
           </View>
         </View>
 
-        {/* Search & Type Filter */}
+        {/* Search, Type & Method Filters */}
         <View style={styles.filterBox}>
           <View style={styles.searchRow}>
             <Ionicons name="search" size={16} color={COLORS.textDim} />
@@ -240,6 +276,28 @@ export default function WalletTab() {
               </TouchableOpacity>
             ))}
           </View>
+
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            {["all", ...PAYMENT_METHODS].map((m) => (
+              <TouchableOpacity
+                key={m}
+                onPress={() => setMethodFilter(m)}
+                style={[
+                  styles.methodChip,
+                  methodFilter === m && styles.methodChipActive,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.methodChipText,
+                    methodFilter === m && styles.methodChipTextActive,
+                  ]}
+                >
+                  {m === "all" ? "All Methods" : m}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
         </View>
 
         {/* List */}
@@ -312,16 +370,28 @@ export default function WalletTab() {
                       {isInc ? "+" : "-"}
                       {formatBDT(item.amount)}
                     </Text>
-                    <TouchableOpacity
-                      onPress={() => handleDelete(item._id)}
-                      style={styles.delBtn}
-                    >
-                      <Ionicons
-                        name="trash-outline"
-                        size={15}
-                        color={COLORS.textMuted}
-                      />
-                    </TouchableOpacity>
+                    <View style={styles.txActions}>
+                      <TouchableOpacity
+                        onPress={() => openEditModal(item)}
+                        style={styles.iconBtn}
+                      >
+                        <Ionicons
+                          name="create-outline"
+                          size={14}
+                          color={COLORS.textMuted}
+                        />
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        onPress={() => handleDelete(item._id)}
+                        style={styles.iconBtn}
+                      >
+                        <Ionicons
+                          name="trash-outline"
+                          size={14}
+                          color={COLORS.danger}
+                        />
+                      </TouchableOpacity>
+                    </View>
                   </View>
                 </View>
               );
@@ -329,7 +399,7 @@ export default function WalletTab() {
           />
         )}
 
-        {/* Add Transaction Modal */}
+        {/* Add / Edit Transaction Modal */}
         <Modal
           visible={modalVisible}
           animationType="slide"
@@ -340,7 +410,7 @@ export default function WalletTab() {
             <View style={styles.modalCard}>
               <View style={styles.modalHeader}>
                 <Text style={styles.modalTitle}>
-                  NEW {txType.toUpperCase()}
+                  {editingTxId ? "EDIT" : "NEW"} {txType.toUpperCase()}
                 </Text>
                 <TouchableOpacity onPress={() => setModalVisible(false)}>
                   <Ionicons name="close" size={22} color={COLORS.textMuted} />
@@ -356,22 +426,24 @@ export default function WalletTab() {
                   placeholder="0.00"
                   placeholderTextColor={COLORS.textDim}
                   style={styles.amountInput}
-                  autoFocus
+                  autoFocus={!editingTxId}
                 />
 
-                <View style={styles.quickRow}>
-                  {[50, 100, 500, 1000].map((v) => (
-                    <TouchableOpacity
-                      key={v}
-                      onPress={() =>
-                        setAmount(String((Number(amount) || 0) + v))
-                      }
-                      style={styles.quickChip}
-                    >
-                      <Text style={styles.quickChipText}>+৳{v}</Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
+                {!editingTxId && (
+                  <View style={styles.quickRow}>
+                    {[50, 100, 500, 1000].map((v) => (
+                      <TouchableOpacity
+                        key={v}
+                        onPress={() =>
+                          setAmount(String((Number(amount) || 0) + v))
+                        }
+                        style={styles.quickChip}
+                      >
+                        <Text style={styles.quickChipText}>+৳{v}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
 
                 <Text style={styles.label}>CATEGORY</Text>
                 <ScrollView
@@ -424,6 +496,15 @@ export default function WalletTab() {
                   ))}
                 </ScrollView>
 
+                <Text style={styles.label}>DATE (YYYY-MM-DD)</Text>
+                <TextInput
+                  value={txDate}
+                  onChangeText={setTxDate}
+                  placeholder="2026-12-02"
+                  placeholderTextColor={COLORS.textDim}
+                  style={styles.noteInput}
+                />
+
                 <Text style={styles.label}>NOTE (OPTIONAL)</Text>
                 <TextInput
                   value={note}
@@ -458,7 +539,7 @@ export default function WalletTab() {
                         },
                       ]}
                     >
-                      SAVE {txType.toUpperCase()}
+                      {editingTxId ? "UPDATE" : "SAVE"} {txType.toUpperCase()}
                     </Text>
                   )}
                 </TouchableOpacity>
@@ -520,6 +601,20 @@ const styles = StyleSheet.create({
   },
   filterTabText: { color: COLORS.textMuted, fontSize: 11, fontWeight: "800" },
   filterTabTextActive: { color: COLORS.black },
+  methodChip: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    backgroundColor: COLORS.card,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    marginRight: 6,
+  },
+  methodChipActive: {
+    borderColor: COLORS.primary,
+    backgroundColor: "rgba(16, 185, 129, 0.14)",
+  },
+  methodChipText: { color: COLORS.textMuted, fontSize: 11, fontWeight: "600" },
+  methodChipTextActive: { color: COLORS.primary, fontWeight: "800" },
   center: { flex: 1, justifyContent: "center", alignItems: "center" },
   listContent: { padding: 16, paddingTop: 6, gap: 10 },
   emptyBox: {
@@ -562,7 +657,13 @@ const styles = StyleSheet.create({
   },
   txRight: { alignItems: "flex-end", gap: 6, marginLeft: 8 },
   txAmt: { fontSize: 15, fontWeight: "900" },
-  delBtn: { padding: 4 },
+  txActions: { flexDirection: "row", gap: 6 },
+  iconBtn: {
+    padding: 5,
+    backgroundColor: COLORS.cardInner,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
   modalBackdrop: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.8)",
@@ -573,7 +674,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderColor: COLORS.border,
     padding: 20,
-    maxHeight: "88%",
+    maxHeight: "90%",
   },
   modalHeader: {
     flexDirection: "row",
@@ -634,8 +735,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 11,
     fontSize: 13,
-    marginBottom: 18,
+    marginBottom: 14,
   },
-  saveBtn: { paddingVertical: 14, alignItems: "center" },
+  saveBtn: { paddingVertical: 14, alignItems: "center", marginTop: 4 },
   saveBtnText: { fontSize: 13, fontWeight: "900", letterSpacing: 1.5 },
 });
