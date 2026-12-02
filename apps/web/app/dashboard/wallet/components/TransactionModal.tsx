@@ -236,7 +236,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
           }
           setOpen(true);
         }}
-        className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border font-mono text-xs font-semibold tracking-wider transition-all duration-200 cursor-pointer active:scale-95 shadow-md ${
+        className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 border font-mono text-xs font-semibold tracking-wider transition-all duration-200 cursor-pointer active:scale-95 shadow-md ${
           noCredits ? "opacity-40 cursor-not-allowed" : ""
         } ${
           isIncome
@@ -275,7 +275,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                 aria-modal="true"
                 aria-labelledby="transaction-modal-title"
                 tabIndex={-1}
-                className="pointer-events-auto relative w-full max-w-md rounded-3xl bg-[#0B0F17]/95 border border-white/10 backdrop-blur-xl shadow-2xl overflow-hidden max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh]"
+                className="pointer-events-auto relative w-full max-w-md bg-[#110F0E]/95 border border-white/10 backdrop-blur-xl shadow-2xl overflow-hidden max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh]"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="overflow-y-auto max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] p-5 sm:p-7">
@@ -283,7 +283,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="absolute right-4 top-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer z-10"
+                    className="absolute right-4 top-4 p-2 text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer z-10"
                   >
                     <FiX size={20} />
                   </button>
@@ -291,7 +291,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                   {/* Header Badge */}
                   <div className="mb-6 text-center">
                     <div
-                      className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono tracking-wide mb-2 ${
+                      className={`inline-flex items-center gap-2 px-3 py-1 text-xs font-mono tracking-wide mb-2 ${
                         isIncome
                           ? "bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-[#BDFE00]"
                           : "bg-rose-500/10 border border-rose-500/20 text-rose-400"
@@ -318,7 +318,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                       {!preview ? (
                         <div
                           onClick={() => fileInputRef.current?.click()}
-                          className={`group relative flex h-24 w-24 sm:h-28 sm:w-28 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed transition-all ${
+                          className={`group relative flex h-24 w-24 sm:h-28 sm:w-28 cursor-pointer flex-col items-center justify-center border-2 border-dashed transition-all ${
                             error
                               ? "border-rose-500 bg-rose-500/10"
                               : "border-white/10 bg-white/5 hover:border-[#BDFE00]/50 hover:bg-white/[0.07]"
@@ -346,7 +346,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                           <img
                             src={preview}
                             alt="Preview"
-                            className="h-full w-full rounded-2xl object-cover border border-white/20"
+                            className="h-full w-full object-cover border border-white/20"
                           />
                           <button
                             type="button"
@@ -354,7 +354,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                               setPreview(null);
                               setValue("attachment", "");
                             }}
-                            className="absolute inset-0 flex items-center justify-center bg-black/60 text-white rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                            className="absolute inset-0 flex items-center justify-center bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                           >
                             <FiTrash2 size={22} className="text-rose-400" />
                           </button>
@@ -369,7 +369,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 
                     {/* Amount Display */}
                     <div
-                      className={`rounded-2xl p-4 border transition-all bg-slate-900/50 ${
+                      className={` p-4 border transition-all bg-[#181513] shadow-[4px_4px_0px_#000000] ${
                         errors.amount
                           ? "border-rose-500/80"
                           : "border-white/10 focus-within:border-[#BDFE00]/60"
@@ -417,13 +417,13 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                         <FiTag className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 z-10" />
                         <select
                           {...register("category", { required: true })}
-                          className="w-full appearance-none rounded-xl bg-white/5 border border-white/10 pl-10 pr-8 py-3 text-xs font-semibold text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+                          className="w-full appearance-none bg-white/5 border border-white/10 pl-10 pr-8 py-3 text-xs font-semibold text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
                         >
                           {categories.map((cat) => (
                             <option
                               key={cat}
                               value={cat}
-                              className="bg-[#0B0F17] text-white"
+                              className="bg-[#110F0E] text-white"
                             >
                               {cat}
                             </option>
@@ -437,47 +437,47 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                         <FiCreditCard className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 z-10" />
                         <select
                           {...register("method", { required: true })}
-                          className="w-full appearance-none rounded-xl bg-white/5 border border-white/10 pl-10 pr-8 py-3 text-xs font-semibold text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+                          className="w-full appearance-none bg-white/5 border border-white/10 pl-10 pr-8 py-3 text-xs font-semibold text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
                         >
                           <option
                             value="Cash"
-                            className="bg-[#0B0F17] text-white"
+                            className="bg-[#110F0E] text-white"
                           >
                             Cash
                           </option>
                           <option
                             value="bKash"
-                            className="bg-[#0B0F17] text-white"
+                            className="bg-[#110F0E] text-white"
                           >
                             bKash
                           </option>
                           <option
                             value="Nagad"
-                            className="bg-[#0B0F17] text-white"
+                            className="bg-[#110F0E] text-white"
                           >
                             Nagad
                           </option>
                           <option
                             value="Rocket"
-                            className="bg-[#0B0F17] text-white"
+                            className="bg-[#110F0E] text-white"
                           >
                             Rocket
                           </option>
                           <option
                             value="Bank"
-                            className="bg-[#0B0F17] text-white"
+                            className="bg-[#110F0E] text-white"
                           >
                             Bank Transfer
                           </option>
                           <option
                             value="Card"
-                            className="bg-[#0B0F17] text-white"
+                            className="bg-[#110F0E] text-white"
                           >
                             Card
                           </option>
                           <option
                             value="Other"
-                            className="bg-[#0B0F17] text-white"
+                            className="bg-[#110F0E] text-white"
                           >
                             Other
                           </option>
@@ -493,7 +493,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                         <input
                           type="date"
                           {...register("date", { required: true })}
-                          className="w-full rounded-xl bg-white/5 border border-white/10 pl-10 pr-3 py-3 text-xs font-semibold text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors"
+                          className="w-full bg-white/5 border border-white/10 pl-10 pr-3 py-3 text-xs font-semibold text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors"
                         />
                       </div>
                       <div className="relative">
@@ -501,7 +501,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                         <input
                           type="time"
                           {...register("time", { required: true })}
-                          className="w-full rounded-xl bg-white/5 border border-white/10 pl-10 pr-3 py-3 text-xs font-semibold text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors"
+                          className="w-full bg-white/5 border border-white/10 pl-10 pr-3 py-3 text-xs font-semibold text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors"
                         />
                       </div>
                     </div>
@@ -513,7 +513,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                         placeholder="Add reference note..."
                         rows={2}
                         {...register("note")}
-                        className="w-full rounded-xl bg-white/5 border border-white/10 pl-10 pr-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors resize-none placeholder:text-slate-500"
+                        className="w-full bg-white/5 border border-white/10 pl-10 pr-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors resize-none placeholder:text-slate-500"
                       />
                     </div>
 
@@ -522,14 +522,14 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                       <button
                         type="button"
                         onClick={handleClose}
-                        className="py-3 text-xs font-mono font-semibold rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
+                        className="py-3 text-xs font-mono font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={isUploading}
-                        className={`py-3 text-xs font-mono font-bold rounded-xl transition-all cursor-pointer uppercase tracking-wider disabled:opacity-50 ${
+                        className={`py-3 text-xs font-mono font-bold transition-all cursor-pointer uppercase tracking-wider disabled:opacity-50 ${
                           isIncome
                             ? "bg-[#BDFE00] text-black hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)]"
                             : "bg-rose-500 text-white hover:bg-rose-600 hover:shadow-[0_0_20px_rgba(244,63,94,0.3)]"

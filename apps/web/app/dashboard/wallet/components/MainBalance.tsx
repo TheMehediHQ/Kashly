@@ -53,7 +53,7 @@ const MainBalance: React.FC<MainBalanceProps> = ({ refreshKey }) => {
   }, [refreshKey]);
 
   return (
-    <div className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-900/40 p-6 shadow-2xl backdrop-blur-xl transition-all sm:p-8">
+    <div className="relative w-full overflow-hidden border border-[#38312C] bg-[#181513] p-6 shadow-[4px_4px_0px_#000000] transition-all sm:p-8">
       {/* Background Glow */}
       <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-[#BDFE00]/5 blur-3xl" />
 
@@ -63,7 +63,7 @@ const MainBalance: React.FC<MainBalanceProps> = ({ refreshKey }) => {
         ========================== */}
         <div className="min-w-0 space-y-4">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#BDFE00]/20 bg-[#BDFE00]/10 px-3 py-1 text-xs font-mono tracking-wide text-[#BDFE00]">
+          <div className="inline-flex items-center gap-2 border border-[#BDFE00]/20 bg-[#BDFE00]/10 px-3 py-1 text-xs font-mono tracking-wide text-[#BDFE00]">
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#BDFE00]" />
             NET BALANCE
           </div>
@@ -74,7 +74,7 @@ const MainBalance: React.FC<MainBalanceProps> = ({ refreshKey }) => {
               <div className="flex items-center gap-2 py-2">
                 <div className="h-8 w-7 animate-pulse rounded bg-white/10" />
 
-                <div className="h-12 w-52 animate-pulse rounded-xl bg-white/10 sm:h-16 sm:w-72" />
+                <div className="h-12 w-52 animate-pulse bg-white/10 sm:h-16 sm:w-72" />
 
                 <div className="h-5 w-12 animate-pulse rounded bg-white/5" />
               </div>
@@ -109,7 +109,7 @@ const MainBalance: React.FC<MainBalanceProps> = ({ refreshKey }) => {
             <button
               type="button"
               onClick={() => setIsVisible((prev) => !prev)}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#BDFE00]/30"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-white/10 bg-white/5 text-slate-300 transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#BDFE00]/30"
               title={isVisible ? "Hide Balance" : "Show Balance"}
               aria-label={isVisible ? "Hide Balance" : "Show Balance"}
             >

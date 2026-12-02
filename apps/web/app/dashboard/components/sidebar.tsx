@@ -69,7 +69,7 @@ const Sidebar = () => {
       {/* Mobile Menu Toggle Button */}
       <button
         onClick={() => setIsMobileMenuOpen(true)}
-        className="fixed top-4 left-4 z-40 md:hidden p-2.5 rounded-xl bg-[#0B0F17] text-white border border-white/10 shadow-lg hover:bg-white/5 transition-colors cursor-pointer"
+        className="fixed top-4 left-4 z-40 md:hidden p-2.5 bg-[#110F0E] text-white border border-white/10 shadow-lg hover:bg-white/5 transition-colors cursor-pointer"
       >
         <LuMenu size={20} />
       </button>
@@ -89,14 +89,14 @@ const Sidebar = () => {
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col justify-between border-r border-white/10 bg-[#0B0F17] p-6 shadow-xl transition-transform duration-300 md:translate-x-0 ${
+        className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col justify-between border-r border-white/10 bg-[#110F0E] p-6 shadow-xl transition-transform duration-300 md:translate-x-0 ${
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Close Button for Mobile */}
         <button
           onClick={() => setIsMobileMenuOpen(false)}
-          className="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 md:hidden transition-colors cursor-pointer"
+          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white hover:bg-white/5 md:hidden transition-colors cursor-pointer"
         >
           <LuX size={20} />
         </button>
@@ -108,7 +108,7 @@ const Sidebar = () => {
             onClick={() => setIsMobileMenuOpen(false)}
             className="mb-10 flex items-center gap-3 px-2 group"
           >
-            <div className="relative flex h-9 w-9 items-center justify-center rounded-xl overflow-hidden shrink-0">
+            <div className="relative flex h-9 w-9 items-center justify-center overflow-hidden shrink-0">
               <Image
                 src="/kashly.svg"
                 alt="Kashly Logo"
@@ -140,7 +140,7 @@ const Sidebar = () => {
                     <Link
                       href={item.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`group relative flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-200 ${
+                      className={`group relative flex items-center justify-between px-4 py-3 text-sm font-semibold transition-all duration-200 ${
                         isActive
                           ? "bg-[#BDFE00] text-black shadow-[0_0_20px_rgba(189,254,0,0.2)]"
                           : "text-slate-400 hover:bg-white/5 hover:text-white"
@@ -180,7 +180,7 @@ const Sidebar = () => {
             <Link
               href="/"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-400 hover:bg-white/5 hover:text-white transition-colors"
+              className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-400 hover:bg-white/5 hover:text-white transition-colors"
             >
               <LucideHome size={18} className="text-[#BDFE00]" />
               <span>Return to Home</span>
@@ -188,7 +188,7 @@ const Sidebar = () => {
           </div>
 
           {/* User Profile Summary */}
-          <div className="flex items-center gap-3 rounded-xl p-3 bg-white/5 border border-white/10">
+          <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10">
             <div className="h-9 w-9 rounded-full bg-[#BDFE00]/10 border border-[#BDFE00]/30 flex items-center justify-center text-[#BDFE00] shrink-0">
               <FiUser className="text-base" />
             </div>

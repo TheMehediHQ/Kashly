@@ -172,7 +172,7 @@ const UserManagement = () => {
       {/* Header */}
       <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-6 border-b border-white/10">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-xs font-mono tracking-wide text-[#BDFE00] mb-2.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-xs font-mono tracking-wide text-[#BDFE00] mb-2.5">
             <span className="w-2 h-2 rounded-full bg-[#BDFE00] animate-pulse" />
             ADMIN CONSOLE
           </div>
@@ -192,7 +192,7 @@ const UserManagement = () => {
             placeholder="Search by name or email..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-[#BDFE00]/60 transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 text-white placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-[#BDFE00]/60 transition-colors"
           />
         </div>
       </header>
@@ -204,25 +204,25 @@ const UserManagement = () => {
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="rounded-2xl p-5 bg-slate-900/40 border border-white/10 backdrop-blur-xl space-y-4 shadow-lg animate-pulse"
+                className="p-5 bg-[#181513] border border-[#38312C] space-y-4 shadow-[4px_4px_0px_#000000] animate-pulse"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-11 w-11 rounded-xl bg-white/10 shrink-0" />
+                    <div className="h-11 w-11 bg-white/10 shrink-0" />
                     <div className="min-w-0 space-y-2">
                       <div className="h-4 w-32 rounded bg-white/10" />
                       <div className="h-3 w-40 rounded bg-white/5" />
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <div className="p-2.5 rounded-xl bg-white/10" />
-                    <div className="p-2.5 rounded-xl bg-white/10" />
+                    <div className="p-2.5 bg-white/10" />
+                    <div className="p-2.5 bg-white/10" />
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between pt-3 border-t border-white/5">
-                  <div className="h-6 w-20 rounded-lg bg-white/10" />
-                  <div className="h-6 w-16 rounded-lg bg-white/10" />
+                  <div className="h-6 w-20 bg-white/10" />
+                  <div className="h-6 w-16 bg-white/10" />
                 </div>
 
                 <div className="flex items-center justify-between pt-3 border-t border-white/5">
@@ -235,11 +235,11 @@ const UserManagement = () => {
           filteredUsers.map((user) => (
             <div
               key={user._id}
-              className="rounded-2xl p-5 bg-slate-900/40 border border-white/10 backdrop-blur-xl space-y-4 shadow-lg"
+              className="p-5 bg-[#181513] border border-[#38312C] space-y-4 shadow-[4px_4px_0px_#000000]"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="h-11 w-11 rounded-xl bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-[#BDFE00] flex items-center justify-center font-bold text-base shrink-0">
+                  <div className="h-11 w-11 bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-[#BDFE00] flex items-center justify-center font-bold text-base shrink-0">
                     {user.fullName.charAt(0)}
                   </div>
                   <div className="min-w-0">
@@ -260,14 +260,14 @@ const UserManagement = () => {
                       setSelectedUser(user);
                       setIsModalOpen(true);
                     }}
-                    className="p-2.5 rounded-xl bg-[#BDFE00] text-black hover:bg-[#aef000] transition-all cursor-pointer"
+                    className="p-2.5 bg-[#BDFE00] text-black hover:bg-[#aef000] transition-all cursor-pointer"
                     title="Add Credits"
                   >
                     <Plus size={18} strokeWidth={2.5} />
                   </button>
                   <button
                     onClick={() => setDeleteConfirm(user)}
-                    className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 transition-all cursor-pointer"
+                    className="p-2.5 bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 transition-all cursor-pointer"
                     title="Delete User"
                   >
                     <Trash2 size={18} strokeWidth={2.5} />
@@ -278,14 +278,14 @@ const UserManagement = () => {
               <div className="flex items-center justify-between pt-3 border-t border-white/5">
                 <div className="flex items-center gap-2 font-mono text-xs">
                   <span className="text-slate-400">Credits:</span>
-                  <span className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[#BDFE00] font-bold">
+                  <span className="px-2.5 py-1 bg-white/5 border border-white/10 text-[#BDFE00] font-bold">
                     {user.credits}
                   </span>
                 </div>
 
                 <button
                   onClick={() => handleRoleToggle(user._id, user.role)}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
                     user.role === "admin"
                       ? "bg-[#1FBFD8]/10 border border-[#1FBFD8]/30 text-[#1FBFD8] hover:bg-[#1FBFD8]/20"
                       : "bg-white/5 border border-white/10 text-slate-400 hover:bg-white/10"
@@ -319,7 +319,7 @@ const UserManagement = () => {
             </div>
           ))
         ) : (
-          <div className="rounded-2xl border border-dashed border-white/10 bg-slate-900/20 p-8 text-center text-slate-400">
+          <div className="border border-dashed border-[#38312C] bg-[#151210] p-8 text-center text-slate-400">
             <p className="text-sm font-bold text-white">No users found</p>
             <p className="text-xs text-slate-400 mt-1">Try adjusting your search criteria</p>
           </div>
@@ -327,7 +327,7 @@ const UserManagement = () => {
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden md:block rounded-3xl bg-slate-900/40 border border-white/10 backdrop-blur-xl overflow-hidden shadow-2xl">
+      <div className="hidden md:block bg-[#181513] border border-[#38312C] overflow-hidden shadow-[4px_4px_0px_#000000]">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-separate border-spacing-0">
             <thead>
@@ -345,7 +345,7 @@ const UserManagement = () => {
                   <tr key={i} className="animate-pulse">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-xl bg-white/10 shrink-0" />
+                        <div className="h-10 w-10 bg-white/10 shrink-0" />
                         <div className="min-w-0 space-y-2">
                           <div className="h-4 w-32 rounded bg-white/10" />
                           <div className="h-3 w-40 rounded bg-white/5" />
@@ -353,7 +353,7 @@ const UserManagement = () => {
                       </div>
                     </td>
                     <td className="px-6 py-4 text-center">
-                      <div className="h-7 w-16 rounded-lg bg-white/10 mx-auto" />
+                      <div className="h-7 w-16 bg-white/10 mx-auto" />
                     </td>
                     <td className="px-6 py-4 text-center">
                       <div className="flex flex-col items-center gap-1.5">
@@ -362,12 +362,12 @@ const UserManagement = () => {
                       </div>
                     </td>
                     <td className="px-6 py-4 text-center">
-                      <div className="h-6 w-12 rounded-lg bg-white/10 mx-auto" />
+                      <div className="h-6 w-12 bg-white/10 mx-auto" />
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <div className="p-2.5 rounded-xl bg-white/10" />
-                        <div className="p-2.5 rounded-xl bg-white/10" />
+                        <div className="p-2.5 bg-white/10" />
+                        <div className="p-2.5 bg-white/10" />
                       </div>
                     </td>
                   </tr>
@@ -377,7 +377,7 @@ const UserManagement = () => {
                   <tr key={user._id} className="hover:bg-white/[0.02] transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-xl bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-[#BDFE00] flex items-center justify-center font-bold text-sm shrink-0">
+                        <div className="h-10 w-10 bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-[#BDFE00] flex items-center justify-center font-bold text-sm shrink-0">
                           {user.fullName.charAt(0)}
                         </div>
                         <div className="min-w-0">
@@ -397,7 +397,7 @@ const UserManagement = () => {
                     <td className="px-6 py-4 text-center">
                       <button
                         onClick={() => handleRoleToggle(user._id, user.role)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
                           user.role === "admin"
                             ? "bg-[#1FBFD8]/10 border border-[#1FBFD8]/30 text-[#1FBFD8] hover:bg-[#1FBFD8]/20"
                             : "bg-white/5 border border-white/10 text-slate-400 hover:bg-white/10"
@@ -430,7 +430,7 @@ const UserManagement = () => {
                     </td>
 
                     <td className="px-6 py-4 text-center">
-                      <span className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[#BDFE00] font-mono font-bold text-xs">
+                      <span className="px-3 py-1 bg-white/5 border border-white/10 text-[#BDFE00] font-mono font-bold text-xs">
                         {user.credits}
                       </span>
                     </td>
@@ -442,14 +442,14 @@ const UserManagement = () => {
                             setSelectedUser(user);
                             setIsModalOpen(true);
                           }}
-                          className="p-2.5 rounded-xl bg-[#BDFE00] text-black hover:bg-[#aef000] hover:shadow-[0_0_15px_rgba(189,254,0,0.3)] transition-all cursor-pointer"
+                          className="p-2.5 bg-[#BDFE00] text-black hover:bg-[#aef000] hover:shadow-[0_0_15px_rgba(189,254,0,0.3)] transition-all cursor-pointer"
                           title="Add Credits"
                         >
                           <Plus size={16} strokeWidth={2.5} />
                         </button>
                         <button
                           onClick={() => setDeleteConfirm(user)}
-                          className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 hover:shadow-[0_0_15px_rgba(239,68,68,0.2)] transition-all cursor-pointer"
+                          className="p-2.5 bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 hover:shadow-[0_0_15px_rgba(239,68,68,0.2)] transition-all cursor-pointer"
                           title="Delete User"
                         >
                           <Trash2 size={16} strokeWidth={2.5} />
@@ -474,7 +474,7 @@ const UserManagement = () => {
       {/* Credit Update Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="w-full max-w-sm rounded-3xl bg-[#0B0F17] border border-white/10 shadow-2xl p-6 sm:p-8 relative">
+          <div className="w-full max-w-sm bg-[#110F0E] border border-white/10 shadow-2xl p-6 sm:p-8 relative">
             <button
               onClick={() => {
                 setIsModalOpen(false);
@@ -486,7 +486,7 @@ const UserManagement = () => {
             </button>
 
             <div className="text-center mb-6">
-              <div className="w-14 h-14 bg-[#BDFE00]/10 border border-[#BDFE00]/20 rounded-2xl flex items-center justify-center mx-auto mb-4 text-[#BDFE00]">
+              <div className="w-14 h-14 bg-[#BDFE00]/10 border border-[#BDFE00]/20 flex items-center justify-center mx-auto mb-4 text-[#BDFE00]">
                 <ArrowUpRight size={28} />
               </div>
               <h3 className="text-xl font-bold text-white">
@@ -507,7 +507,7 @@ const UserManagement = () => {
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="0"
-                  className="w-full px-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-3xl font-mono font-bold text-center text-[#BDFE00] focus:outline-none focus:border-[#BDFE00] transition-colors"
+                  className="w-full px-4 py-4 bg-white/5 border border-white/10 text-3xl font-mono font-bold text-center text-[#BDFE00] focus:outline-none focus:border-[#BDFE00] transition-colors"
                   inputMode="numeric"
                   autoFocus
                 />
@@ -519,13 +519,13 @@ const UserManagement = () => {
                     setIsModalOpen(false);
                     setSelectedUser(null);
                   }}
-                  className="py-3 text-sm font-semibold rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                  className="py-3 text-sm font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleCredits}
-                  className="py-3 text-sm font-semibold rounded-xl bg-[#BDFE00] text-black hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)] transition-all cursor-pointer"
+                  className="py-3 text-sm font-semibold bg-[#BDFE00] text-black hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)] transition-all cursor-pointer"
                 >
                   Add Credits
                 </button>
@@ -538,7 +538,7 @@ const UserManagement = () => {
       {/* Delete Confirmation Modal */}
       {deleteConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="w-full max-w-sm rounded-3xl bg-[#0B0F17] border border-red-500/20 shadow-2xl p-6 sm:p-8 relative">
+          <div className="w-full max-w-sm bg-[#110F0E] border border-red-500/20 shadow-2xl p-6 sm:p-8 relative">
             <button
               onClick={() => setDeleteConfirm(null)}
               className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
@@ -547,7 +547,7 @@ const UserManagement = () => {
             </button>
 
             <div className="text-center mb-6">
-              <div className="w-14 h-14 bg-red-500/10 border border-red-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 text-red-400">
+              <div className="w-14 h-14 bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto mb-4 text-red-400">
                 <Trash2 size={28} />
               </div>
               <h3 className="text-xl font-bold text-white">Delete User</h3>
@@ -563,13 +563,13 @@ const UserManagement = () => {
             <div className="grid grid-cols-2 gap-3">
               <button
                 onClick={() => setDeleteConfirm(null)}
-                className="py-3 text-sm font-semibold rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                className="py-3 text-sm font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleDeleteUser(deleteConfirm)}
-                className="py-3 text-sm font-semibold rounded-xl bg-red-500 text-white hover:bg-red-600 hover:shadow-[0_0_20px_rgba(239,68,68,0.3)] transition-all cursor-pointer"
+                className="py-3 text-sm font-semibold bg-red-500 text-white hover:bg-red-600 hover:shadow-[0_0_20px_rgba(239,68,68,0.3)] transition-all cursor-pointer"
               >
                 Delete
               </button>

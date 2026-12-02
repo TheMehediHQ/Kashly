@@ -13,7 +13,7 @@ export default function ContactPage() {
   const emailLink = `mailto:${email}`;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0B0F17] text-white p-4 relative overflow-hidden">
+    <div className="flex min-h-screen items-center justify-center bg-[#110F0E] text-white p-4 relative overflow-hidden">
       {/* Background Effects */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#BDFE00]/5 blur-[140px] pointer-events-none rounded-full" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[400px] bg-[#1FBFD8]/5 blur-[160px] pointer-events-none rounded-full" />
@@ -21,7 +21,7 @@ export default function ContactPage() {
       <div className="relative z-10 max-w-2xl w-full text-center space-y-8">
         {/* Header */}
         <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-xs font-mono tracking-wide text-[#BDFE00]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-xs font-mono tracking-wide text-[#BDFE00]">
             <span className="w-2 h-2 rounded-full bg-[#BDFE00] animate-pulse" />
             GET IN TOUCH
           </div>
@@ -42,10 +42,10 @@ export default function ContactPage() {
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl p-8 hover:border-[#25D366]/40 transition-all duration-300 overflow-hidden"
+            className="group relative bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-8 hover:border-[#25D366]/40 transition-all duration-300 overflow-hidden"
           >
             <div className="relative z-10 space-y-4">
-              <div className="w-16 h-16 rounded-2xl bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
+              <div className="w-16 h-16 bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
                 <LuMessageCircle className="w-8 h-8 text-[#25D366]" />
               </div>
 
@@ -72,10 +72,10 @@ export default function ContactPage() {
           {/* Email Card */}
           <a
             href={emailLink}
-            className="group relative rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl p-8 hover:border-[#1FBFD8]/40 transition-all duration-300 overflow-hidden"
+            className="group relative bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-8 hover:border-[#1FBFD8]/40 transition-all duration-300 overflow-hidden"
           >
             <div className="relative z-10 space-y-4">
-              <div className="w-16 h-16 rounded-2xl bg-[#1FBFD8]/10 border border-[#1FBFD8]/20 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
+              <div className="w-16 h-16 bg-[#1FBFD8]/10 border border-[#1FBFD8]/20 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
                 <LuMail className="w-8 h-8 text-[#1FBFD8]" />
               </div>
 

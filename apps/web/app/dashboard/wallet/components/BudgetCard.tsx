@@ -43,23 +43,23 @@ const BudgetCard: React.FC<BudgetCardProps> = ({
   };
 
   return (
-    <div className="p-6 rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl hover:border-white/20 transition-all duration-300 shadow-xl group">
+    <div className="p-6 bg-[#181513] border border-[#38312C] hover:border-[#5C5149] transition-all duration-300 shadow-[4px_4px_0px_#000000] group">
       {/* Header & Actions */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-4 pb-3 border-b border-dashed border-[#38312C]">
         <h3 className="text-lg font-bold text-white tracking-wide">
           {category}
         </h3>
         <div className="flex gap-1.5">
           <button
             onClick={() => onEdit(id)}
-            className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-2 bg-[#13100E] border border-[#38312C] text-slate-400 hover:text-white hover:border-[#5C5149] transition-colors cursor-pointer"
             title="Edit budget"
           >
             <FiEdit2 className="w-4 h-4" />
           </button>
           <button
             onClick={() => onDelete(id)}
-            className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 hover:border-rose-500/20 transition-colors cursor-pointer"
+            className="p-2 bg-[#13100E] border border-[#38312C] text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 hover:border-rose-500/30 transition-colors cursor-pointer"
             title="Delete budget"
           >
             <FiTrash2 className="w-4 h-4" />
@@ -68,7 +68,7 @@ const BudgetCard: React.FC<BudgetCardProps> = ({
       </div>
 
       {/* Amount Display */}
-      <div className="grid grid-cols-2 gap-4 mb-4 p-3.5 rounded-xl bg-white/5 border border-white/5">
+      <div className="grid grid-cols-2 gap-4 mb-4 p-3.5 bg-[#13100E] border border-dashed border-[#38312C]">
         <div>
           <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1">
             Spent
@@ -89,16 +89,16 @@ const BudgetCard: React.FC<BudgetCardProps> = ({
 
       {/* Optional Note */}
       {note && (
-        <p className="mb-4 text-xs italic text-slate-400 bg-white/[0.02] p-2.5 rounded-lg border border-white/5">
+        <p className="mb-4 text-xs italic text-slate-400 bg-[#13100E] p-2.5 border border-dashed border-[#38312C]">
           "{note}"
         </p>
       )}
 
       {/* Progress Bar Container */}
       <div className="mb-3">
-        <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden p-0.5 border border-white/5">
+        <div className="w-full h-2.5 bg-[#110F0E] overflow-hidden p-0.5 border border-[#38312C]">
           <div
-            className={`h-full rounded-full ${getProgressColor()} transition-all duration-500`}
+            className={`h-full ${getProgressColor()} transition-all duration-500`}
             style={{ width: `${percentage}%` }}
           />
         </div>

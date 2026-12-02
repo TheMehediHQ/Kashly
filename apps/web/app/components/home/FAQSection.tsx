@@ -15,7 +15,7 @@ export function FAQSection() {
 
         <div className="space-y-4">
           {/* FAQ Item 1 */}
-          <details className="group rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl overflow-hidden">
+          <details className="group bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] overflow-hidden">
             <summary className="flex items-center justify-between p-5 cursor-pointer list-none hover:bg-white/[0.02] transition-colors">
               <h3 className="text-base font-semibold text-white pr-4">
                 Is Kashly free to use?
@@ -32,7 +32,7 @@ export function FAQSection() {
           </details>
 
           {/* FAQ Item 2 */}
-          <details className="group rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl overflow-hidden">
+          <details className="group bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] overflow-hidden">
             <summary className="flex items-center justify-between p-5 cursor-pointer list-none hover:bg-white/[0.02] transition-colors">
               <h3 className="text-base font-semibold text-white pr-4">
                 How secure is my financial data?
@@ -49,7 +49,7 @@ export function FAQSection() {
           </details>
 
           {/* FAQ Item 3 */}
-          <details className="group rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl overflow-hidden">
+          <details className="group bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] overflow-hidden">
             <summary className="flex items-center justify-between p-5 cursor-pointer list-none hover:bg-white/[0.02] transition-colors">
               <h3 className="text-base font-semibold text-white pr-4">
                 Can I set multiple budgets?
@@ -66,7 +66,7 @@ export function FAQSection() {
           </details>
 
           {/* FAQ Item 4 */}
-          <details className="group rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl overflow-hidden">
+          <details className="group bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] overflow-hidden">
             <summary className="flex items-center justify-between p-5 cursor-pointer list-none hover:bg-white/[0.02] transition-colors">
               <h3 className="text-base font-semibold text-white pr-4">
                 Does it work on mobile devices?
@@ -83,7 +83,7 @@ export function FAQSection() {
           </details>
 
           {/* FAQ Item 5 */}
-          <details className="group rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl overflow-hidden">
+          <details className="group bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] overflow-hidden">
             <summary className="flex items-center justify-between p-5 cursor-pointer list-none hover:bg-white/[0.02] transition-colors">
               <h3 className="text-base font-semibold text-white pr-4">
                 How do I get started?

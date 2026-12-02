@@ -71,14 +71,14 @@ const Wallet = () => {
   }, [refreshKey]);
 
   return (
-    <div className="min-h-screen w-full space-y-6 bg-[#0B0F17] p-3 text-white sm:space-y-8 sm:p-6 lg:p-8">
+    <div className="min-h-screen w-full space-y-6 bg-[#110F0E] p-3 text-white sm:space-y-8 sm:p-6 lg:p-8">
       {/* =========================
           HEADER
       ========================== */}
       <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-center">
         {/* Header Content */}
         <div>
-          <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#BDFE00]/20 bg-[#BDFE00]/10 px-3 py-1 text-xs font-mono tracking-wide text-[#BDFE00]">
+          <div className="mb-2.5 inline-flex items-center gap-2 border border-[#BDFE00]/20 bg-[#BDFE00]/10 px-3 py-1 text-xs font-mono tracking-wide text-[#BDFE00]">
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#BDFE00]" />
             FINANCIAL OVERVIEW
           </div>
@@ -98,7 +98,7 @@ const Wallet = () => {
           {/* Budgets */}
           <Link
             href="/dashboard/budgets"
-            className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 text-xs font-semibold uppercase tracking-wider text-slate-300 shadow-sm transition-all hover:bg-white/10 hover:text-white active:scale-95"
+            className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 border border-white/10 bg-white/5 px-4 text-xs font-semibold uppercase tracking-wider text-slate-300 shadow-sm transition-all hover:bg-white/10 hover:text-white active:scale-95"
             title="View budget history"
           >
             <FiArchive className="h-4 w-4 text-[#BDFE00]" />
@@ -110,7 +110,7 @@ const Wallet = () => {
             type="button"
             onClick={handleRefresh}
             disabled={isRefreshing}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 shadow-sm transition-all hover:bg-white/10 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-white/10 bg-white/5 text-slate-300 shadow-sm transition-all hover:bg-white/10 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
             title="Refresh"
           >
             <FiRefreshCw

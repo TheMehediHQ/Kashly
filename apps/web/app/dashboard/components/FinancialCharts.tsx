@@ -74,8 +74,8 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
   if (loading) {
     return (
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        <div className="lg:col-span-3 h-72 rounded-2xl bg-slate-900/40 border border-white/10 p-5 animate-pulse" />
-        <div className="lg:col-span-2 h-72 rounded-2xl bg-slate-900/40 border border-white/10 p-5 animate-pulse" />
+        <div className="lg:col-span-3 h-72 bg-[#181513] border border-[#38312C] p-5 animate-pulse" />
+        <div className="lg:col-span-2 h-72 bg-[#181513] border border-[#38312C] p-5 animate-pulse" />
       </div>
     );
   }
@@ -136,7 +136,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
       {/* 6-Month Cash Flow Bar Chart */}
-      <div className="lg:col-span-3 rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl flex flex-col justify-between">
+      <div className="lg:col-span-3 bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5 flex flex-col justify-between">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div className="flex items-center gap-2">
             <LuChartColumn size={16} className="text-[#BDFE00]" />
@@ -147,15 +147,15 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
 
           <div className="flex items-center gap-4 text-[11px] font-mono">
             <span className="inline-flex items-center gap-1.5 text-slate-300">
-              <span className="w-2.5 h-2.5 rounded-sm bg-[#BDFE00]" />
+              <span className="w-2.5 h-2.5 bg-[#BDFE00]" />
               Income
             </span>
             <span className="inline-flex items-center gap-1.5 text-slate-300">
-              <span className="w-2.5 h-2.5 rounded-sm bg-rose-500" />
+              <span className="w-2.5 h-2.5 bg-rose-500" />
               Expense
             </span>
             <span
-              className={`px-2 py-0.5 rounded-md border text-[10px] font-bold ${
+              className={`px-2 py-0.5 border text-[10px] font-bold ${
                 totals.savingsRate >= 20
                   ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                   : totals.savingsRate > 0
@@ -184,7 +184,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
               >
                 {/* Tooltip */}
                 {isHovered && (
-                  <div className="absolute -top-12 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-xl bg-[#09090b] border border-white/15 px-3 py-1.5 text-[10px] font-mono shadow-xl pointer-events-none">
+                  <div className="absolute -top-12 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-[#110F0E] border border-white/15 px-3 py-1.5 text-[10px] font-mono shadow-xl pointer-events-none">
                     <p className="text-white font-bold mb-0.5">
                       {item.label} {item.year}
                     </p>
@@ -196,7 +196,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
                 <div className="w-full h-full flex items-end justify-center gap-1 sm:gap-1.5 px-1">
                   <div
                     style={{ height: `${Math.max(incomePct, item.income > 0 ? 6 : 2)}%` }}
-                    className={`w-3 sm:w-4 rounded-t-md transition-all duration-300 ${
+                    className={`w-3 sm:w-4 transition-all duration-300 ${
                       item.income > 0
                         ? "bg-[#BDFE00] group-hover:shadow-[0_0_12px_rgba(189,254,0,0.4)]"
                         : "bg-white/5"
@@ -204,7 +204,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
                   />
                   <div
                     style={{ height: `${Math.max(expensePct, item.expense > 0 ? 6 : 2)}%` }}
-                    className={`w-3 sm:w-4 rounded-t-md transition-all duration-300 ${
+                    className={`w-3 sm:w-4 transition-all duration-300 ${
                       item.expense > 0
                         ? "bg-rose-500 group-hover:shadow-[0_0_12px_rgba(244,63,94,0.4)]"
                         : "bg-white/5"
@@ -230,7 +230,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
       </div>
 
       {/* Category Spending Breakdown Donut */}
-      <div className="lg:col-span-2 rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl flex flex-col justify-between">
+      <div className="lg:col-span-2 bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5 flex flex-col justify-between">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <LuChartPie size={16} className="text-[#1FBFD8]" />
@@ -306,9 +306,9 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
                         {item.percentage}%
                       </span>
                     </div>
-                    <div className="h-1.5 w-full rounded-full bg-white/5 overflow-hidden">
+                    <div className="h-1.5 w-full bg-white/5 overflow-hidden">
                       <div
-                        className="h-full rounded-full transition-all duration-500"
+                        className="h-full transition-all duration-500"
                         style={{
                           width: `${Math.min(100, item.percentage)}%`,
                           backgroundColor: color,

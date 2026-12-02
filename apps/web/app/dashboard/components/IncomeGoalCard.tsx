@@ -48,7 +48,7 @@ const IncomeGoalCard: React.FC<IncomeGoalCardProps> = ({
       confirmButtonColor: "#ef4444",
       cancelButtonColor: "#475569",
       confirmButtonText: "Yes, delete it",
-      background: "#0B0F17",
+      background: "#110F0E",
       color: "#fff",
     });
 
@@ -58,10 +58,10 @@ const IncomeGoalCard: React.FC<IncomeGoalCardProps> = ({
   };
 
   return (
-    <div className="p-5 rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl hover:border-white/20 transition-all duration-300 shadow-xl">
-      <div className="flex items-center justify-between mb-4">
+    <div className="p-5 bg-[#181513] border border-[#38312C] hover:border-[#5C5149] transition-all duration-300 shadow-[4px_4px_0px_#000000]">
+      <div className="flex items-center justify-between mb-4 pb-3 border-b border-dashed border-[#38312C]">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-[#BDFE00]/10 flex items-center justify-center text-[#BDFE00]">
+          <div className="w-8 h-8 bg-[#BDFE00]/10 border border-[#BDFE00]/30 flex items-center justify-center text-[#BDFE00]">
             <FiTarget size={16} />
           </div>
           <h3 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
@@ -71,14 +71,14 @@ const IncomeGoalCard: React.FC<IncomeGoalCardProps> = ({
         <div className="flex gap-1.5">
           <button
             onClick={() => onEdit(id)}
-            className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-2 bg-[#13100E] border border-[#38312C] text-slate-400 hover:text-white hover:border-[#5C5149] transition-colors cursor-pointer"
             title="Edit goal"
           >
             <FiEdit2 className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={handleDelete}
-            className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 hover:border-rose-500/20 transition-colors cursor-pointer"
+            className="p-2 bg-[#13100E] border border-[#38312C] text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 hover:border-rose-500/30 transition-colors cursor-pointer"
             title="Delete goal"
           >
             <FiTrash2 className="w-3.5 h-3.5" />
@@ -86,7 +86,7 @@ const IncomeGoalCard: React.FC<IncomeGoalCardProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 mb-4 p-3.5 rounded-xl bg-white/5 border border-white/5">
+      <div className="grid grid-cols-2 gap-4 mb-4 p-3.5 bg-[#13100E] border border-dashed border-[#38312C]">
         <div>
           <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
             Earned
@@ -106,15 +106,15 @@ const IncomeGoalCard: React.FC<IncomeGoalCardProps> = ({
       </div>
 
       {note && (
-        <p className="mb-4 text-xs italic text-slate-400 bg-white/[0.02] p-2.5 rounded-lg border border-white/5">
+        <p className="mb-4 text-xs italic text-slate-400 bg-[#13100E] p-2.5 border border-dashed border-[#38312C]">
           &ldquo;{note}&rdquo;
         </p>
       )}
 
       <div className="mb-3">
-        <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden p-0.5 border border-white/5">
+        <div className="w-full h-2.5 bg-[#110F0E] overflow-hidden p-0.5 border border-[#38312C]">
           <div
-            className={`h-full rounded-full ${getProgressColor()} transition-all duration-500`}
+            className={`h-full ${getProgressColor()} transition-all duration-500`}
             style={{ width: `${percentage}%` }}
           />
         </div>

@@ -101,7 +101,7 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
       showCancelButton: true,
       confirmButtonColor: "#dc2626",
       cancelButtonColor: "#334155",
-      background: "#0B0F17",
+      background: "#110F0E",
       color: "#ffffff",
       confirmButtonText: "Delete",
     }).then(async (result) => {
@@ -142,25 +142,25 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
     return (
       <div className="py-4 space-y-6">
         <div className="flex items-center justify-between">
-          <div className="h-8 w-48 rounded-xl bg-white/10 animate-pulse" />
-          <div className="h-10 w-32 rounded-xl bg-white/5 animate-pulse" />
+          <div className="h-8 w-48 bg-white/10 animate-pulse" />
+          <div className="h-10 w-32 bg-white/5 animate-pulse" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 3 }).map((_, idx) => (
             <div
               key={idx}
-              className="p-5 rounded-2xl border border-white/10 bg-slate-900/40 backdrop-blur-xl animate-pulse space-y-4"
+              className="p-5 border border-[#38312C] bg-[#181513] animate-pulse space-y-4"
             >
               <div className="flex items-center justify-between">
                 <div className="h-5 w-24 rounded bg-white/10" />
                 <div className="flex gap-2">
-                  <div className="h-8 w-8 rounded-lg bg-white/5" />
-                  <div className="h-8 w-8 rounded-lg bg-white/5" />
+                  <div className="h-8 w-8 bg-white/5" />
+                  <div className="h-8 w-8 bg-white/5" />
                 </div>
               </div>
-              <div className="h-16 w-full rounded-xl bg-white/5" />
-              <div className="h-2 w-full rounded-full bg-slate-800" />
+              <div className="h-16 w-full bg-white/5" />
+              <div className="h-2 w-full bg-slate-800" />
             </div>
           ))}
         </div>
@@ -187,7 +187,7 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
 
         <Link
           href="/dashboard/budgets"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 bg-white/5 text-slate-300 font-semibold text-sm hover:bg-white/10 hover:text-white transition-all active:scale-95"
+          className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/10 bg-white/5 text-slate-300 font-semibold text-sm hover:bg-white/10 hover:text-white transition-all active:scale-95"
         >
           <span>View All</span>
         </Link>
@@ -195,8 +195,8 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
 
       {/* Total Budget Summary */}
       {budgets.length > 0 && (
-        <div className="rounded-2xl border border-white/10 bg-slate-900/40 backdrop-blur-xl p-6 shadow-xl">
-          <h3 className="text-sm font-mono uppercase tracking-wider text-slate-400 mb-4">
+        <div className="border border-[#38312C] bg-[#181513] p-6 shadow-[4px_4px_0px_#000000]">
+          <h3 className="text-sm font-mono uppercase tracking-wider text-slate-400 mb-4 pb-2 border-b border-dashed border-[#38312C]">
             Total Budget Summary
           </h3>
           <div className="grid grid-cols-3 gap-4 font-mono">
@@ -232,7 +232,7 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
 
       {/* Budgets Grid */}
       {budgets.length === 0 ? (
-        <div className="text-center py-16 rounded-2xl border border-dashed border-white/10 bg-slate-900/20 text-slate-400 space-y-4">
+        <div className="text-center py-16 border border-dashed border-[#38312C] bg-[#151210] text-slate-400 space-y-4">
           <div>
             <p className="text-lg font-bold text-white">No budgets set for this month</p>
             <p className="text-xs text-slate-400 mt-1">Create your first budget target to start tracking category spend</p>
@@ -243,7 +243,7 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
               setEditingBudgetData(null);
               setIsModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#BDFE00] text-black font-semibold text-sm hover:bg-[#aef000] transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#BDFE00] text-black font-semibold text-sm hover:bg-[#aef000] transition-all cursor-pointer"
           >
             <FiPlusCircle className="w-4 h-4 stroke-[2.5]" />
             <span>New Budget</span>

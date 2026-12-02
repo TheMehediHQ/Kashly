@@ -100,7 +100,7 @@ const DashboardPage = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-xs font-mono tracking-wide text-[#BDFE00] mb-2.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-xs font-mono tracking-wide text-[#BDFE00] mb-2.5">
             <span className="w-2 h-2 rounded-full bg-[#BDFE00] animate-pulse" />
             DASHBOARD OVERVIEW
           </div>
@@ -116,7 +116,7 @@ const DashboardPage = () => {
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard/wallet"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#BDFE00] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)] transition-all active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#BDFE00] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)] transition-all active:scale-95"
           >
             <LuZap size={14} />
             New Transaction
@@ -126,7 +126,7 @@ const DashboardPage = () => {
 
       {/* Error Retry Banner */}
       {fetchError && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
           <span>{fetchError}</span>
           <button
             type="button"
@@ -134,7 +134,7 @@ const DashboardPage = () => {
               setLoading(true);
               setRefreshKey((prev) => prev + 1);
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-rose-500/20 px-3 py-1.5 font-semibold text-white hover:bg-rose-500/30 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 bg-rose-500/20 px-3 py-1.5 font-semibold text-white hover:bg-rose-500/30 transition-colors cursor-pointer"
           >
             <LuRefreshCw size={12} />
             Retry
@@ -147,40 +147,40 @@ const DashboardPage = () => {
         {loading ? (
           <>
             {/* Balance Skeleton */}
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#BDFE00]/10 via-slate-900/60 to-slate-900/40 border border-[#BDFE00]/20 p-5 backdrop-blur-xl">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#BDFE00]/10 via-slate-900/60 to-slate-900/40 border border-[#BDFE00]/20 p-5 backdrop-blur-xl">
               <div className="flex items-center justify-between mb-3">
                 <div className="h-3 w-20 rounded bg-white/10 animate-pulse" />
-                <div className="w-8 h-8 rounded-lg bg-[#BDFE00]/10 animate-pulse" />
+                <div className="w-8 h-8 bg-[#BDFE00]/10 animate-pulse" />
               </div>
               <div className="h-8 w-32 rounded bg-white/10 animate-pulse" />
               <div className="h-2 w-24 rounded bg-white/5 animate-pulse mt-2" />
             </div>
 
             {/* Income Skeleton */}
-            <div className="rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl">
+            <div className="bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5">
               <div className="flex items-center justify-between mb-3">
                 <div className="h-3 w-24 rounded bg-white/10 animate-pulse" />
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 animate-pulse" />
+                <div className="w-8 h-8 bg-emerald-500/10 animate-pulse" />
               </div>
               <div className="h-8 w-28 rounded bg-white/10 animate-pulse" />
               <div className="h-2 w-20 rounded bg-white/5 animate-pulse mt-2" />
             </div>
 
             {/* Expense Skeleton */}
-            <div className="rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl">
+            <div className="bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5">
               <div className="flex items-center justify-between mb-3">
                 <div className="h-3 w-24 rounded bg-white/10 animate-pulse" />
-                <div className="w-8 h-8 rounded-lg bg-rose-500/10 animate-pulse" />
+                <div className="w-8 h-8 bg-rose-500/10 animate-pulse" />
               </div>
               <div className="h-8 w-28 rounded bg-white/10 animate-pulse" />
               <div className="h-2 w-20 rounded bg-white/5 animate-pulse mt-2" />
             </div>
 
             {/* Credits Skeleton */}
-            <div className="rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl">
+            <div className="bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5">
               <div className="flex items-center justify-between mb-3">
                 <div className="h-3 w-20 rounded bg-white/10 animate-pulse" />
-                <div className="w-8 h-8 rounded-lg bg-[#1FBFD8]/10 animate-pulse" />
+                <div className="w-8 h-8 bg-[#1FBFD8]/10 animate-pulse" />
               </div>
               <div className="h-8 w-16 rounded bg-white/10 animate-pulse" />
               <div className="h-2 w-28 rounded bg-white/5 animate-pulse mt-2" />
@@ -189,12 +189,12 @@ const DashboardPage = () => {
         ) : (
           <>
             {/* Balance */}
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#BDFE00]/10 via-slate-900/60 to-slate-900/40 border border-[#BDFE00]/20 p-5 backdrop-blur-xl">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#BDFE00]/10 via-slate-900/60 to-slate-900/40 border border-[#BDFE00]/20 p-5 backdrop-blur-xl">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
                   Total Balance
                 </span>
-                <div className="w-8 h-8 rounded-lg bg-[#BDFE00]/10 flex items-center justify-center text-[#BDFE00]">
+                <div className="w-8 h-8 bg-[#BDFE00]/10 flex items-center justify-center text-[#BDFE00]">
                   <IoWallet size={16} />
                 </div>
               </div>
@@ -207,12 +207,12 @@ const DashboardPage = () => {
             </div>
 
             {/* Income */}
-            <div className="rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl">
+            <div className="bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
                   Monthly Income
                 </span>
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                <div className="w-8 h-8 bg-emerald-500/10 flex items-center justify-center text-emerald-400">
                   <LuTrendingUp size={16} />
                 </div>
               </div>
@@ -225,12 +225,12 @@ const DashboardPage = () => {
             </div>
 
             {/* Expense */}
-            <div className="rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl">
+            <div className="bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
                   Monthly Expense
                 </span>
-                <div className="w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-400">
+                <div className="w-8 h-8 bg-rose-500/10 flex items-center justify-center text-rose-400">
                   <LuTrendingDown size={16} />
                 </div>
               </div>
@@ -243,12 +243,12 @@ const DashboardPage = () => {
             </div>
 
             {/* Credits */}
-            <div className="rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl">
+            <div className="bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
                   Credits Left
                 </span>
-                <div className="w-8 h-8 rounded-lg bg-[#1FBFD8]/10 flex items-center justify-center text-[#1FBFD8]">
+                <div className="w-8 h-8 bg-[#1FBFD8]/10 flex items-center justify-center text-[#1FBFD8]">
                   <LuCreditCard size={16} />
                 </div>
               </div>
@@ -269,7 +269,7 @@ const DashboardPage = () => {
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent Transactions */}
-        <div className="lg:col-span-2 rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl overflow-hidden">
+        <div className="lg:col-span-2 bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] overflow-hidden">
           <div className="flex items-center justify-between p-5 border-b border-white/10">
             <div className="flex items-center gap-2">
               <LuClock size={16} className="text-[#BDFE00]" />
@@ -289,7 +289,7 @@ const DashboardPage = () => {
             {loading ? (
               Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="flex items-center gap-4 p-4 animate-pulse">
-                  <div className="h-10 w-10 rounded-xl bg-white/5" />
+                  <div className="h-10 w-10 bg-white/5" />
                   <div className="flex-1 space-y-2">
                     <div className="h-3 w-24 rounded bg-white/5" />
                     <div className="h-2 w-16 rounded bg-white/5" />
@@ -304,7 +304,7 @@ const DashboardPage = () => {
                   className="flex items-center gap-4 p-4 hover:bg-white/[0.02] transition-colors"
                 >
                   <div
-                    className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${
+                    className={`h-10 w-10 flex items-center justify-center shrink-0 ${
                       txn.transactionType === "income"
                         ? "bg-emerald-500/10 text-emerald-400"
                         : "bg-rose-500/10 text-rose-400"
@@ -354,7 +354,7 @@ const DashboardPage = () => {
         {/* Right Sidebar */}
         <div className="space-y-6">
           {/* Quick Actions */}
-          <div className="rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl">
+          <div className="bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5">
             <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono mb-4 flex items-center gap-2">
               <LuZap size={14} className="text-[#BDFE00]" />
               Quick Actions
@@ -362,9 +362,9 @@ const DashboardPage = () => {
             <div className="space-y-2">
               <Link
                 href="/dashboard/wallet"
-                className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-[#BDFE00]/30 transition-all group"
+                className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-[#BDFE00]/30 transition-all group"
               >
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                <div className="w-8 h-8 bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
                   <LuTrendingUp size={14} />
                 </div>
                 <span className="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">
@@ -373,9 +373,9 @@ const DashboardPage = () => {
               </Link>
               <Link
                 href="/dashboard/wallet"
-                className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-[#BDFE00]/30 transition-all group"
+                className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-[#BDFE00]/30 transition-all group"
               >
-                <div className="w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-400 group-hover:scale-110 transition-transform">
+                <div className="w-8 h-8 bg-rose-500/10 flex items-center justify-center text-rose-400 group-hover:scale-110 transition-transform">
                   <LuTrendingDown size={14} />
                 </div>
                 <span className="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">
@@ -384,9 +384,9 @@ const DashboardPage = () => {
               </Link>
               <Link
                 href="/dashboard/budgets"
-                className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-[#BDFE00]/30 transition-all group"
+                className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-[#BDFE00]/30 transition-all group"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#1FBFD8]/10 flex items-center justify-center text-[#1FBFD8] group-hover:scale-110 transition-transform">
+                <div className="w-8 h-8 bg-[#1FBFD8]/10 flex items-center justify-center text-[#1FBFD8] group-hover:scale-110 transition-transform">
                   <LuWallet size={14} />
                 </div>
                 <span className="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">
@@ -397,7 +397,7 @@ const DashboardPage = () => {
           </div>
 
           {/* Account Info */}
-          <div className="rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl">
+          <div className="bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5">
             <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono mb-4 flex items-center gap-2">
               <LuShield size={14} className="text-[#BDFE00]" />
               Account
@@ -406,7 +406,7 @@ const DashboardPage = () => {
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-400 font-mono">Role</span>
                 <span
-                  className={`text-xs font-bold font-mono px-2 py-0.5 rounded-md ${
+                  className={`text-xs font-bold font-mono px-2 py-0.5 ${
                     user?.role === "admin"
                       ? "bg-[#1FBFD8]/10 text-[#1FBFD8] border border-[#1FBFD8]/30"
                       : "bg-white/5 text-slate-400 border border-white/10"
@@ -423,7 +423,7 @@ const DashboardPage = () => {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-400 font-mono">Status</span>
-                <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                <span className="text-xs font-bold font-mono px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                   ACTIVE
                 </span>
               </div>

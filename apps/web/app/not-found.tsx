@@ -6,7 +6,7 @@ import { LuHouse, LuArrowLeft, LuSearch } from "react-icons/lu";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0B0F17] text-white p-4 relative overflow-hidden">
+    <div className="flex min-h-screen items-center justify-center bg-[#110F0E] text-white p-4 relative overflow-hidden">
       {/* Background Effects */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#BDFE00]/5 blur-[140px] pointer-events-none rounded-full" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[400px] bg-rose-500/5 blur-[160px] pointer-events-none rounded-full" />
@@ -26,7 +26,7 @@ export default function NotFound() {
 
         {/* Content */}
         <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-xs font-mono tracking-wide text-rose-400">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-rose-500/10 border border-rose-500/20 text-xs font-mono tracking-wide text-rose-400">
             <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
             PAGE NOT FOUND
           </div>
@@ -44,7 +44,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#BDFE00] text-black font-semibold hover:bg-[#aef000] hover:shadow-[0_0_25px_rgba(189,254,0,0.4)] transition-all duration-300 transform active:scale-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#BDFE00] text-black font-semibold hover:bg-[#aef000] hover:shadow-[0_0_25px_rgba(189,254,0,0.4)] transition-all duration-300 transform active:scale-95"
           >
             <LuHouse className="w-5 h-5" />
             <span>Go Home</span>
@@ -52,7 +52,7 @@ export default function NotFound() {
 
           <button
             onClick={() => window.history.back()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/10 hover:border-white/20 font-medium backdrop-blur-md transition-all duration-300 transform active:scale-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/10 hover:border-white/20 font-medium backdrop-blur-md transition-all duration-300 transform active:scale-95"
           >
             <LuArrowLeft className="w-5 h-5" />
             <span>Go Back</span>

@@ -37,14 +37,14 @@ const NoCreditsModal: React.FC<NoCreditsModalProps> = ({ isOpen, onClose }) => {
           aria-modal="true"
           aria-labelledby="no-credits-modal-title"
           tabIndex={-1}
-          className="pointer-events-auto relative w-full max-w-md rounded-3xl bg-[#0B0F17]/95 border border-rose-500/30 backdrop-blur-xl shadow-2xl overflow-y-auto overflow-x-hidden max-h-[calc(100dvh-2rem)]"
+          className="pointer-events-auto relative w-full max-w-md bg-[#110F0E]/95 border border-rose-500/30 backdrop-blur-xl shadow-2xl overflow-y-auto overflow-x-hidden max-h-[calc(100dvh-2rem)]"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button */}
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-4 top-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer z-10"
+            className="absolute right-4 top-4 p-2 text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer z-10"
           >
             <FiX size={20} />
           </button>
@@ -52,7 +52,7 @@ const NoCreditsModal: React.FC<NoCreditsModalProps> = ({ isOpen, onClose }) => {
           {/* Content */}
           <div className="p-6 sm:p-8 text-center">
             {/* Icon */}
-            <div className="mx-auto w-16 h-16 rounded-2xl bg-rose-500/10 flex items-center justify-center mb-4">
+            <div className="mx-auto w-16 h-16 bg-rose-500/10 flex items-center justify-center mb-4">
               <FiMessageCircle className="w-8 h-8 text-rose-400" />
             </div>
 
@@ -67,7 +67,7 @@ const NoCreditsModal: React.FC<NoCreditsModalProps> = ({ isOpen, onClose }) => {
             </p>
 
             {/* Admin Contact Info */}
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-4 mb-6">
+            <div className="bg-white/5 border border-white/10 p-4 mb-6">
               <p className="text-xs text-slate-400 mb-2 font-mono uppercase tracking-wider">
                 Contact Admin
               </p>
@@ -86,7 +86,7 @@ const NoCreditsModal: React.FC<NoCreditsModalProps> = ({ isOpen, onClose }) => {
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] text-white font-semibold hover:bg-[#20BA5A] hover:shadow-[0_0_20px_rgba(37,211,102,0.3)] transition-all duration-300 transform active:scale-95"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366] text-white font-semibold hover:bg-[#20BA5A] hover:shadow-[0_0_20px_rgba(37,211,102,0.3)] transition-all duration-300 transform active:scale-95"
               >
                 <FiPhone className="w-5 h-5" />
                 <span>Contact via WhatsApp</span>
@@ -96,7 +96,7 @@ const NoCreditsModal: React.FC<NoCreditsModalProps> = ({ isOpen, onClose }) => {
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full py-3 text-xs font-mono font-semibold rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
+                className="w-full py-3 text-xs font-mono font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
               >
                 Close
               </button>

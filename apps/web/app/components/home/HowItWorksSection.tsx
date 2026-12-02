@@ -16,8 +16,8 @@ export function HowItWorksSection() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
           {/* Step 1 */}
           <div className="relative">
-            <div className="p-6 rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl hover:border-[#BDFE00]/40 transition-all duration-300 group h-full">
-              <div className="w-12 h-12 rounded-xl bg-[#BDFE00]/10 flex items-center justify-center text-[#BDFE00] mb-4 group-hover:scale-110 transition-transform">
+            <div className="p-6 bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] hover:border-[#BDFE00]/40 transition-all duration-300 group h-full">
+              <div className="w-12 h-12 bg-[#BDFE00]/10 flex items-center justify-center text-[#BDFE00] mb-4 group-hover:scale-110 transition-transform">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
@@ -37,8 +37,8 @@ export function HowItWorksSection() {
 
           {/* Step 2 */}
           <div className="relative">
-            <div className="p-6 rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl hover:border-[#BDFE00]/40 transition-all duration-300 group h-full">
-              <div className="w-12 h-12 rounded-xl bg-[#BDFE00]/10 flex items-center justify-center text-[#BDFE00] mb-4 group-hover:scale-110 transition-transform">
+            <div className="p-6 bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] hover:border-[#BDFE00]/40 transition-all duration-300 group h-full">
+              <div className="w-12 h-12 bg-[#BDFE00]/10 flex items-center justify-center text-[#BDFE00] mb-4 group-hover:scale-110 transition-transform">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                 </svg>
@@ -58,8 +58,8 @@ export function HowItWorksSection() {
 
           {/* Step 3 */}
           <div className="relative">
-            <div className="p-6 rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl hover:border-[#BDFE00]/40 transition-all duration-300 group h-full">
-              <div className="w-12 h-12 rounded-xl bg-[#BDFE00]/10 flex items-center justify-center text-[#BDFE00] mb-4 group-hover:scale-110 transition-transform">
+            <div className="p-6 bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] hover:border-[#BDFE00]/40 transition-all duration-300 group h-full">
+              <div className="w-12 h-12 bg-[#BDFE00]/10 flex items-center justify-center text-[#BDFE00] mb-4 group-hover:scale-110 transition-transform">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
@@ -79,8 +79,8 @@ export function HowItWorksSection() {
 
           {/* Step 4 */}
           <div className="relative">
-            <div className="p-6 rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl hover:border-[#1FBFD8]/40 transition-all duration-300 group h-full">
-              <div className="w-12 h-12 rounded-xl bg-[#1FBFD8]/10 flex items-center justify-center text-[#1FBFD8] mb-4 group-hover:scale-110 transition-transform">
+            <div className="p-6 bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] hover:border-[#1FBFD8]/40 transition-all duration-300 group h-full">
+              <div className="w-12 h-12 bg-[#1FBFD8]/10 flex items-center justify-center text-[#1FBFD8] mb-4 group-hover:scale-110 transition-transform">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>

@@ -213,13 +213,13 @@ const BudgetModal: React.FC<BudgetModalProps> = ({
           aria-modal="true"
           aria-labelledby="budget-modal-title"
           tabIndex={-1}
-          className="pointer-events-auto my-auto w-full max-w-md rounded-3xl bg-[#0B0F17] border border-white/10 shadow-2xl overflow-y-auto overflow-x-hidden max-h-[calc(100dvh-2rem)]"
+          className="pointer-events-auto my-auto w-full max-w-md bg-[#110F0E] border border-white/10 shadow-2xl overflow-y-auto overflow-x-hidden max-h-[calc(100dvh-2rem)]"
         >
           {/* Header */}
           <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-[10px] font-mono tracking-wide text-[#BDFE00] mb-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#BDFE00] animate-pulse" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-[10px] font-mono tracking-wide text-[#BDFE00] mb-1">
+                <span className="w-1.5 h-1.5 bg-[#BDFE00] animate-pulse" />
                 BUDGET TARGET
               </div>
               <h2
@@ -246,13 +246,13 @@ const BudgetModal: React.FC<BudgetModalProps> = ({
               </label>
               <select
                 {...register("category", { required: "Category is required" })}
-                className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+                className="w-full px-4 py-3 border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
               >
                 {expenseCategories.map((cat) => (
                   <option
                     key={cat}
                     value={cat}
-                    className="bg-[#0B0F17] text-white"
+                    className="bg-[#110F0E] text-white"
                   >
                     {cat}
                   </option>
@@ -277,7 +277,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({
                   required: "Budget limit is required",
                   min: { value: 1, message: "Limit must be greater than 0" },
                 })}
-                className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white font-mono placeholder:text-slate-500 focus:outline-none focus:border-[#BDFE00]/60 transition-colors"
+                className="w-full px-4 py-3 border border-white/10 bg-white/5 text-white font-mono placeholder:text-slate-500 focus:outline-none focus:border-[#BDFE00]/60 transition-colors"
               />
               {errors.limit && (
                 <p className="text-rose-400 text-xs mt-1.5">
@@ -294,13 +294,13 @@ const BudgetModal: React.FC<BudgetModalProps> = ({
                 </label>
                 <select
                   {...register("month", { required: "Month is required" })}
-                  className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+                  className="w-full px-4 py-3 border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
                 >
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((month) => (
                     <option
                       key={month}
                       value={month}
-                      className="bg-[#0B0F17] text-white"
+                      className="bg-[#110F0E] text-white"
                     >
                       {new Date(0, month - 1).toLocaleString("default", {
                         month: "long",
@@ -329,7 +329,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({
                       message: "Year cannot be in the past",
                     },
                   })}
-                  className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white font-mono placeholder:text-slate-500 focus:outline-none focus:border-[#BDFE00]/60 transition-colors"
+                  className="w-full px-4 py-3 border border-white/10 bg-white/5 text-white font-mono placeholder:text-slate-500 focus:outline-none focus:border-[#BDFE00]/60 transition-colors"
                 />
                 {errors.year && (
                   <p className="text-rose-400 text-xs mt-1.5">
@@ -350,7 +350,7 @@ const BudgetModal: React.FC<BudgetModalProps> = ({
                   rows={3}
                   placeholder="Add a reference note..."
                   {...register("note")}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white placeholder:text-slate-500 focus:outline-none focus:border-[#BDFE00]/60 transition-colors resize-none"
+                  className="w-full pl-10 pr-4 py-3 border border-white/10 bg-white/5 text-white placeholder:text-slate-500 focus:outline-none focus:border-[#BDFE00]/60 transition-colors resize-none"
                 />
               </div>
             </div>
@@ -360,14 +360,14 @@ const BudgetModal: React.FC<BudgetModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 px-4 py-3 rounded-xl font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                className="flex-1 px-4 py-3 font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isLoading}
-                className="flex-1 px-4 py-3 rounded-xl font-semibold bg-[#BDFE00] text-black hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)] transition-all cursor-pointer disabled:opacity-50"
+                className="flex-1 px-4 py-3 font-semibold bg-[#BDFE00] text-black hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)] transition-all cursor-pointer disabled:opacity-50"
               >
                 {isLoading
                   ? "Saving..."

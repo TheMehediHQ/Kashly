@@ -32,7 +32,7 @@ const BottomNav = () => {
   );
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden border-t border-white/10 bg-[#0B0F17]/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden border-t border-white/10 bg-[#110F0E]/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]">
       <div className="flex items-center justify-around px-1 py-2">
         {visibleItems.map((item) => {
           const isActive =
@@ -45,7 +45,7 @@ const BottomNav = () => {
             <Link
               key={item.name}
               href={item.href}
-              className="flex flex-1 flex-col items-center gap-0.5 px-1 py-1.5 rounded-xl transition-colors min-w-0"
+              className="flex flex-1 flex-col items-center gap-0.5 px-1 py-1.5 transition-colors min-w-0"
             >
               <Icon
                 size={18}

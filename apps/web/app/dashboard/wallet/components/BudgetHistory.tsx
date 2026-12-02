@@ -105,7 +105,7 @@ const BudgetHistory: React.FC<BudgetHistoryProps> = ({ onRefresh }) => {
       showCancelButton: true,
       confirmButtonColor: "#dc2626",
       cancelButtonColor: "#334155",
-      background: "#0B0F17",
+      background: "#110F0E",
       color: "#ffffff",
       confirmButtonText: "Delete",
     }).then(async (result) => {
@@ -188,14 +188,14 @@ const BudgetHistory: React.FC<BudgetHistoryProps> = ({ onRefresh }) => {
       <div className="space-y-8">
         <div className="space-y-6">
           <div className="flex items-center gap-3">
-            <div className="h-8 w-24 rounded-xl bg-white/10 animate-pulse" />
+            <div className="h-8 w-24 bg-white/10 animate-pulse" />
             <div className="h-6 w-16 rounded-full bg-white/5 animate-pulse" />
           </div>
 
           {[1, 2].map((i) => (
             <div key={i} className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="h-6 w-36 rounded-lg bg-white/10 animate-pulse" />
+                <div className="h-6 w-36 bg-white/10 animate-pulse" />
                 <div className="h-5 w-12 rounded-full bg-white/5 animate-pulse" />
               </div>
 
@@ -203,18 +203,18 @@ const BudgetHistory: React.FC<BudgetHistoryProps> = ({ onRefresh }) => {
                 {[1, 2, 3].map((j) => (
                   <div
                     key={j}
-                    className="p-5 rounded-2xl border border-white/10 bg-slate-900/40 backdrop-blur-xl animate-pulse space-y-4"
+                    className="p-5 border border-[#38312C] bg-[#181513] animate-pulse space-y-4"
                   >
                     <div className="flex items-center justify-between">
                       <div className="h-5 w-24 rounded bg-white/10" />
                       <div className="flex gap-2">
-                        <div className="h-8 w-8 rounded-lg bg-white/5" />
-                        <div className="h-8 w-8 rounded-lg bg-white/5" />
+                        <div className="h-8 w-8 bg-white/5" />
+                        <div className="h-8 w-8 bg-white/5" />
                       </div>
                     </div>
 
-                    <div className="h-16 w-full rounded-xl bg-white/5" />
-                    <div className="h-2 w-full rounded-full bg-slate-800" />
+                    <div className="h-16 w-full bg-white/5" />
+                    <div className="h-2 w-full bg-slate-800" />
                   </div>
                 ))}
               </div>
@@ -242,11 +242,11 @@ const BudgetHistory: React.FC<BudgetHistoryProps> = ({ onRefresh }) => {
               onChange={(e) =>
                 setFilterMonth(e.target.value ? Number(e.target.value) : null)
               }
-              className="px-4 py-2.5 text-sm rounded-xl border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors w-full sm:w-40 cursor-pointer"
+              className="px-4 py-2.5 text-sm border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors w-full sm:w-40 cursor-pointer"
             >
-              <option value="" className="bg-[#0B0F17] text-white">All Months</option>
+              <option value="" className="bg-[#110F0E] text-white">All Months</option>
               {Array.from({ length: 12 }, (_, i) => i + 1).map((month) => (
-                <option key={month} value={month} className="bg-[#0B0F17] text-white">
+                <option key={month} value={month} className="bg-[#110F0E] text-white">
                   {monthNames[month]}
                 </option>
               ))}
@@ -258,11 +258,11 @@ const BudgetHistory: React.FC<BudgetHistoryProps> = ({ onRefresh }) => {
               onChange={(e) =>
                 setFilterYear(e.target.value ? Number(e.target.value) : null)
               }
-              className="px-4 py-2.5 text-sm rounded-xl border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors w-full sm:w-40 cursor-pointer"
+              className="px-4 py-2.5 text-sm border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors w-full sm:w-40 cursor-pointer"
             >
-              <option value="" className="bg-[#0B0F17] text-white">All Years</option>
+              <option value="" className="bg-[#110F0E] text-white">All Years</option>
               {allYears.map((year) => (
-                <option key={year} value={year} className="bg-[#0B0F17] text-white">
+                <option key={year} value={year} className="bg-[#110F0E] text-white">
                   {year}
                 </option>
               ))}
@@ -272,7 +272,7 @@ const BudgetHistory: React.FC<BudgetHistoryProps> = ({ onRefresh }) => {
             {(filterMonth || filterYear) && (
               <button
                 onClick={handleClearFilter}
-                className="px-4 py-2.5 text-sm rounded-xl font-medium border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                className="px-4 py-2.5 text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
               >
                 Clear Filters
               </button>
@@ -283,16 +283,16 @@ const BudgetHistory: React.FC<BudgetHistoryProps> = ({ onRefresh }) => {
 
       {/* Empty States */}
       {budgets.length === 0 ? (
-        <div className="text-center py-16 rounded-2xl border border-dashed border-white/10 bg-slate-900/20 text-slate-400">
+        <div className="text-center py-16 border border-dashed border-[#38312C] bg-[#151210] text-slate-400">
           <p className="text-lg font-bold text-white">No budgets found</p>
           <p className="text-sm text-slate-400 mt-1">Create a budget target to get started</p>
         </div>
       ) : filteredBudgets.length === 0 ? (
-        <div className="text-center py-16 rounded-2xl border border-dashed border-white/10 bg-slate-900/20 text-slate-400 space-y-4">
+        <div className="text-center py-16 border border-dashed border-[#38312C] bg-[#151210] text-slate-400 space-y-4">
           <p className="text-lg font-bold text-white">No budgets match your filters</p>
           <button
             onClick={handleClearFilter}
-            className="px-5 py-2.5 rounded-xl font-semibold bg-[#BDFE00] text-black hover:bg-[#aef000] transition-all cursor-pointer text-sm"
+            className="px-5 py-2.5 font-semibold bg-[#BDFE00] text-black hover:bg-[#aef000] transition-all cursor-pointer text-sm"
           >
             Clear Filters
           </button>
@@ -347,7 +347,7 @@ const BudgetHistory: React.FC<BudgetHistoryProps> = ({ onRefresh }) => {
                           const totalLeft = totalLimit - totalSpent;
                           
                           return (
-                            <div className="rounded-2xl border border-white/10 bg-slate-900/40 backdrop-blur-xl p-5">
+                            <div className="border border-[#38312C] bg-[#181513] p-5 shadow-[4px_4px_0px_#000000]">
                               <div className="grid grid-cols-3 gap-4 font-mono text-center sm:text-left">
                                 <div>
                                   <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
@@ -402,24 +402,24 @@ const BudgetHistory: React.FC<BudgetHistoryProps> = ({ onRefresh }) => {
                             return (
                               <div
                                 key={budget._id}
-                                className="p-5 rounded-2xl border border-white/10 bg-slate-900/40 backdrop-blur-xl hover:border-white/20 transition-all duration-300 shadow-xl"
+                                className="p-5 border border-[#38312C] bg-[#181513] hover:border-[#5C5149] transition-all duration-300 shadow-[4px_4px_0px_#000000]"
                               >
                                 {/* Card Header */}
-                                <div className="flex items-center justify-between mb-3">
+                                <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-dashed border-[#38312C]">
                                   <h4 className="text-base font-bold text-white tracking-wide">
                                     {budget.category}
                                   </h4>
                                   <div className="flex gap-1.5">
                                     <button
                                       onClick={() => handleEdit(budget._id)}
-                                      className="p-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                                      className="p-1.5 bg-[#13100E] border border-[#38312C] text-slate-400 hover:text-white hover:border-[#5C5149] transition-colors cursor-pointer"
                                       title="Edit budget"
                                     >
                                       <FiEdit2 className="w-3.5 h-3.5" />
                                     </button>
                                     <button
                                       onClick={() => handleDelete(budget._id)}
-                                      className="p-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                                      className="p-1.5 bg-[#13100E] border border-[#38312C] text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 hover:border-rose-500/30 transition-colors cursor-pointer"
                                       title="Delete budget"
                                     >
                                       <FiTrash2 className="w-3.5 h-3.5" />
@@ -428,7 +428,7 @@ const BudgetHistory: React.FC<BudgetHistoryProps> = ({ onRefresh }) => {
                                 </div>
 
                                 {/* Amount Summary Grid */}
-                                <div className="grid grid-cols-2 gap-3 mb-3 p-3 rounded-xl bg-white/5 border border-white/5 font-mono">
+                                <div className="grid grid-cols-2 gap-3 mb-3 p-3 bg-[#13100E] border border-dashed border-[#38312C] font-mono">
                                   <div>
                                     <p className="text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">
                                       Spent
@@ -448,16 +448,16 @@ const BudgetHistory: React.FC<BudgetHistoryProps> = ({ onRefresh }) => {
                                 </div>
 
                                 {budget.note && (
-                                  <p className="mb-3 text-xs italic text-slate-400 bg-white/[0.02] p-2 rounded-lg border border-white/5">
+                                  <p className="mb-3 text-xs italic text-slate-400 bg-[#13100E] p-2 border border-dashed border-[#38312C]">
                                     "{budget.note}"
                                   </p>
                                 )}
 
                                 {/* Progress Bar */}
                                 <div className="mb-2.5">
-                                  <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden p-0.5 border border-white/5">
+                                  <div className="w-full h-2.5 bg-[#110F0E] overflow-hidden p-0.5 border border-[#38312C]">
                                     <div
-                                      className={`h-full rounded-full ${getProgressColor()} transition-all duration-300`}
+                                      className={`h-full ${getProgressColor()} transition-all duration-300`}
                                       style={{ width: `${percentage}%` }}
                                     />
                                   </div>
@@ -494,7 +494,7 @@ const BudgetHistory: React.FC<BudgetHistoryProps> = ({ onRefresh }) => {
           <button
             onClick={loadMore}
             disabled={isLoadingMore}
-            className="px-6 py-3 rounded-xl font-semibold border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white transition-all cursor-pointer disabled:opacity-50"
+            className="px-6 py-3 font-semibold border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white transition-all cursor-pointer disabled:opacity-50"
           >
             {isLoadingMore ? "Loading..." : "Load More Budgets"}
           </button>

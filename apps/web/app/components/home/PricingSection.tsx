@@ -74,16 +74,16 @@ export function PricingSection() {
           {plans.map((plan, index) => (
             <div
               key={index}
-              className={`relative rounded-2xl backdrop-blur-xl p-6 transition-all duration-300 ${
+              className={`relative backdrop-blur-xl p-6 transition-all duration-300 ${
                 plan.popular
                   ? "bg-gradient-to-br from-[#BDFE00]/10 via-slate-900/60 to-slate-900/40 border-2 border-[#BDFE00]/40 shadow-[0_0_30px_rgba(189,254,0,0.15)]"
-                  : "bg-slate-900/40 border border-white/10 hover:border-white/20"
+                  :"bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] hover:border-[#5C5149]"
               }`}
             >
               {/* Popular Badge */}
               {plan.popular && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <div className="px-4 py-1 rounded-full bg-[#BDFE00] text-black text-xs font-bold uppercase tracking-wider">
+                  <div className="px-4 py-1 bg-[#BDFE00] text-black text-xs font-bold uppercase tracking-wider">
                     Most Popular
                   </div>
                 </div>
@@ -136,7 +136,7 @@ export function PricingSection() {
               {/* CTA Button */}
               <button
                 onClick={() => handleGetStarted(plan.credits, plan.price)}
-                className={`w-full py-3 rounded-xl font-semibold text-sm transition-all duration-300 cursor-pointer ${
+                className={`w-full py-3 font-semibold text-sm transition-all duration-300 cursor-pointer ${
                   plan.popular
                     ? "bg-[#BDFE00] text-black hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)]"
                     : "bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white/20"

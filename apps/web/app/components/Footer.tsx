@@ -11,14 +11,14 @@ export default function Footer() {
   const whatsappLink = `https://wa.me/88${whatsappNumber}`;
 
   return (
-    <footer className="w-full bg-[#0B0F17] border-t border-white/10 relative z-10">
+    <footer className="w-full bg-[#110F0E] border-t border-white/10 relative z-10">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Brand Section */}
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl overflow-hidden shrink-0">
+              <div className="relative flex h-9 w-9 items-center justify-center overflow-hidden shrink-0">
                 <Image
                   src="/kashly.svg"
                   alt="Kashly Logo"

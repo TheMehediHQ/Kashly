@@ -14,7 +14,7 @@ export function AppPreviewSection() {
         </div>
 
         {/* Dashboard Mockup */}
-        <div className="relative rounded-2xl bg-[#0B0F17] border border-white/10 backdrop-blur-xl p-3 sm:p-6 shadow-2xl overflow-hidden">
+        <div className="relative bg-[#110F0E] border border-white/10 backdrop-blur-xl p-3 sm:p-6 shadow-2xl overflow-hidden">
           {/* Browser Bar */}
           <div className="flex items-center gap-2 mb-6 pb-4 border-b border-white/10">
             <div className="flex gap-1.5">
@@ -23,7 +23,7 @@ export function AppPreviewSection() {
               <div className="w-3 h-3 rounded-full bg-emerald-500/60" />
             </div>
             <div className="flex-1 flex justify-center">
-              <div className="px-4 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-400 font-mono">
+              <div className="px-4 py-1.5 bg-white/5 border border-white/10 text-xs text-slate-400 font-mono">
                 kashly.app/dashboard
               </div>
             </div>
@@ -34,7 +34,7 @@ export function AppPreviewSection() {
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-xs font-mono tracking-wide text-[#BDFE00] mb-2.5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-xs font-mono tracking-wide text-[#BDFE00] mb-2.5">
                   <span className="w-2 h-2 rounded-full bg-[#BDFE00] animate-pulse" />
                   DASHBOARD OVERVIEW
                 </div>
@@ -45,7 +45,7 @@ export function AppPreviewSection() {
                   Here's your financial summary for August 2026.
                 </p>
               </div>
-              <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#BDFE00] text-black text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#BDFE00] text-black text-xs font-bold uppercase tracking-wider">
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
@@ -56,10 +56,10 @@ export function AppPreviewSection() {
             {/* Stats Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Balance */}
-              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#BDFE00]/10 via-slate-900/60 to-slate-900/40 border border-[#BDFE00]/20 p-5 backdrop-blur-xl">
+              <div className="relative overflow-hidden bg-gradient-to-br from-[#BDFE00]/10 via-slate-900/60 to-slate-900/40 border border-[#BDFE00]/20 p-5 backdrop-blur-xl">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">Total Balance</span>
-                  <div className="w-8 h-8 rounded-lg bg-[#BDFE00]/10 flex items-center justify-center text-[#BDFE00]">
+                  <div className="w-8 h-8 bg-[#BDFE00]/10 flex items-center justify-center text-[#BDFE00]">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                     </svg>
@@ -70,10 +70,10 @@ export function AppPreviewSection() {
               </div>
 
               {/* Income */}
-              <div className="rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl">
+              <div className="bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">Monthly Income</span>
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                  <div className="w-8 h-8 bg-emerald-500/10 flex items-center justify-center text-emerald-400">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                     </svg>
@@ -84,10 +84,10 @@ export function AppPreviewSection() {
               </div>
 
               {/* Expense */}
-              <div className="rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl">
+              <div className="bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">Monthly Expense</span>
-                  <div className="w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-400">
+                  <div className="w-8 h-8 bg-rose-500/10 flex items-center justify-center text-rose-400">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
                     </svg>
@@ -98,10 +98,10 @@ export function AppPreviewSection() {
               </div>
 
               {/* Credits */}
-              <div className="rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl">
+              <div className="bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">Credits Left</span>
-                  <div className="w-8 h-8 rounded-lg bg-[#1FBFD8]/10 flex items-center justify-center text-[#1FBFD8]">
+                  <div className="w-8 h-8 bg-[#1FBFD8]/10 flex items-center justify-center text-[#1FBFD8]">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                     </svg>
@@ -115,7 +115,7 @@ export function AppPreviewSection() {
             {/* Main Content Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Recent Transactions */}
-              <div className="lg:col-span-2 rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-xl overflow-hidden">
+              <div className="lg:col-span-2 bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] overflow-hidden">
                 <div className="flex items-center justify-between p-5 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <svg className="w-4 h-4 text-[#BDFE00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -127,7 +127,7 @@ export function AppPreviewSection() {
                 </div>
                 <div className="divide-y divide-white/5">
                   <div className="flex items-center gap-4 p-4">
-                    <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0 bg-emerald-500/10 text-emerald-400">
+                    <div className="h-10 w-10 flex items-center justify-center shrink-0 bg-emerald-500/10 text-emerald-400">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                       </svg>
@@ -139,7 +139,7 @@ export function AppPreviewSection() {
                     <p className="text-sm font-bold font-mono text-emerald-400">+BDT 10,000</p>
                   </div>
                   <div className="flex items-center gap-4 p-4">
-                    <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0 bg-rose-500/10 text-rose-400">
+                    <div className="h-10 w-10 flex items-center justify-center shrink-0 bg-rose-500/10 text-rose-400">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
                       </svg>
@@ -151,7 +151,7 @@ export function AppPreviewSection() {
                     <p className="text-sm font-bold font-mono text-rose-400">-BDT 1,250</p>
                   </div>
                   <div className="flex items-center gap-4 p-4">
-                    <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0 bg-rose-500/10 text-rose-400">
+                    <div className="h-10 w-10 flex items-center justify-center shrink-0 bg-rose-500/10 text-rose-400">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
                       </svg>
@@ -166,7 +166,7 @@ export function AppPreviewSection() {
               </div>
 
               {/* Quick Actions */}
-              <div className="rounded-2xl bg-slate-900/40 border border-white/10 p-5 backdrop-blur-xl">
+              <div className="bg-[#181513] shadow-[4px_4px_0px_#000000] border border-[#38312C] p-5">
                 <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono mb-4 flex items-center gap-2">
                   <svg className="w-3.5 h-3.5 text-[#BDFE00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -174,24 +174,24 @@ export function AppPreviewSection() {
                   Quick Actions
                 </h2>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                  <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10">
+                    <div className="w-8 h-8 bg-emerald-500/10 flex items-center justify-center text-emerald-400">
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                       </svg>
                     </div>
                     <span className="text-sm font-medium text-slate-300">Add Income</span>
                   </div>
-                  <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
-                    <div className="w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-400">
+                  <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10">
+                    <div className="w-8 h-8 bg-rose-500/10 flex items-center justify-center text-rose-400">
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
                       </svg>
                     </div>
                     <span className="text-sm font-medium text-slate-300">Add Expense</span>
                   </div>
-                  <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
-                    <div className="w-8 h-8 rounded-lg bg-[#1FBFD8]/10 flex items-center justify-center text-[#1FBFD8]">
+                  <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10">
+                    <div className="w-8 h-8 bg-[#1FBFD8]/10 flex items-center justify-center text-[#1FBFD8]">
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                       </svg>
@@ -204,7 +204,7 @@ export function AppPreviewSection() {
           </div>
 
           {/* Glow Effect */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#BDFE00]/5 via-transparent to-transparent pointer-events-none rounded-2xl" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#BDFE00]/5 via-transparent to-transparent pointer-events-none" />
         </div>
 
         {/* Feature Highlights */}

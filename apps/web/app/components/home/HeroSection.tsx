@@ -9,7 +9,7 @@ export function HeroSection() {
     <section className="w-full pt-20 pb-16 md:pt-32 md:pb-24 px-4 relative z-10">
       <div className="max-w-4xl mx-auto text-center space-y-6">
         {/* Badge Tag */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono tracking-wide text-[#BDFE00]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 text-xs font-mono tracking-wide text-[#BDFE00]">
           <span className="w-2 h-2 rounded-full bg-[#BDFE00] animate-pulse" />
           KASHLY FINANCIAL PLATFORM
         </div>
@@ -28,7 +28,7 @@ export function HeroSection() {
           {/* Primary CTA */}
           <Link
             href="/login"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#BDFE00] text-black font-semibold hover:bg-[#aef000] hover:shadow-[0_0_25px_rgba(189,254,0,0.4)] transition-all duration-300 transform active:scale-95 text-center"
+            className="w-full sm:w-auto px-8 py-3.5 bg-[#BDFE00] text-black font-semibold hover:bg-[#aef000] hover:shadow-[0_0_25px_rgba(189,254,0,0.4)] transition-all duration-300 transform active:scale-95 text-center"
           >
             Get Started For Free
           </Link>
@@ -38,7 +38,7 @@ export function HeroSection() {
             href="https://github.com/TheMehediHQ/Kashly"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/10 hover:border-white/20 font-medium backdrop-blur-md transition-all duration-300 transform active:scale-95"
+            className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-3.5 bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/10 hover:border-white/20 font-medium backdrop-blur-md transition-all duration-300 transform active:scale-95"
           >
             <LuGithub size={19} />
             <span>Star on GitHub</span>

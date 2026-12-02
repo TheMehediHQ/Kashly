@@ -264,7 +264,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
           aria-modal="true"
           aria-labelledby="edit-transaction-modal-title"
           tabIndex={-1}
-          className="pointer-events-auto relative w-full max-w-md rounded-3xl border border-white/10 bg-[#0B0F17] shadow-2xl overflow-hidden max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh]"
+          className="pointer-events-auto relative w-full max-w-md border border-white/10 bg-[#110F0E] shadow-2xl overflow-hidden max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh]"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="overflow-y-auto max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] p-6 sm:p-8">
@@ -272,14 +272,14 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
               <div>
                 <div
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wide mb-1 ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-mono tracking-wide mb-1 ${
                     isIncome
                       ? "bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-[#BDFE00]"
                       : "bg-rose-500/10 border border-rose-500/20 text-rose-400"
                   }`}
                 >
                   <span
-                    className={`w-1.5 h-1.5 rounded-full animate-pulse ${isIncome ? "bg-[#BDFE00]" : "bg-rose-400"}`}
+                    className={`w-1.5 h-1.5 animate-pulse ${isIncome ?"bg-[#BDFE00]" :"bg-rose-400"}`}
                   />
                   EDIT {label.toUpperCase()}
                 </div>
@@ -305,7 +305,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                 {!preview ? (
                   <div
                     onClick={() => fileInputRef.current?.click()}
-                    className="group relative flex h-24 w-24 sm:h-28 sm:w-28 cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-white/5 hover:border-[#BDFE00]/50 hover:bg-white/10 transition-all duration-300"
+                    className="group relative flex h-24 w-24 sm:h-28 sm:w-28 cursor-pointer flex-col items-center justify-center border border-dashed border-white/10 bg-white/5 hover:border-[#BDFE00]/50 hover:bg-white/10 transition-all duration-300"
                   >
                     <FiUploadCloud
                       size={24}
@@ -332,7 +332,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                       src={preview || ""}
                       alt="Preview"
                       fill
-                      className="rounded-2xl object-cover border border-white/10"
+                      className="object-cover border border-white/10"
                     />
                     <button
                       type="button"
@@ -340,7 +340,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                         setPreview(null);
                         setValue("attachment", "");
                       }}
-                      className="absolute inset-0 flex items-center justify-center bg-black/60 text-rose-400 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                      className="absolute inset-0 flex items-center justify-center bg-black/60 text-rose-400 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                     >
                       <FiTrash2 size={20} />
                     </button>
@@ -349,7 +349,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
               </div>
 
               {/* Amount Display */}
-              <div className="rounded-2xl p-5 bg-white/5 border border-white/10 focus-within:border-[#BDFE00]/60 transition-colors">
+              <div className="p-5 bg-white/5 border border-white/10 focus-within:border-[#BDFE00]/60 transition-colors">
                 <p
                   className={`text-[10px] font-mono font-bold uppercase tracking-widest mb-1 ${
                     isIncome ? "text-[#BDFE00]" : "text-rose-400"
@@ -397,13 +397,13 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                   />
                   <select
                     {...register("category", { required: true })}
-                    className="w-full appearance-none rounded-xl border border-white/10 bg-white/5 pl-10 pr-9 py-3 text-sm font-medium text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+                    className="w-full appearance-none border border-white/10 bg-white/5 pl-10 pr-9 py-3 text-sm font-medium text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
                   >
                     {categories.map((cat) => (
                       <option
                         key={cat}
                         value={cat}
-                        className="bg-[#0B0F17] text-white"
+                        className="bg-[#110F0E] text-white"
                       >
                         {cat}
                       </option>
@@ -420,27 +420,27 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                   />
                   <select
                     {...register("method", { required: true })}
-                    className="w-full appearance-none rounded-xl border border-white/10 bg-white/5 pl-10 pr-9 py-3 text-sm font-medium text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+                    className="w-full appearance-none border border-white/10 bg-white/5 pl-10 pr-9 py-3 text-sm font-medium text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
                   >
-                    <option value="Cash" className="bg-[#0B0F17] text-white">
+                    <option value="Cash" className="bg-[#110F0E] text-white">
                       Cash
                     </option>
-                    <option value="bKash" className="bg-[#0B0F17] text-white">
+                    <option value="bKash" className="bg-[#110F0E] text-white">
                       BKash
                     </option>
-                    <option value="Nagad" className="bg-[#0B0F17] text-white">
+                    <option value="Nagad" className="bg-[#110F0E] text-white">
                       Nagad
                     </option>
-                    <option value="Rocket" className="bg-[#0B0F17] text-white">
+                    <option value="Rocket" className="bg-[#110F0E] text-white">
                       Rocket
                     </option>
-                    <option value="Bank" className="bg-[#0B0F17] text-white">
+                    <option value="Bank" className="bg-[#110F0E] text-white">
                       Bank Transfer
                     </option>
-                    <option value="Card" className="bg-[#0B0F17] text-white">
+                    <option value="Card" className="bg-[#110F0E] text-white">
                       Card
                     </option>
-                    <option value="Other" className="bg-[#0B0F17] text-white">
+                    <option value="Other" className="bg-[#110F0E] text-white">
                       Other
                     </option>
                   </select>
@@ -455,7 +455,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                   <input
                     type="date"
                     {...register("date", { required: true })}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 pl-10 pr-3 py-3 text-sm font-medium text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+                    className="w-full border border-white/10 bg-white/5 pl-10 pr-3 py-3 text-sm font-medium text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
                   />
                 </div>
                 <div className="relative">
@@ -463,7 +463,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                   <input
                     type="time"
                     {...register("time", { required: true })}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 pl-10 pr-3 py-3 text-sm font-medium text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+                    className="w-full border border-white/10 bg-white/5 pl-10 pr-3 py-3 text-sm font-medium text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
                   />
                 </div>
               </div>
@@ -475,7 +475,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                   placeholder="Add a reference note..."
                   rows={3}
                   {...register("note")}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 pl-10 pr-4 py-3 text-sm font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-[#BDFE00]/60 transition-colors resize-none"
+                  className="w-full border border-white/10 bg-white/5 pl-10 pr-4 py-3 text-sm font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-[#BDFE00]/60 transition-colors resize-none"
                 />
               </div>
 
@@ -484,14 +484,14 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="flex-1 rounded-xl py-3 text-sm font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                  className="flex-1 py-3 text-sm font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isUploading}
-                  className="flex-1 rounded-xl py-3 text-sm font-semibold bg-[#BDFE00] text-black hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)] transition-all cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-3 text-sm font-semibold bg-[#BDFE00] text-black hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)] transition-all cursor-pointer disabled:opacity-50"
                 >
                   {isUploading ? "Uploading..." : "Update Entry"}
                 </button>
