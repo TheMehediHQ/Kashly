@@ -118,8 +118,8 @@ const IncomePage = () => {
       text: "This action cannot be undone.",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#ef4444",
-      cancelButtonColor: "#475569",
+      confirmButtonColor: "#e11d48",
+      cancelButtonColor: "#2E2824",
       confirmButtonText: "Yes, delete it",
       background: "#110F0E",
       color: "#fff",
@@ -178,14 +178,14 @@ const IncomePage = () => {
   );
 
   const getProgressColor = (percentage: number) => {
-    if (percentage >= 100) return "bg-[#BDFE00]";
+    if (percentage >= 100) return "bg-[#D4A359]";
     if (percentage >= 80) return "bg-emerald-400";
     if (percentage >= 50) return "bg-yellow-400";
     return "bg-rose-400";
   };
 
   const getTextColor = (percentage: number) => {
-    if (percentage >= 100) return "text-[#BDFE00]";
+    if (percentage >= 100) return "text-[#D4A359]";
     if (percentage >= 80) return "text-emerald-400";
     if (percentage >= 50) return "text-yellow-400";
     return "text-rose-400";
@@ -196,14 +196,14 @@ const IncomePage = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-xs font-mono tracking-wide text-[#BDFE00] mb-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#BDFE00] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D4A359]/10 border border-[#D4A359]/20 text-xs font-mono tracking-wide text-[#D4A359] mb-2.5">
+            <span className="w-2 h-2 rounded-full bg-[#D4A359] animate-pulse" />
             INCOME TARGETS
           </div>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
             Income Goals
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-stone-400 mt-1">
             Set monthly income targets and track your earning progress.
           </p>
         </div>
@@ -215,7 +215,7 @@ const IncomePage = () => {
               setEditingGoalData(null);
               setIsModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#BDFE00] text-black font-semibold text-xs sm:text-sm hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)] transition-all active:scale-95 cursor-pointer uppercase tracking-wider"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#D4A359] text-black font-semibold text-xs sm:text-sm hover:bg-[#c49349] hover:shadow-[0_0_20px_rgba(212,163,89,0.3)] transition-all active:scale-95 cursor-pointer uppercase tracking-wider"
           >
             <FiPlusCircle className="w-4 h-4 stroke-[2.5]" />
             <span>New Goal</span>
@@ -224,11 +224,11 @@ const IncomePage = () => {
           <button
             onClick={handleRefresh}
             disabled={isRefreshing}
-            className="inline-flex items-center justify-center w-10 h-10 bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
+            className="inline-flex items-center justify-center w-10 h-10 bg-white/5 border border-white/10 text-stone-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
             title="Refresh"
           >
             <FiRefreshCw
-              className={`w-4 h-4 ${isRefreshing ? "animate-spin text-[#BDFE00]" : ""}`}
+              className={`w-4 h-4 ${isRefreshing ? "animate-spin text-[#D4A359]" : ""}`}
             />
           </button>
         </div>
@@ -243,7 +243,7 @@ const IncomePage = () => {
               onChange={(e) =>
                 setFilterMonth(e.target.value ? Number(e.target.value) : null)
               }
-              className="px-4 py-2.5 text-sm border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors w-full sm:w-40 cursor-pointer"
+              className="px-4 py-2.5 text-sm border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#D4A359]/60 transition-colors w-full sm:w-40 cursor-pointer"
             >
               <option value="" className="bg-[#110F0E]">
                 All Months
@@ -260,7 +260,7 @@ const IncomePage = () => {
               onChange={(e) =>
                 setFilterYear(e.target.value ? Number(e.target.value) : null)
               }
-              className="px-4 py-2.5 text-sm border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors w-full sm:w-40 cursor-pointer"
+              className="px-4 py-2.5 text-sm border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#D4A359]/60 transition-colors w-full sm:w-40 cursor-pointer"
             >
               <option value="" className="bg-[#110F0E]">
                 All Years
@@ -275,7 +275,7 @@ const IncomePage = () => {
             {(filterMonth || filterYear) && (
               <button
                 onClick={handleClearFilter}
-                className="px-4 py-2.5 text-sm font-medium border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                className="px-4 py-2.5 text-sm font-medium border border-white/10 bg-white/5 text-stone-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
               >
                 Clear Filters
               </button>
@@ -301,7 +301,7 @@ const IncomePage = () => {
                       key={j}
                       className="p-5 border border-[#38312C] bg-[#1D1916] space-y-4"
                     >
-                      <div className="h-5 w-24 rounded bg-white/10" />
+                      <div className="h-5 w-24 bg-white/10" />
                       <div className="h-14 bg-white/5" />
                       <div className="h-2 rounded-full bg-white/5" />
                     </div>
@@ -316,14 +316,14 @@ const IncomePage = () => {
       {/* Empty State */}
       {!loading && goals.length === 0 && (
         <div className="text-center py-16 border border-dashed border-[#38312C] bg-[#151210]">
-          <FiTarget size={48} className="mx-auto text-slate-600 mb-4" />
+          <FiTarget size={48} className="mx-auto text-stone-600 mb-4" />
           <p className="text-lg font-bold text-white">No income goals yet</p>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-stone-400 mt-1">
             Set your first monthly income target to get started
           </p>
           <button
             onClick={() => setIsModalOpen(true)}
-            className="mt-4 px-5 py-2.5 font-semibold bg-[#BDFE00] text-black hover:bg-[#aef000] transition-all cursor-pointer text-sm"
+            className="mt-4 px-5 py-2.5 font-semibold bg-[#D4A359] text-black hover:bg-[#c49349] transition-all cursor-pointer text-sm"
           >
             Set Income Goal
           </button>
@@ -338,7 +338,7 @@ const IncomePage = () => {
           </p>
           <button
             onClick={handleClearFilter}
-            className="px-5 py-2.5 font-semibold bg-[#BDFE00] text-black hover:bg-[#aef000] transition-all cursor-pointer text-sm"
+            className="px-5 py-2.5 font-semibold bg-[#D4A359] text-black hover:bg-[#c49349] transition-all cursor-pointer text-sm"
           >
             Clear Filters
           </button>
@@ -360,7 +360,7 @@ const IncomePage = () => {
                 {/* Year Header */}
                 <div className="flex items-center gap-3 border-b border-white/10 pb-3">
                   <h2 className="text-2xl font-extrabold text-white">{year}</h2>
-                  <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-[#BDFE00]">
+                  <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#D4A359]/10 border border-[#D4A359]/20 text-[#D4A359]">
                     {yearGoalCount} goal{yearGoalCount !== 1 ? "s" : ""}
                   </span>
                 </div>
@@ -387,10 +387,10 @@ const IncomePage = () => {
                       <div key={`${year}-${month}`} className="space-y-4">
                         {/* Month Header */}
                         <div className="flex items-center gap-3">
-                          <h3 className="text-xl font-bold text-slate-200">
+                          <h3 className="text-xl font-bold text-stone-200">
                             {monthNames[month]} {year}
                           </h3>
-                          <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">
+                          <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-stone-400">
                             {monthGoals.length} goal
                             {monthGoals.length !== 1 ? "s" : ""}
                           </span>
@@ -400,7 +400,7 @@ const IncomePage = () => {
                         <div className="border border-[#38312C] bg-[#181513] shadow-[4px_4px_0px_#000000] p-5">
                           <div className="grid grid-cols-3 gap-4 font-mono text-center sm:text-left">
                             <div>
-                              <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
+                              <p className="text-xs uppercase tracking-wider text-stone-400 mb-1">
                                 Total Goal
                               </p>
                               <p className="text-lg sm:text-xl font-bold text-white">
@@ -408,7 +408,7 @@ const IncomePage = () => {
                               </p>
                             </div>
                             <div>
-                              <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
+                              <p className="text-xs uppercase tracking-wider text-stone-400 mb-1">
                                 Total Earned
                               </p>
                               <p className="text-lg sm:text-xl font-bold text-emerald-400">
@@ -416,11 +416,11 @@ const IncomePage = () => {
                               </p>
                             </div>
                             <div>
-                              <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
+                              <p className="text-xs uppercase tracking-wider text-stone-400 mb-1">
                                 Remaining
                               </p>
                               <p
-                                className={`text-lg sm:text-xl font-bold ${totalRemaining === 0 ? "text-[#BDFE00]" : "text-yellow-400"}`}
+                                className={`text-lg sm:text-xl font-bold ${totalRemaining === 0 ? "text-[#D4A359]" : "text-yellow-400"}`}
                               >
                                 ৳{totalRemaining.toLocaleString()}
                               </p>
@@ -448,7 +448,7 @@ const IncomePage = () => {
                               >
                                 <div className="flex items-center justify-between mb-3">
                                   <div className="flex items-center gap-2">
-                                    <div className="w-7 h-7 bg-[#BDFE00]/10 flex items-center justify-center text-[#BDFE00]">
+                                    <div className="w-7 h-7 bg-[#D4A359]/10 flex items-center justify-center text-[#D4A359]">
                                       <FiTarget size={14} />
                                     </div>
                                     <h4 className="text-sm font-bold text-white tracking-wide">
@@ -458,14 +458,14 @@ const IncomePage = () => {
                                   <div className="flex gap-1.5">
                                     <button
                                       onClick={() => handleEdit(goal._id)}
-                                      className="p-1.5 bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                                      className="p-1.5 bg-white/5 border border-white/10 text-stone-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                                       title="Edit goal"
                                     >
                                       <FiEdit2 className="w-3.5 h-3.5" />
                                     </button>
                                     <button
                                       onClick={() => handleDelete(goal._id)}
-                                      className="p-1.5 bg-white/5 border border-white/10 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                                      className="p-1.5 bg-white/5 border border-white/10 text-stone-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                                       title="Delete goal"
                                     >
                                       <FiTrash2 className="w-3.5 h-3.5" />
@@ -475,7 +475,7 @@ const IncomePage = () => {
 
                                 <div className="grid grid-cols-2 gap-3 mb-3 p-3 bg-white/5 border border-white/5 font-mono">
                                   <div>
-                                    <p className="text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">
+                                    <p className="text-[10px] uppercase tracking-wider text-stone-400 mb-0.5">
                                       Earned
                                     </p>
                                     <p className="text-base font-bold text-emerald-400">
@@ -483,7 +483,7 @@ const IncomePage = () => {
                                     </p>
                                   </div>
                                   <div className="text-right">
-                                    <p className="text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">
+                                    <p className="text-[10px] uppercase tracking-wider text-stone-400 mb-0.5">
                                       Goal
                                     </p>
                                     <p className="text-base font-bold text-white">
@@ -493,13 +493,13 @@ const IncomePage = () => {
                                 </div>
 
                                 {goal.note && (
-                                  <p className="mb-3 text-xs italic text-slate-400 bg-white/[0.02] p-2 border border-white/5">
+                                  <p className="mb-3 text-xs italic text-stone-400 bg-white/[0.02] p-2 border border-white/5">
                                     &ldquo;{goal.note}&rdquo;
                                   </p>
                                 )}
 
                                 <div className="mb-2.5">
-                                  <div className="w-full h-2 bg-slate-800 overflow-hidden p-0.5 border border-white/5">
+                                  <div className="w-full h-2 bg-[#110F0E] overflow-hidden p-0.5 border border-white/5">
                                     <div
                                       className={`h-full ${getProgressColor(percentage)} transition-all duration-300`}
                                       style={{ width: `${percentage}%` }}
@@ -516,8 +516,8 @@ const IncomePage = () => {
                                   <span
                                     className={
                                       isAchieved
-                                        ? "text-[#BDFE00]"
-                                        : "text-slate-300"
+                                        ? "text-[#D4A359]"
+                                        : "text-stone-300"
                                     }
                                   >
                                     {isAchieved ? (
@@ -547,7 +547,7 @@ const IncomePage = () => {
           <button
             onClick={loadMore}
             disabled={isLoadingMore}
-            className="px-6 py-3 font-semibold border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white transition-all cursor-pointer disabled:opacity-50"
+            className="px-6 py-3 font-semibold border border-white/10 bg-white/5 text-stone-200 hover:bg-white/10 hover:text-white transition-all cursor-pointer disabled:opacity-50"
           >
             {isLoadingMore ? "Loading..." : "Load More"}
           </button>

@@ -23,9 +23,9 @@ const LastMonthExpense = ({ expense, count, loading = false }: LastMonthExpenseP
         {loading ? (
           <div className="space-y-4">
             <div className="flex items-baseline gap-2">
-              <div className="h-5 w-4 rounded bg-white/5 animate-pulse" />
+              <div className="h-5 w-4 bg-white/5 animate-pulse" />
               <div className="h-10 w-44 bg-white/10 animate-pulse" />
-              <div className="h-4 w-10 rounded bg-white/5 animate-pulse" />
+              <div className="h-4 w-10 bg-white/5 animate-pulse" />
             </div>
             <div className="h-4 w-28 bg-white/5 animate-pulse" />
           </div>
@@ -38,12 +38,12 @@ const LastMonthExpense = ({ expense, count, loading = false }: LastMonthExpenseP
               <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 {expense?.toLocaleString() || 0}
               </h3>
-              <span className="text-xs font-semibold text-slate-400">
+              <span className="text-xs font-semibold text-stone-400">
                 BDT
               </span>
             </div>
 
-            <p className="text-xs font-mono text-slate-400">
+            <p className="text-xs font-mono text-stone-400">
               {count?.toLocaleString() || 0} transaction{count !== 1 ? "s" : ""}
             </p>
           </div>

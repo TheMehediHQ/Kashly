@@ -12,10 +12,10 @@ const LastMonthIncome = ({ income, count, loading = false }: LastMonthIncomeProp
       <div className="relative z-10 space-y-6">
         {/* Badge / Header */}
         <div className="flex items-center justify-between">
-          <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#BDFE00]">
+          <p className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
             Total Income
           </p>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-[#BDFE00]">
+          <span className="text-[10px] font-mono px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
             Inflow
           </span>
         </div>
@@ -23,27 +23,27 @@ const LastMonthIncome = ({ income, count, loading = false }: LastMonthIncomeProp
         {loading ? (
           <div className="space-y-4">
             <div className="flex items-baseline gap-2">
-              <div className="h-5 w-4 rounded bg-white/5 animate-pulse" />
+              <div className="h-5 w-4 bg-white/5 animate-pulse" />
               <div className="h-10 w-44 bg-white/10 animate-pulse" />
-              <div className="h-4 w-10 rounded bg-white/5 animate-pulse" />
+              <div className="h-4 w-10 bg-white/5 animate-pulse" />
             </div>
             <div className="h-4 w-28 bg-white/5 animate-pulse" />
           </div>
         ) : (
           <div className="space-y-4">
             <div className="flex items-baseline gap-2 font-mono">
-              <span className="text-xl font-bold text-[#BDFE00]">
+              <span className="text-xl font-bold text-emerald-400">
                 ৳
               </span>
               <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 {income?.toLocaleString() || 0}
               </h3>
-              <span className="text-xs font-semibold text-slate-400">
+              <span className="text-xs font-semibold text-stone-400">
                 BDT
               </span>
             </div>
 
-            <p className="text-xs font-mono text-slate-400">
+            <p className="text-xs font-mono text-stone-400">
               {count?.toLocaleString() || 0} transaction{count !== 1 ? "s" : ""}
             </p>
           </div>

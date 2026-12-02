@@ -29,10 +29,10 @@ export default function Footer() {
                 />
               </div>
               <span className="text-xl font-bold tracking-tight text-white">
-                <span className="text-[#BDFE00]">Kashly</span>
+                <span className="text-[#D4A359]">Kashly</span>
               </span>
             </Link>
-            <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
+            <p className="text-sm text-stone-400 leading-relaxed max-w-xs">
               Manage your finances proactively with smart tracking, budgeting, and real-time insights.
             </p>
           </div>
@@ -44,22 +44,22 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/#features" className="text-sm text-slate-400 hover:text-[#BDFE00] transition-colors">
+                <Link href="/#features" className="text-sm text-stone-400 hover:text-[#D4A359] transition-colors">
                   Features
                 </Link>
               </li>
               <li>
-                <Link href="/#pricing" className="text-sm text-slate-400 hover:text-[#BDFE00] transition-colors">
+                <Link href="/#pricing" className="text-sm text-stone-400 hover:text-[#D4A359] transition-colors">
                   Pricing
                 </Link>
               </li>
               <li>
-                <Link href="/#faq" className="text-sm text-slate-400 hover:text-[#BDFE00] transition-colors">
+                <Link href="/#faq" className="text-sm text-stone-400 hover:text-[#D4A359] transition-colors">
                   FAQ
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-sm text-slate-400 hover:text-[#BDFE00] transition-colors">
+                <Link href="/contact" className="text-sm text-stone-400 hover:text-[#D4A359] transition-colors">
                   Contact
                 </Link>
               </li>
@@ -76,7 +76,7 @@ export default function Footer() {
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-slate-400 hover:text-[#25D366] transition-colors"
+                className="flex items-center gap-2 text-stone-400 hover:text-[#25D366] transition-colors"
               >
                 <LuMessageCircle className="w-4 h-4" />
                 <span className="text-sm">{whatsappNumber}</span>
@@ -86,7 +86,7 @@ export default function Footer() {
                 href="https://github.com/TheMehediHQ/Kashly"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
+                className="flex items-center gap-2 text-stone-400 hover:text-white transition-colors"
               >
                 <LuGithub className="w-4 h-4" />
                 <span className="text-sm">GitHub</span>
@@ -98,16 +98,16 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 ">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
-            <p className="text-slate-400">
-              &copy; {currentYear} <span className="text-[#BDFE00] font-semibold">Kashly</span>.{" "}
-              <Link href="https://github.com/TheMehediHQ/Kashly/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="hover:text-[#BDFE00] transition-colors">
+            <p className="text-stone-400">
+              &copy; {currentYear} <span className="text-[#D4A359] font-semibold">Kashly</span>.{" "}
+              <Link href="https://github.com/TheMehediHQ/Kashly/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="hover:text-[#D4A359] transition-colors">
                 MIT License
               </Link>
             </p>
            
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#BDFE00] animate-pulse" />
-              <span className="text-slate-500">System Operational</span>
+              <span className="w-2 h-2 rounded-full bg-[#D4A359] animate-pulse" />
+              <span className="text-stone-500">System Operational</span>
             </div>
           </div>
         </div>

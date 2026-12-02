@@ -44,7 +44,7 @@ const NoCreditsModal: React.FC<NoCreditsModalProps> = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-4 top-4 p-2 text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer z-10"
+            className="absolute right-4 top-4 p-2 text-stone-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer z-10"
           >
             <FiX size={20} />
           </button>
@@ -62,19 +62,19 @@ const NoCreditsModal: React.FC<NoCreditsModalProps> = ({ isOpen, onClose }) => {
             </h2>
 
             {/* Description */}
-            <p className="text-sm text-slate-400 mb-6 leading-relaxed">
+            <p className="text-sm text-stone-400 mb-6 leading-relaxed">
               You have used all your credits. To continue adding transactions, please contact the admin to recharge your account.
             </p>
 
             {/* Admin Contact Info */}
             <div className="bg-white/5 border border-white/10 p-4 mb-6">
-              <p className="text-xs text-slate-400 mb-2 font-mono uppercase tracking-wider">
+              <p className="text-xs text-stone-400 mb-2 font-mono uppercase tracking-wider">
                 Contact Admin
               </p>
               <p className="text-lg font-bold text-white mb-1">
                 WhatsApp Support
               </p>
-              <p className="text-sm text-[#BDFE00] font-mono font-bold">
+              <p className="text-sm text-[#D4A359] font-mono font-bold">
                 {whatsappNumber}
               </p>
             </div>
@@ -96,14 +96,14 @@ const NoCreditsModal: React.FC<NoCreditsModalProps> = ({ isOpen, onClose }) => {
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full py-3 text-xs font-mono font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
+                className="w-full py-3 text-xs font-mono font-semibold border border-white/10 bg-white/5 text-stone-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
               >
                 Close
               </button>
             </div>
 
             {/* Footer Note */}
-            <p className="mt-6 text-xs text-slate-500">
+            <p className="mt-6 text-xs text-stone-500">
               Admin will add credits to your account after verification.
             </p>
           </div>

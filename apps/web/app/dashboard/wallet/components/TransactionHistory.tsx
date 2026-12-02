@@ -287,8 +287,8 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
       text: "This transaction will be permanently removed.",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#dc2626",
-      cancelButtonColor: "#334155",
+      confirmButtonColor: "#e11d48",
+      cancelButtonColor: "#2E2824",
       background: "#110F0E",
       color: "#ffffff",
       confirmButtonText: "Yes, delete it!",
@@ -335,11 +335,11 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
               <div className="flex items-center gap-4">
                 <div className="h-11 w-11 bg-white/10" />
                 <div className="space-y-2">
-                  <div className="h-3 w-16 rounded bg-white/10" />
-                  <div className="h-5 w-28 rounded bg-white/10" />
+                  <div className="h-3 w-16 bg-white/10" />
+                  <div className="h-5 w-28 bg-white/10" />
                 </div>
               </div>
-              <div className="h-6 w-20 rounded bg-white/10" />
+              <div className="h-6 w-20 bg-white/10" />
             </div>
           ))}
         </div>
@@ -379,7 +379,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             />
           </div>
 
-          <p className="absolute bottom-5 text-xs font-mono text-slate-400">
+          <p className="absolute bottom-5 text-xs font-mono text-stone-400">
             Click outside to close preview
           </p>
         </div>
@@ -392,7 +392,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             <h2 className="text-2xl font-bold text-white tracking-tight">
               Transaction History
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-stone-400 mt-0.5">
               Detailed breakdown of recent cash flows
             </p>
           </div>
@@ -404,8 +404,8 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                 onClick={() => setType("all")}
                 className={`px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   type === "all"
-                    ? "bg-[#BDFE00] text-black shadow-[0_0_15px_rgba(189,254,0,0.2)]"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[#D4A359] text-black shadow-[0_0_15px_rgba(212,163,89,0.2)]"
+                    : "text-stone-400 hover:text-white"
                 }`}
               >
                 All
@@ -414,8 +414,8 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                 onClick={() => setType("income")}
                 className={`px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   type === "income"
-                    ? "bg-[#BDFE00] text-black shadow-[0_0_15px_rgba(189,254,0,0.2)]"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[#D4A359] text-black shadow-[0_0_15px_rgba(212,163,89,0.2)]"
+                    : "text-stone-400 hover:text-white"
                 }`}
               >
                 Income
@@ -424,8 +424,8 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                 onClick={() => setType("expense")}
                 className={`px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   type === "expense"
-                    ? "bg-[#BDFE00] text-black shadow-[0_0_15px_rgba(189,254,0,0.2)]"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[#D4A359] text-black shadow-[0_0_15px_rgba(212,163,89,0.2)]"
+                    : "text-stone-400 hover:text-white"
                 }`}
               >
                 Expense
@@ -436,7 +436,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             <select
               value={month}
               onChange={(e) => setMonth(e.target.value)}
-              className="px-3 py-2 text-xs font-semibold border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+              className="px-3 py-2 text-xs font-semibold border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#D4A359]/60 transition-colors cursor-pointer"
             >
               <option value="" className="bg-[#110F0E] text-white">All Months</option>
               <option value="1" className="bg-[#110F0E] text-white">January</option>
@@ -456,7 +456,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             <select
               value={year}
               onChange={(e) => setYear(e.target.value)}
-              className="px-3 py-2 text-xs font-semibold border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+              className="px-3 py-2 text-xs font-semibold border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#D4A359]/60 transition-colors cursor-pointer"
             >
               {Array.from({ length: 5 }, (_, i) => new Date().getFullYear() - i).map((y) => (
                 <option key={y} value={y.toString()} className="bg-[#110F0E] text-white">
@@ -471,10 +471,10 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                 type="button"
                 onClick={handleExportCSV}
                 disabled={isExporting}
-                className="inline-flex items-center gap-1.5 px-3 py-2 border border-white/10 bg-white/5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-2 border border-white/10 bg-white/5 text-xs font-semibold text-stone-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50"
                 title="Export filtered transactions as CSV"
               >
-                <FiDownload size={14} className="text-[#BDFE00]" />
+                <FiDownload size={14} className="text-[#D4A359]" />
                 <span>{isExporting ? "Exporting..." : "CSV"}</span>
               </button>
 
@@ -485,7 +485,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                   fetchTransactions(type, month, year, 1, debouncedSearch, categoryFilter, methodFilter);
                 }}
                 disabled={isRefreshing}
-                className="p-2.5 border border-white/10 bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50"
+                className="p-2.5 border border-white/10 bg-white/5 text-stone-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50"
                 title="Refresh Transactions"
               >
                 <FiRefreshCw className={isRefreshing ? "animate-spin" : ""} size={16} />
@@ -499,21 +499,21 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
           <div className="relative sm:col-span-2">
             <FiSearch
               size={15}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"
             />
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search note, category, method, or amount..."
-              className="w-full border border-white/10 bg-white/5 pl-10 pr-9 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#BDFE00]/60 transition-colors"
+              className="w-full border border-white/10 bg-white/5 pl-10 pr-9 py-2.5 text-xs sm:text-sm text-white placeholder:text-stone-500 focus:outline-none focus:border-[#D4A359]/60 transition-colors"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={() => setSearchInput("")}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white cursor-pointer"
               >
                 <FiX size={14} />
               </button>
@@ -524,7 +524,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
             aria-label="Filter by category"
-            className="px-3 py-2.5 text-xs font-semibold border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+            className="px-3 py-2.5 text-xs font-semibold border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#D4A359]/60 transition-colors cursor-pointer"
           >
             <option value="all" className="bg-[#110F0E] text-white">
               All Categories
@@ -541,7 +541,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
               value={methodFilter}
               onChange={(e) => setMethodFilter(e.target.value)}
               aria-label="Filter by payment method"
-              className="flex-1 px-3 py-2.5 text-xs font-semibold border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#BDFE00]/60 transition-colors cursor-pointer"
+              className="flex-1 px-3 py-2.5 text-xs font-semibold border border-white/10 bg-white/5 text-white focus:outline-none focus:border-[#D4A359]/60 transition-colors cursor-pointer"
             >
               <option value="all" className="bg-[#110F0E] text-white">
                 All Methods
@@ -580,17 +580,17 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
           <div className="border border-[#38312C] bg-[#181513] p-6 shadow-[4px_4px_0px_#000000] relative overflow-hidden">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#BDFE00] mb-1">
+                <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#D4A359] mb-1">
                   Total Income
                 </p>
-                <p className="text-3xl font-extrabold text-[#BDFE00] font-mono">
+                <p className="text-3xl font-extrabold text-[#D4A359] font-mono">
                   ৳{summary.thisMonthIncome.toLocaleString()}
                 </p>
-                <p className="text-xs font-mono text-slate-400 mt-2">
+                <p className="text-xs font-mono text-stone-400 mt-2">
                   {summary.incomeTransactions} transaction{summary.incomeTransactions !== 1 ? 's' : ''}
                 </p>
               </div>
-              <div className="text-[#BDFE00]/20 text-5xl">
+              <div className="text-[#D4A359]/20 text-5xl">
                 <FiArrowUpRight size={44} />
               </div>
             </div>
@@ -606,7 +606,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                 <p className="text-3xl font-extrabold text-rose-400 font-mono">
                   ৳{summary.thisMonthExpense.toLocaleString()}
                 </p>
-                <p className="text-xs font-mono text-slate-400 mt-2">
+                <p className="text-xs font-mono text-stone-400 mt-2">
                   {summary.expenseTransactions} transaction{summary.expenseTransactions !== 1 ? 's' : ''}
                 </p>
               </div>
@@ -643,7 +643,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                       <div
                         className={`flex h-full w-full flex-col items-center justify-center border border-dashed ${
                           isIncome
-                            ? "border-[#BDFE00]/20 bg-[#BDFE00]/5 text-[#BDFE00]/40"
+                            ? "border-[#D4A359]/20 bg-[#D4A359]/5 text-[#D4A359]/40"
                             : "border-rose-500/20 bg-rose-500/5 text-rose-400/40"
                         }`}
                       >
@@ -654,7 +654,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                     )}
                     <div
                       className={`absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#110F0E] ${
-                        isIncome ? "bg-[#BDFE00] text-black" : "bg-rose-500 text-white"
+                        isIncome ? "bg-[#D4A359] text-black" : "bg-rose-500 text-white"
                       } text-[10px] font-bold`}
                     >
                       {isIncome ? <FiArrowUpRight /> : <FiArrowDownLeft />}
@@ -662,14 +662,14 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                   </div>
 
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400">
                       {transaction.method}
                     </span>
                     <h3 className="font-bold text-white text-base">
                       {transaction.category}
                     </h3>
                     {transaction.note && (
-                      <p className="max-w-xs truncate text-xs italic text-slate-400 sm:max-w-sm mt-0.5">
+                      <p className="max-w-xs truncate text-xs italic text-stone-400 sm:max-w-sm mt-0.5">
                         &quot;{transaction.note}&quot;
                       </p>
                     )}
@@ -678,10 +678,10 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
 
                 <div className="flex items-center justify-between pt-3 sm:justify-end sm:pt-0 sm:gap-6 border-t border-white/5 sm:border-none">
                   <div className="text-left sm:text-right font-mono">
-                    <p className={`text-lg font-bold ${isIncome ? "text-[#BDFE00]" : "text-rose-400"}`}>
+                    <p className={`text-lg font-bold ${isIncome ? "text-[#D4A359]" : "text-rose-400"}`}>
                       {isIncome ? "+" : "-"} ৳{transaction.amount.toLocaleString()}
                     </p>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-stone-400">
                       {transaction.date} • {transaction.time}
                     </p>
                   </div>
@@ -689,14 +689,14 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => handleEdit(transaction)}
-                      className="p-2 bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                      className="p-2 bg-white/5 border border-white/10 text-stone-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                       title="Edit Transaction"
                     >
                       <FiEdit2 size={16} />
                     </button>
                     <button
                       onClick={() => handleDelete(transactionId)}
-                      className="p-2 bg-white/5 border border-white/10 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                      className="p-2 bg-white/5 border border-white/10 text-stone-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                       title="Delete Transaction"
                     >
                       <FiTrash2 size={16} />
@@ -707,9 +707,9 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             );
           })
         ) : (
-          <div className="border border-dashed border-[#38312C] bg-[#151210] p-12 text-center text-slate-400">
+          <div className="border border-dashed border-[#38312C] bg-[#151210] p-12 text-center text-stone-400">
             <p className="text-base font-bold text-white">No transactions found</p>
-            <p className="text-xs text-slate-400 mt-1">Try adjusting filters or recording a transaction</p>
+            <p className="text-xs text-stone-400 mt-1">Try adjusting filters or recording a transaction</p>
           </div>
         )}
 
@@ -719,7 +719,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             <button
               onClick={loadMore}
               disabled={isLoadingMore}
-              className="px-6 py-3 font-semibold border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white transition-all cursor-pointer disabled:opacity-50"
+              className="px-6 py-3 font-semibold border border-white/10 bg-white/5 text-stone-200 hover:bg-white/10 hover:text-white transition-all cursor-pointer disabled:opacity-50"
             >
               {isLoadingMore ? "Loading..." : "Load More Activity"}
             </button>

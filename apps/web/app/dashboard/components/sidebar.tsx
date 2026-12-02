@@ -96,7 +96,7 @@ const Sidebar = () => {
         {/* Close Button for Mobile */}
         <button
           onClick={() => setIsMobileMenuOpen(false)}
-          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white hover:bg-white/5 md:hidden transition-colors cursor-pointer"
+          className="absolute top-4 right-4 p-2 text-stone-400 hover:text-white hover:bg-white/5 md:hidden transition-colors cursor-pointer"
         >
           <LuX size={20} />
         </button>
@@ -120,7 +120,7 @@ const Sidebar = () => {
             </div>
           
             <span className="text-xl font-bold tracking-tight text-white">
-              <span className="text-[#BDFE00]">Kashly</span>
+              <span className="text-[#D4A359]">Kashly</span>
             </span>
           </Link>
 
@@ -142,8 +142,8 @@ const Sidebar = () => {
                       onClick={() => setIsMobileMenuOpen(false)}
                       className={`group relative flex items-center justify-between px-4 py-3 text-sm font-semibold transition-all duration-200 ${
                         isActive
-                          ? "bg-[#BDFE00] text-black shadow-[0_0_20px_rgba(189,254,0,0.2)]"
-                          : "text-slate-400 hover:bg-white/5 hover:text-white"
+                          ? "bg-[#D4A359] text-black shadow-[0_0_20px_rgba(212,163,89,0.2)]"
+                          : "text-stone-400 hover:bg-white/5 hover:text-white"
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -151,7 +151,7 @@ const Sidebar = () => {
                           className={`transition-colors ${
                             isActive
                               ? "text-black"
-                              : "text-slate-400 group-hover:text-[#BDFE00]"
+                              : "text-stone-400 group-hover:text-[#D4A359]"
                           }`}
                         >
                           {item.icon}
@@ -180,30 +180,30 @@ const Sidebar = () => {
             <Link
               href="/"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-400 hover:bg-white/5 hover:text-white transition-colors"
+              className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-400 hover:bg-white/5 hover:text-white transition-colors"
             >
-              <LucideHome size={18} className="text-[#BDFE00]" />
+              <LucideHome size={18} className="text-[#D4A359]" />
               <span>Return to Home</span>
             </Link>
           </div>
 
           {/* User Profile Summary */}
           <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10">
-            <div className="h-9 w-9 rounded-full bg-[#BDFE00]/10 border border-[#BDFE00]/30 flex items-center justify-center text-[#BDFE00] shrink-0">
+            <div className="h-9 w-9 rounded-full bg-[#D4A359]/10 border border-[#D4A359]/30 flex items-center justify-center text-[#D4A359] shrink-0">
               <FiUser className="text-base" />
             </div>
             <div className="overflow-hidden">
-              <p className="truncate text-sm font-semibold text-slate-100">
+              <p className="truncate text-sm font-semibold text-stone-100">
                 {user?.fullName || user?.email || "User"}
               </p>
-              <p className="truncate text-xs font-mono text-slate-400">
-                Credits: <span className="text-[#BDFE00]">{user?.credits ?? 0}</span> left
+              <p className="truncate text-xs font-mono text-stone-400">
+                Credits: <span className="text-[#D4A359]">{user?.credits ?? 0}</span> left
               </p>
             </div>
           </div>
 
           {/* Copyright Tag */}
-          <p className="text-center text-[10px] font-mono uppercase tracking-widest text-slate-500 pt-1">
+          <p className="text-center text-[10px] font-mono uppercase tracking-widest text-stone-500 pt-1">
             © {new Date().getFullYear()} Kashly 
           </p>
         </div>

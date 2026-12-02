@@ -28,7 +28,7 @@ const BudgetCard: React.FC<BudgetCardProps> = ({
 
   // Determine progress bar fill color based on usage
   const getProgressColor = () => {
-    if (percentage < 50) return "bg-[#BDFE00]";
+    if (percentage < 50) return "bg-[#D4A359]";
     if (percentage < 80) return "bg-yellow-400";
     if (percentage < 100) return "bg-orange-400";
     return "bg-rose-500";
@@ -36,7 +36,7 @@ const BudgetCard: React.FC<BudgetCardProps> = ({
 
   // Determine status text color
   const getTextColor = () => {
-    if (percentage < 50) return "text-[#BDFE00]";
+    if (percentage < 50) return "text-[#D4A359]";
     if (percentage < 80) return "text-yellow-400";
     if (percentage < 100) return "text-orange-400";
     return "text-rose-400";
@@ -52,14 +52,14 @@ const BudgetCard: React.FC<BudgetCardProps> = ({
         <div className="flex gap-1.5">
           <button
             onClick={() => onEdit(id)}
-            className="p-2 bg-[#13100E] border border-[#38312C] text-slate-400 hover:text-white hover:border-[#5C5149] transition-colors cursor-pointer"
+            className="p-2 bg-[#13100E] border border-[#38312C] text-stone-400 hover:text-white hover:border-[#5C5149] transition-colors cursor-pointer"
             title="Edit budget"
           >
             <FiEdit2 className="w-4 h-4" />
           </button>
           <button
             onClick={() => onDelete(id)}
-            className="p-2 bg-[#13100E] border border-[#38312C] text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 hover:border-rose-500/30 transition-colors cursor-pointer"
+            className="p-2 bg-[#13100E] border border-[#38312C] text-stone-400 hover:text-rose-400 hover:bg-rose-500/10 hover:border-rose-500/30 transition-colors cursor-pointer"
             title="Delete budget"
           >
             <FiTrash2 className="w-4 h-4" />
@@ -70,7 +70,7 @@ const BudgetCard: React.FC<BudgetCardProps> = ({
       {/* Amount Display */}
       <div className="grid grid-cols-2 gap-4 mb-4 p-3.5 bg-[#13100E] border border-dashed border-[#38312C]">
         <div>
-          <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1">
+          <p className="text-xs font-mono uppercase tracking-wider text-stone-400 mb-1">
             Spent
           </p>
           <p className="text-xl font-extrabold text-white font-mono">
@@ -78,7 +78,7 @@ const BudgetCard: React.FC<BudgetCardProps> = ({
           </p>
         </div>
         <div className="text-right">
-          <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1">
+          <p className="text-xs font-mono uppercase tracking-wider text-stone-400 mb-1">
             Budget
           </p>
           <p className="text-xl font-extrabold text-white font-mono">
@@ -89,7 +89,7 @@ const BudgetCard: React.FC<BudgetCardProps> = ({
 
       {/* Optional Note */}
       {note && (
-        <p className="mb-4 text-xs italic text-slate-400 bg-[#13100E] p-2.5 border border-dashed border-[#38312C]">
+        <p className="mb-4 text-xs italic text-stone-400 bg-[#13100E] p-2.5 border border-dashed border-[#38312C]">
           "{note}"
         </p>
       )}
@@ -113,7 +113,7 @@ const BudgetCard: React.FC<BudgetCardProps> = ({
           className={
             isExceeded
               ? "text-rose-400"
-              : "text-slate-300"
+              : "text-stone-300"
           }
         >
           {isExceeded ? (

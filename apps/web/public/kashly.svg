@@ -9,7 +9,7 @@
     <!-- Acid Green Gradient for 'K' Left Pillar -->
     <linearGradient id="acidGreenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#D0FF33" />
-      <stop offset="100%" stop-color="#BDFE00" />
+      <stop offset="100%" stop-color="#D4A359" />
     </linearGradient>
 
     <!-- Cyan Electric Blue Gradient for Upward Growth Arrow -->

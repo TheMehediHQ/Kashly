@@ -53,7 +53,7 @@ const IncomeGoalOverview: React.FC<IncomeGoalOverviewProps> = ({
         <div className="border border-[#38312C] bg-[#181513] p-6 animate-pulse space-y-4">
           <div className="h-16 w-full bg-white/5" />
           <div className="h-3 w-full rounded-full bg-white/5" />
-          <div className="h-4 w-32 rounded bg-white/5" />
+          <div className="h-4 w-32 bg-white/5" />
         </div>
       </div>
     );
@@ -65,25 +65,25 @@ const IncomeGoalOverview: React.FC<IncomeGoalOverviewProps> = ({
         <div className="flex items-center justify-between pb-4 border-b border-white/10">
           <div>
             <h2 className="text-2xl font-bold text-white">Income Goal</h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-stone-400 mt-0.5">
               Monthly earning target for current period
             </p>
           </div>
           <Link
             href="/dashboard/income"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#BDFE00] text-black font-semibold text-sm hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)] transition-all active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#D4A359] text-black font-semibold text-sm hover:bg-[#c49349] hover:shadow-[0_0_20px_rgba(212,163,89,0.3)] transition-all active:scale-95"
           >
             <FiPlusCircle className="w-4 h-4 stroke-[2.5]" />
             <span>Set Goal</span>
           </Link>
         </div>
 
-        <div className="text-center py-12 border border-dashed border-[#38312C] bg-[#151210] text-slate-400">
-          <FiTarget size={36} className="mx-auto text-slate-600 mb-3" />
+        <div className="text-center py-12 border border-dashed border-[#38312C] bg-[#151210] text-stone-400">
+          <FiTarget size={36} className="mx-auto text-stone-600 mb-3" />
           <p className="text-base font-bold text-white">
             No income goal set for this month
           </p>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-stone-400 mt-1">
             Set a monthly income target to track your earning progress
           </p>
         </div>
@@ -96,14 +96,14 @@ const IncomeGoalOverview: React.FC<IncomeGoalOverviewProps> = ({
   const isAchieved = goal.earned >= goal.goalAmount;
 
   const getProgressColor = () => {
-    if (percentage >= 100) return "bg-[#BDFE00]";
+    if (percentage >= 100) return "bg-[#D4A359]";
     if (percentage >= 80) return "bg-emerald-400";
     if (percentage >= 50) return "bg-yellow-400";
     return "bg-rose-400";
   };
 
   const getTextColor = () => {
-    if (percentage >= 100) return "text-[#BDFE00]";
+    if (percentage >= 100) return "text-[#D4A359]";
     if (percentage >= 80) return "text-emerald-400";
     if (percentage >= 50) return "text-yellow-400";
     return "text-rose-400";
@@ -131,13 +131,13 @@ const IncomeGoalOverview: React.FC<IncomeGoalOverviewProps> = ({
       <div className="flex items-center justify-between pb-4 border-b border-white/10">
         <div>
           <h2 className="text-2xl font-bold text-white">Income Goal</h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-stone-400 mt-0.5">
             {monthNames[goal.month]} {goal.year} earning target
           </p>
         </div>
         <Link
           href="/dashboard/income"
-          className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/10 bg-white/5 text-slate-300 font-semibold text-sm hover:bg-white/10 hover:text-white transition-all active:scale-95"
+          className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/10 bg-white/5 text-stone-300 font-semibold text-sm hover:bg-white/10 hover:text-white transition-all active:scale-95"
         >
           <span>View All</span>
         </Link>
@@ -148,7 +148,7 @@ const IncomeGoalOverview: React.FC<IncomeGoalOverviewProps> = ({
         {/* Amount Summary */}
         <div className="grid grid-cols-3 gap-4 font-mono">
           <div>
-            <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
+            <p className="text-xs uppercase tracking-wider text-stone-400 mb-1">
               Earned
             </p>
             <p className="text-xl sm:text-2xl font-extrabold text-emerald-400">
@@ -156,7 +156,7 @@ const IncomeGoalOverview: React.FC<IncomeGoalOverviewProps> = ({
             </p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
+            <p className="text-xs uppercase tracking-wider text-stone-400 mb-1">
               Goal
             </p>
             <p className="text-xl sm:text-2xl font-extrabold text-white">
@@ -164,11 +164,11 @@ const IncomeGoalOverview: React.FC<IncomeGoalOverviewProps> = ({
             </p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
+            <p className="text-xs uppercase tracking-wider text-stone-400 mb-1">
               {isAchieved ? "Exceeded" : "Remaining"}
             </p>
             <p
-              className={`text-xl sm:text-2xl font-extrabold ${isAchieved ? "text-[#BDFE00]" : "text-yellow-400"}`}
+              className={`text-xl sm:text-2xl font-extrabold ${isAchieved ? "text-[#D4A359]" : "text-yellow-400"}`}
             >
               ৳
               {isAchieved
@@ -180,14 +180,14 @@ const IncomeGoalOverview: React.FC<IncomeGoalOverviewProps> = ({
 
         {/* Note */}
         {goal.note && (
-          <p className="text-xs italic text-slate-400 bg-white/[0.02] p-2.5 border border-white/5">
+          <p className="text-xs italic text-stone-400 bg-white/[0.02] p-2.5 border border-white/5">
             &ldquo;{goal.note}&rdquo;
           </p>
         )}
 
         {/* Progress Bar */}
         <div>
-          <div className="w-full h-3 bg-slate-800 overflow-hidden p-0.5 border border-white/5">
+          <div className="w-full h-3 bg-[#110F0E] overflow-hidden p-0.5 border border-white/5">
             <div
               className={`h-full ${getProgressColor()} transition-all duration-500`}
               style={{ width: `${percentage}%` }}
@@ -202,7 +202,7 @@ const IncomeGoalOverview: React.FC<IncomeGoalOverviewProps> = ({
               ? "🎉 Goal Achieved!"
               : `${percentage.toFixed(1)}% Complete`}
           </span>
-          <span className={isAchieved ? "text-[#BDFE00]" : "text-slate-300"}>
+          <span className={isAchieved ? "text-[#D4A359]" : "text-stone-300"}>
             {isAchieved ? (
               <>+৳{(goal.earned - goal.goalAmount).toLocaleString()} over goal</>
             ) : (

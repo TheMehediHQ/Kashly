@@ -50,12 +50,12 @@ const BottomNav = () => {
               <Icon
                 size={18}
                 className={`transition-colors shrink-0 ${
-                  isActive ? "text-[#BDFE00]" : "text-slate-500"
+                  isActive ? "text-[#D4A359]" : "text-stone-500"
                 }`}
               />
               <span
                 className={`text-[8px] font-mono font-bold uppercase tracking-tight transition-colors truncate w-full text-center ${
-                  isActive ? "text-[#BDFE00]" : "text-slate-500"
+                  isActive ? "text-[#D4A359]" : "text-stone-500"
                 }`}
               >
                 {item.name}

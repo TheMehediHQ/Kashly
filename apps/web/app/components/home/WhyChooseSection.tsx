@@ -12,27 +12,27 @@ export function WhyChooseSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1 */}
           <div className="p-6 bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-white/20 transition-all">
-            <div className="text-[#BDFE00] font-mono text-xs mb-2">01 // VISIBILITY</div>
+            <div className="text-[#D4A359] font-mono text-xs mb-2">01 // VISIBILITY</div>
             <h3 className="text-lg font-semibold mb-2 text-white">Simple Tracking</h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm text-stone-400 leading-relaxed">
               Record daily transactions quickly and keep every financial movement visible.
             </p>
           </div>
 
           {/* Card 2 */}
           <div className="p-6 bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-white/20 transition-all">
-            <div className="text-[#BDFE00] font-mono text-xs mb-2">02 // CONTROL</div>
+            <div className="text-[#D4A359] font-mono text-xs mb-2">02 // CONTROL</div>
             <h3 className="text-lg font-semibold mb-2 text-white">Budget Discipline</h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm text-stone-400 leading-relaxed">
               Define spending limits and stay aligned with your monthly financial targets.
             </p>
           </div>
 
           {/* Card 3 */}
           <div className="p-6 bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-white/20 transition-all">
-            <div className="text-[#1FBFD8] font-mono text-xs mb-2">03 // PRIVACY</div>
+            <div className="text-[#6B9E97] font-mono text-xs mb-2">03 // PRIVACY</div>
             <h3 className="text-lg font-semibold mb-2 text-white">Trusted Platform</h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm text-stone-400 leading-relaxed">
               Your financial data remains private, protected, and managed with extreme care.
             </p>
           </div>

@@ -99,8 +99,8 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
       text: "This action cannot be undone",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#dc2626",
-      cancelButtonColor: "#334155",
+      confirmButtonColor: "#e11d48",
+      cancelButtonColor: "#2E2824",
       background: "#110F0E",
       color: "#ffffff",
       confirmButtonText: "Delete",
@@ -153,14 +153,14 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
               className="p-5 border border-[#38312C] bg-[#181513] animate-pulse space-y-4"
             >
               <div className="flex items-center justify-between">
-                <div className="h-5 w-24 rounded bg-white/10" />
+                <div className="h-5 w-24 bg-white/10" />
                 <div className="flex gap-2">
                   <div className="h-8 w-8 bg-white/5" />
                   <div className="h-8 w-8 bg-white/5" />
                 </div>
               </div>
               <div className="h-16 w-full bg-white/5" />
-              <div className="h-2 w-full bg-slate-800" />
+              <div className="h-2 w-full bg-[#110F0E]" />
             </div>
           ))}
         </div>
@@ -180,14 +180,14 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
           <h2 className="text-2xl font-bold text-white">
             Monthly Budgets
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-stone-400 mt-0.5">
             Active spending limits for current period
           </p>
         </div>
 
         <Link
           href="/dashboard/budgets"
-          className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/10 bg-white/5 text-slate-300 font-semibold text-sm hover:bg-white/10 hover:text-white transition-all active:scale-95"
+          className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/10 bg-white/5 text-stone-300 font-semibold text-sm hover:bg-white/10 hover:text-white transition-all active:scale-95"
         >
           <span>View All</span>
         </Link>
@@ -196,12 +196,12 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
       {/* Total Budget Summary */}
       {budgets.length > 0 && (
         <div className="border border-[#38312C] bg-[#181513] p-6 shadow-[4px_4px_0px_#000000]">
-          <h3 className="text-sm font-mono uppercase tracking-wider text-slate-400 mb-4 pb-2 border-b border-dashed border-[#38312C]">
+          <h3 className="text-sm font-mono uppercase tracking-wider text-stone-400 mb-4 pb-2 border-b border-dashed border-[#38312C]">
             Total Budget Summary
           </h3>
           <div className="grid grid-cols-3 gap-4 font-mono">
             <div>
-              <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
+              <p className="text-xs uppercase tracking-wider text-stone-400 mb-1">
                 Total Budget
               </p>
               <p className="text-xl sm:text-2xl font-extrabold text-white">
@@ -210,7 +210,7 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
             </div>
 
             <div>
-              <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
+              <p className="text-xs uppercase tracking-wider text-stone-400 mb-1">
                 Total Spent
               </p>
               <p className="text-xl sm:text-2xl font-extrabold text-rose-400">
@@ -219,10 +219,10 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
             </div>
 
             <div>
-              <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
+              <p className="text-xs uppercase tracking-wider text-stone-400 mb-1">
                 Total Left
               </p>
-              <p className={`text-xl sm:text-2xl font-extrabold ${totalLeft >= 0 ? "text-[#BDFE00]" : "text-rose-400"}`}>
+              <p className={`text-xl sm:text-2xl font-extrabold ${totalLeft >= 0 ? "text-[#D4A359]" : "text-rose-400"}`}>
                 ৳{Math.abs(totalLeft).toLocaleString()}
               </p>
             </div>
@@ -232,10 +232,10 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
 
       {/* Budgets Grid */}
       {budgets.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-[#38312C] bg-[#151210] text-slate-400 space-y-4">
+        <div className="text-center py-16 border border-dashed border-[#38312C] bg-[#151210] text-stone-400 space-y-4">
           <div>
             <p className="text-lg font-bold text-white">No budgets set for this month</p>
-            <p className="text-xs text-slate-400 mt-1">Create your first budget target to start tracking category spend</p>
+            <p className="text-xs text-stone-400 mt-1">Create your first budget target to start tracking category spend</p>
           </div>
           <button
             onClick={() => {
@@ -243,7 +243,7 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
               setEditingBudgetData(null);
               setIsModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#BDFE00] text-black font-semibold text-sm hover:bg-[#aef000] transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#D4A359] text-black font-semibold text-sm hover:bg-[#c49349] transition-all cursor-pointer"
           >
             <FiPlusCircle className="w-4 h-4 stroke-[2.5]" />
             <span>New Budget</span>

@@ -41,14 +41,14 @@ const BudgetsPage = () => {
       {/* Top Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#BDFE00]/10 border border-[#BDFE00]/20 text-xs font-mono tracking-wide text-[#BDFE00] mb-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#BDFE00] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D4A359]/10 border border-[#D4A359]/20 text-xs font-mono tracking-wide text-[#D4A359] mb-2.5">
+            <span className="w-2 h-2 rounded-full bg-[#D4A359] animate-pulse" />
             FINANCIAL TARGETS
           </div>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
             Budgets Overview
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-stone-400 mt-1">
             Set spending limits and stay aligned with your monthly goals.
           </p>
         </div>
@@ -61,7 +61,7 @@ const BudgetsPage = () => {
               setEditingBudgetData(null);
               setIsModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#BDFE00] text-black font-semibold text-xs sm:text-sm hover:bg-[#aef000] hover:shadow-[0_0_20px_rgba(189,254,0,0.3)] transition-all active:scale-95 cursor-pointer uppercase tracking-wider"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#D4A359] text-black font-semibold text-xs sm:text-sm hover:bg-[#c49349] hover:shadow-[0_0_20px_rgba(212,163,89,0.3)] transition-all active:scale-95 cursor-pointer uppercase tracking-wider"
           >
             <FiPlusCircle className="w-4 h-4 stroke-[2.5]" />
             <span>New Budget</span>
@@ -70,10 +70,10 @@ const BudgetsPage = () => {
           <button
             onClick={handleRefresh}
             disabled={isRefreshing}
-            className="inline-flex items-center justify-center w-10 h-10 bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
+            className="inline-flex items-center justify-center w-10 h-10 bg-white/5 border border-white/10 text-stone-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
             title="Refresh Budgets"
           >
-            <FiRefreshCw className={`w-4 h-4 ${isRefreshing ? "animate-spin text-[#BDFE00]" : ""}`} />
+            <FiRefreshCw className={`w-4 h-4 ${isRefreshing ? "animate-spin text-[#D4A359]" : ""}`} />
           </button>
         </div>
       </div>
