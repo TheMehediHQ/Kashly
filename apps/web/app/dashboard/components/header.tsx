@@ -86,11 +86,11 @@ const Header = () => {
     success: { bg: "bg-emerald-500/10", border: "border-emerald-500/30", text: "text-emerald-400", dot: "bg-emerald-400" },
     warning: { bg: "bg-amber-500/10", border: "border-amber-500/30", text: "text-amber-400", dot: "bg-amber-400" },
     critical: { bg: "bg-rose-500/10", border: "border-rose-500/30", text: "text-rose-400", dot: "bg-rose-400" },
-    info: { bg: "bg-[#6B9E97]/10", border: "border-[#6B9E97]/30", text: "text-[#6B9E97]", dot: "bg-[#6B9E97]" },
+    info: { bg: "bg-[#2DD4BF]/10", border: "border-[#2DD4BF]/30", text: "text-[#2DD4BF]", dot: "bg-[#2DD4BF]" },
   };
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-[#110F0E]/80 backdrop-blur-xl px-4 sm:px-6 lg:px-8 h-16">
+    <header className="sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-[#0A0E0C]/80 backdrop-blur-xl px-4 sm:px-6 lg:px-8 h-16">
       <Link
   href="/"
   className="flex md:hidden items-center gap-2.5 group"
@@ -107,7 +107,7 @@ const Header = () => {
   </div>
 
   <span className="text-xl font-bold tracking-tight text-white">
-    <span className="text-[#D4A359]">Kashly</span>
+    <span className="text-[#10B981]">Kashly</span>
   </span>
 </Link>
       
@@ -118,12 +118,12 @@ const Header = () => {
       {/* Left */}
       <div className="flex items-center gap-4">
         <div className="hidden sm:block">
-          <p className="text-[10px] font-mono uppercase tracking-widest text-stone-500">
+          <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
             {currentMonth} {currentYear}
           </p>
           <p className="text-sm font-semibold text-white">
             Hello, {user?.fullName?.split(" ")[0] || "User"}{" "}
-            <span className="text-[#D4A359]">👋</span>
+            <span className="text-[#10B981]">👋</span>
           </p>
         </div>
       </div>
@@ -137,11 +137,11 @@ const Header = () => {
               setIsNotifOpen(!isNotifOpen);
               if (!isNotifOpen) fetchNotifications();
             }}
-            className="relative p-2 bg-white/5 border border-white/10 text-stone-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="relative p-2 bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <LuBell size={16} />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-rose-500 text-white text-[9px] font-bold px-1 border-2 border-[#110F0E]">
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-rose-500 text-white text-[9px] font-bold px-1 border-2 border-[#0A0E0C]">
                 {unreadCount > 9 ? "9+" : unreadCount}
               </span>
             )}
@@ -154,7 +154,7 @@ const Header = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.96 }}
                 transition={{ duration: 0.15 }}
-                className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-full mt-2 sm:mt-2 z-50 w-auto sm:w-[360px] max-w-[calc(100vw-24px)] origin-top-right border border-white/10 bg-[#110F0E] shadow-2xl overflow-hidden"
+                className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-full mt-2 sm:mt-2 z-50 w-auto sm:w-[360px] max-w-[calc(100vw-24px)] origin-top-right border border-white/10 bg-[#0A0E0C] shadow-2xl overflow-hidden"
               >
                 {/* Header */}
                 <div className="flex items-center justify-between p-4 border-b border-white/10">
@@ -171,7 +171,7 @@ const Header = () => {
                   {unreadCount > 0 && (
                     <button
                       onClick={markAllRead}
-                      className="text-[10px] font-mono text-[#D4A359] hover:underline cursor-pointer flex items-center gap-1"
+                      className="text-[10px] font-mono text-[#10B981] hover:underline cursor-pointer flex items-center gap-1"
                     >
                       <LuCheck size={10} /> Mark all read
                     </button>
@@ -199,19 +199,19 @@ const Header = () => {
                                 {notif.title}
                               </p>
                               {!notif.read && (
-                                <div className="w-1.5 h-1.5 bg-[#D4A359] shrink-0" />
+                                <div className="w-1.5 h-1.5 bg-[#10B981] shrink-0" />
                               )}
                             </div>
-                            <p className="text-[11px] text-stone-400 mt-0.5 line-clamp-2">
+                            <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
                               {notif.message}
                             </p>
-                            <p className="text-[9px] font-mono text-stone-600 mt-1">
+                            <p className="text-[9px] font-mono text-zinc-600 mt-1">
                               {timeAgo(notif.createdAt, now)}
                             </p>
                           </div>
                           <button
                             onClick={() => deleteNotification(notif._id)}
-                            className="p-1 text-stone-600 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer shrink-0"
+                            className="p-1 text-zinc-600 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer shrink-0"
                           >
                             <LuX size={12} />
                           </button>
@@ -220,8 +220,8 @@ const Header = () => {
                     })
                   ) : (
                     <div className="p-8 text-center">
-                      <LuBell size={24} className="mx-auto text-stone-700 mb-2" />
-                      <p className="text-xs text-stone-500">No notifications yet</p>
+                      <LuBell size={24} className="mx-auto text-zinc-700 mb-2" />
+                      <p className="text-xs text-zinc-500">No notifications yet</p>
                     </div>
                   )}
                 </div>

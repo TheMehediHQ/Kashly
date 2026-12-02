@@ -3,19 +3,19 @@
 /* Apply dark mode based on html element class */
 html.dark {
   color-scheme: dark;
-  --background: #110F0E;
+  --background: #0A0E0C;
   --foreground: #ffffff;
-  --muted-foreground: #a89f96;
-  --border: #38312C;
-  --card-bg: #181513;
-  --hover-bg: #221D1A;
+  --muted-foreground: #a1a1aa;
+  --border: #26332D;
+  --card-bg: #121815;
+  --hover-bg: #1B241F;
 }
 
 html {
   color-scheme: light;
   --background: #ffffff;
   --foreground: #000000;
-  --muted-foreground: #57534E;
+  --muted-foreground: #52525b;
   --border: #e5e5e5;
   --card-bg: #f9f9f9;
   --hover-bg: #f3f3f3;

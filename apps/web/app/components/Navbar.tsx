@@ -11,7 +11,7 @@ const Navbar = () => {
   const { user } = useAuth();
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#110F0E] transition-colors duration-300">
+    <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0A0E0C] transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Brand Logo */}
@@ -27,7 +27,7 @@ const Navbar = () => {
               />
             </div>
             <span className="text-xl font-bold tracking-tight text-white">
-              <span className="text-[#D4A359]">Kashly</span>
+              <span className="text-[#10B981]">Kashly</span>
             </span>
           </Link>
 
@@ -35,25 +35,25 @@ const Navbar = () => {
           <div className="hidden md:flex items-center gap-6">
             <Link
               href="/#features"
-              className="text-sm font-medium text-stone-300 hover:text-[#D4A359] transition-colors"
+              className="text-sm font-medium text-zinc-300 hover:text-[#10B981] transition-colors"
             >
               Features
             </Link>
             <Link
               href="/#pricing"
-              className="text-sm font-medium text-stone-300 hover:text-[#D4A359] transition-colors"
+              className="text-sm font-medium text-zinc-300 hover:text-[#10B981] transition-colors"
             >
               Pricing
             </Link>
             <Link
               href="/#faq"
-              className="text-sm font-medium text-stone-300 hover:text-[#D4A359] transition-colors"
+              className="text-sm font-medium text-zinc-300 hover:text-[#10B981] transition-colors"
             >
               FAQ
             </Link>
             <Link
               href="/contact"
-              className="text-sm font-medium text-stone-300 hover:text-[#D4A359] transition-colors"
+              className="text-sm font-medium text-zinc-300 hover:text-[#10B981] transition-colors"
             >
               Contact
             </Link>
@@ -65,7 +65,7 @@ const Navbar = () => {
               <>
                 <Link
                   href="/dashboard"
-                  className="flex items-center gap-2 border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium text-stone-300 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all"
+                  className="flex items-center gap-2 border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium text-zinc-300 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all"
                 >
                   <LuLayoutDashboard size={15} />
                   Dashboard
@@ -75,7 +75,7 @@ const Navbar = () => {
                   appearance={{
                     elements: {
                       avatarBox:
-                        "h-8 w-8 rounded-full border border-[#D4A359]/40",
+                        "h-8 w-8 rounded-full border border-[#10B981]/40",
                     },
                   }}
                 />

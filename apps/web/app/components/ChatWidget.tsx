@@ -88,7 +88,7 @@ function MarkdownRenderer({ content }: { content: string }) {
         if (!trimmed) return <div key={lineIdx} className="h-1.5" />;
 
         if (trimmed === "---" || trimmed === "***" || trimmed === "___") {
-          return <hr key={lineIdx} className="border-[#38312C] my-2" />;
+          return <hr key={lineIdx} className="border-[#26332D] my-2" />;
         }
 
         if (trimmed.startsWith("#### ")) {
@@ -125,7 +125,7 @@ function MarkdownRenderer({ content }: { content: string }) {
           return (
             <h2
               key={lineIdx}
-              className="text-[#6B9E97] font-bold text-base tracking-wide mt-3.5 mb-2"
+              className="text-[#2DD4BF] font-bold text-base tracking-wide mt-3.5 mb-2"
             >
               {formatInline(trimmed.slice(2))}
             </h2>
@@ -136,8 +136,8 @@ function MarkdownRenderer({ content }: { content: string }) {
           const itemText = trimmed.slice(2);
           return (
             <div key={lineIdx} className="flex items-start space-x-2 pl-1 my-0.5">
-              <span className="text-[#6B9E97] font-bold mt-1 text-xs">•</span>
-              <span className="flex-1 text-stone-200">{formatInline(itemText)}</span>
+              <span className="text-[#2DD4BF] font-bold mt-1 text-xs">•</span>
+              <span className="flex-1 text-zinc-200">{formatInline(itemText)}</span>
             </div>
           );
         }
@@ -146,7 +146,7 @@ function MarkdownRenderer({ content }: { content: string }) {
         if (numberedMatch) {
           return (
             <div key={lineIdx} className="flex items-start space-x-2 pl-1 mt-1.5 mb-0.5">
-              <span className="text-[#6B9E97] font-bold text-xs mt-0.5">
+              <span className="text-[#2DD4BF] font-bold text-xs mt-0.5">
                 {numberedMatch[1]}.
               </span>
               <span className="flex-1 font-medium text-white">
@@ -157,7 +157,7 @@ function MarkdownRenderer({ content }: { content: string }) {
         }
 
         return (
-          <p key={lineIdx} className="text-stone-300">
+          <p key={lineIdx} className="text-zinc-300">
             {formatInline(line)}
           </p>
         );
@@ -178,7 +178,7 @@ function formatInline(text: string): React.ReactNode {
     }
     if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
       return (
-        <em key={index} className="italic text-stone-200">
+        <em key={index} className="italic text-zinc-200">
           {part.slice(1, -1)}
         </em>
       );
@@ -187,7 +187,7 @@ function formatInline(text: string): React.ReactNode {
       return (
         <code
           key={index}
-          className="bg-[#241F1C] px-1.5 py-0.5 font-mono text-xs text-[#6B9E97]"
+          className="bg-[#1B241F] px-1.5 py-0.5 font-mono text-xs text-[#2DD4BF]"
         >
           {part.slice(1, -1)}
         </code>
@@ -493,30 +493,30 @@ export default function ChatWidget() {
             fixed sm:absolute bottom-0 right-0 sm:bottom-16 sm:right-0
             w-full sm:w-[420px] h-[85vh] sm:h-[600px] sm:max-h-[82vh]
             flex flex-col
-            bg-[#110F0E] text-stone-100
-            border border-[#38312C] 
+            bg-[#0A0E0C] text-zinc-100
+            border border-[#26332D] 
             shadow-2xl shadow-black/80
             backdrop-blur-md overflow-hidden
             animate-in fade-in zoom-in-95 duration-200
           "
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#38312C] bg-[#14110F]">
+          <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#26332D] bg-[#0D1210]">
             <div className="flex items-center space-x-3">
-              <div className="relative flex items-center justify-center w-9 h-9 bg-gradient-to-tr from-[#6B9E97] to-[#7FB5AE] text-black shadow-md shadow-[#6B9E97]/20">
+              <div className="relative flex items-center justify-center w-9 h-9 bg-gradient-to-tr from-[#2DD4BF] to-[#5EEAD4] text-black shadow-md shadow-[#2DD4BF]/20">
                 <Sparkles className="w-5 h-5 fill-current" />
-                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#110F0E]" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#0A0E0C]" />
               </div>
               <div>
                 <div className="flex items-center space-x-1.5">
                   <h3 className="text-sm font-semibold text-white tracking-wide">
                     Kashly AI
                   </h3>
-                  <span className="bg-[#6B9E97]/10 px-1.5 py-0.5 text-[10px] font-medium text-[#6B9E97] border border-[#6B9E97]/20">
+                  <span className="bg-[#2DD4BF]/10 px-1.5 py-0.5 text-[10px] font-medium text-[#2DD4BF] border border-[#2DD4BF]/20">
                     Smart Entry
                   </span>
                 </div>
-                <p className="text-[11px] text-stone-400">
+                <p className="text-[11px] text-zinc-400">
                   {isSignedIn
                     ? "Chat or log income/expenses in any language"
                     : "Smart Personal Finance Assistant"}
@@ -536,8 +536,8 @@ export default function ChatWidget() {
                   }
                   className={`px-2 py-1 text-[10px] font-mono font-semibold border transition-colors cursor-pointer ${
                     autoSave
-                      ? "bg-[#D4A359]/10 text-[#D4A359] border-[#D4A359]/30"
-                      : "bg-[#181513] text-stone-400 border-[#38312C]"
+                      ? "bg-[#10B981]/10 text-[#10B981] border-[#10B981]/30"
+                      : "bg-[#121815] text-zinc-400 border-[#26332D]"
                   }`}
                 >
                   {autoSave ? "Auto-Save" : "Preview"}
@@ -547,7 +547,7 @@ export default function ChatWidget() {
                 type="button"
                 onClick={handleClearChat}
                 title="Reset conversation"
-                className="p-1.5 text-stone-400 hover:text-stone-200 hover:bg-[#241F1C] transition-colors cursor-pointer"
+                className="p-1.5 text-zinc-400 hover:text-zinc-200 hover:bg-[#1B241F] transition-colors cursor-pointer"
                 aria-label="Clear chat"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -556,7 +556,7 @@ export default function ChatWidget() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 title="Close chat"
-                className="p-1.5 text-stone-400 hover:text-stone-200 hover:bg-[#241F1C] transition-colors cursor-pointer"
+                className="p-1.5 text-zinc-400 hover:text-zinc-200 hover:bg-[#1B241F] transition-colors cursor-pointer"
                 aria-label="Close chat"
               >
                 <X className="w-4 h-4" />
@@ -578,7 +578,7 @@ export default function ChatWidget() {
                   className={`flex items-end gap-2 ${isUser ? "justify-end" : "justify-start"}`}
                 >
                   {!isUser && (
-                    <div className="flex-shrink-0 w-7 h-7 bg-[#241F1C] flex items-center justify-center text-[#6B9E97] border border-[#38312C] mb-0.5">
+                    <div className="flex-shrink-0 w-7 h-7 bg-[#1B241F] flex items-center justify-center text-[#2DD4BF] border border-[#26332D] mb-0.5">
                       <Bot className="w-4 h-4" />
                     </div>
                   )}
@@ -588,8 +588,8 @@ export default function ChatWidget() {
                       max-w-[85%] px-4 py-3 text-sm
                       ${
                         isUser
-                          ?"bg-[#6B9E97] text-black font-medium shadow-md shadow-[#6B9E97]/10"
-                          :"bg-[#181513] text-stone-200 border border-[#38312C] shadow-sm"
+                          ?"bg-[#2DD4BF] text-black font-medium shadow-md shadow-[#2DD4BF]/10"
+                          :"bg-[#121815] text-zinc-200 border border-[#26332D] shadow-sm"
                       }
                     `}
                   >
@@ -603,7 +603,7 @@ export default function ChatWidget() {
 
                     {/* Action Card: Saved / Preview / Auth Required / Undone */}
                     {action && tx && (
-                      <div className="mt-3 border border-white/10 bg-[#110F0E] p-3 text-xs space-y-2">
+                      <div className="mt-3 border border-white/10 bg-[#0A0E0C] p-3 text-xs space-y-2">
                         <div className="flex items-center justify-between gap-2">
                           <span
                             className={`inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
@@ -619,7 +619,7 @@ export default function ChatWidget() {
                             )}
                             {tx.transactionType}
                           </span>
-                          <span className="font-mono text-[10px] text-stone-400">
+                          <span className="font-mono text-[10px] text-zinc-400">
                             {tx.date}
                           </span>
                         </div>
@@ -629,7 +629,7 @@ export default function ChatWidget() {
                             <p className="font-semibold text-white truncate">
                               {tx.category}
                             </p>
-                            <p className="text-[11px] text-stone-400 truncate">
+                            <p className="text-[11px] text-zinc-400 truncate">
                               {tx.method}
                               {tx.note ? ` • ${tx.note}` : ""}
                             </p>
@@ -637,7 +637,7 @@ export default function ChatWidget() {
                           <p
                             className={`text-base font-extrabold font-mono shrink-0 ${
                               tx.transactionType === "income"
-                                ? "text-[#D4A359]"
+                                ? "text-[#10B981]"
                                 : "text-rose-400"
                             }`}
                           >
@@ -667,7 +667,7 @@ export default function ChatWidget() {
                         )}
 
                         {action.type === "transaction_undone" && (
-                          <p className="pt-2 border-t border-white/10 text-[11px] text-stone-500 italic">
+                          <p className="pt-2 border-t border-white/10 text-[11px] text-zinc-500 italic">
                             Transaction removed from wallet.
                           </p>
                         )}
@@ -678,7 +678,7 @@ export default function ChatWidget() {
                               type="button"
                               disabled={isActionBusy}
                               onClick={() => handleConfirmPreview(message.id, tx)}
-                              className="flex-1 py-1.5 px-3 bg-[#D4A359] text-black font-semibold text-xs hover:bg-[#c49349] transition-colors cursor-pointer disabled:opacity-50"
+                              className="flex-1 py-1.5 px-3 bg-[#10B981] text-black font-semibold text-xs hover:bg-[#059669] transition-colors cursor-pointer disabled:opacity-50"
                             >
                               {isActionBusy ? "Saving..." : "Confirm & Save"}
                             </button>
@@ -686,7 +686,7 @@ export default function ChatWidget() {
                               type="button"
                               disabled={isActionBusy}
                               onClick={() => handleDismissPreview(message.id)}
-                              className="py-1.5 px-2.5 bg-white/5 text-stone-300 hover:bg-white/10 text-xs cursor-pointer"
+                              className="py-1.5 px-2.5 bg-white/5 text-zinc-300 hover:bg-white/10 text-xs cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -694,7 +694,7 @@ export default function ChatWidget() {
                         )}
 
                         {action.type === "transaction_dismissed" && (
-                          <p className="pt-2 border-t border-white/10 text-[11px] text-stone-500 italic">
+                          <p className="pt-2 border-t border-white/10 text-[11px] text-zinc-500 italic">
                             Cancelled.
                           </p>
                         )}
@@ -704,7 +704,7 @@ export default function ChatWidget() {
                             <Link
                               href="/login"
                               onClick={() => setIsOpen(false)}
-                              className="block w-full text-center py-1.5 px-3 bg-[#6B9E97] text-black font-semibold text-xs hover:bg-[#598882] transition-colors"
+                              className="block w-full text-center py-1.5 px-3 bg-[#2DD4BF] text-black font-semibold text-xs hover:bg-[#14B8A6] transition-colors"
                             >
                               Sign in to Save Transaction
                             </Link>
@@ -715,7 +715,7 @@ export default function ChatWidget() {
 
                     <div
                       className={`text-[10px] mt-1.5 flex justify-end font-normal ${
-                        isUser ? "text-stone-800/80" : "text-stone-500"
+                        isUser ? "text-zinc-800/80" : "text-zinc-500"
                       }`}
                     >
                       {new Date(message.timestamp).toLocaleTimeString([], {
@@ -726,7 +726,7 @@ export default function ChatWidget() {
                   </div>
 
                   {isUser && (
-                    <div className="flex-shrink-0 w-7 h-7 bg-[#241F1C] flex items-center justify-center text-stone-300 border border-[#38312C] mb-0.5">
+                    <div className="flex-shrink-0 w-7 h-7 bg-[#1B241F] flex items-center justify-center text-zinc-300 border border-[#26332D] mb-0.5">
                       <User className="w-4 h-4" />
                     </div>
                   )}
@@ -737,7 +737,7 @@ export default function ChatWidget() {
             {/* Quick suggested prompt pills */}
             {messages.length === 1 && !isLoading && (
               <div className="pt-2">
-                <p className="text-[11px] font-medium text-stone-400 mb-2 px-1">
+                <p className="text-[11px] font-medium text-zinc-400 mb-2 px-1">
                   {isSignedIn ? "Try quick commands:" : "Suggested topics:"}
                 </p>
                 <div className="grid grid-cols-1 gap-1.5">
@@ -746,7 +746,7 @@ export default function ChatWidget() {
                       key={idx}
                       type="button"
                       onClick={() => handleSendMessage(prompt)}
-                      className="text-left text-xs bg-[#181513] hover:bg-[#241F1C] text-stone-300 hover:text-white border border-[#38312C] hover:border-[#6B9E97]/40 px-3 py-2 transition-all cursor-pointer"
+                      className="text-left text-xs bg-[#121815] hover:bg-[#1B241F] text-zinc-300 hover:text-white border border-[#26332D] hover:border-[#2DD4BF]/40 px-3 py-2 transition-all cursor-pointer"
                     >
                       {prompt}
                     </button>
@@ -758,16 +758,16 @@ export default function ChatWidget() {
             {/* Typing state */}
             {isLoading && (
               <div className="flex items-end gap-2 justify-start">
-                <div className="flex-shrink-0 w-7 h-7 bg-[#241F1C] flex items-center justify-center text-[#6B9E97] border border-[#38312C] mb-0.5">
+                <div className="flex-shrink-0 w-7 h-7 bg-[#1B241F] flex items-center justify-center text-[#2DD4BF] border border-[#26332D] mb-0.5">
                   <Bot className="w-4 h-4" />
                 </div>
-                <div className="bg-[#181513] border border-[#38312C] px-4 py-3 shadow-sm flex items-center space-x-2">
+                <div className="bg-[#121815] border border-[#26332D] px-4 py-3 shadow-sm flex items-center space-x-2">
                   <div className="flex space-x-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#6B9E97] animate-bounce [animation-delay:-0.3s]" />
-                    <span className="w-2 h-2 rounded-full bg-[#6B9E97] animate-bounce [animation-delay:-0.15s]" />
-                    <span className="w-2 h-2 rounded-full bg-[#6B9E97] animate-bounce" />
+                    <span className="w-2 h-2 rounded-full bg-[#2DD4BF] animate-bounce [animation-delay:-0.3s]" />
+                    <span className="w-2 h-2 rounded-full bg-[#2DD4BF] animate-bounce [animation-delay:-0.15s]" />
+                    <span className="w-2 h-2 rounded-full bg-[#2DD4BF] animate-bounce" />
                   </div>
-                  <span className="text-xs text-stone-400 pl-1">
+                  <span className="text-xs text-zinc-400 pl-1">
                     Kashly AI is thinking...
                   </span>
                 </div>
@@ -789,7 +789,7 @@ export default function ChatWidget() {
           </div>
 
           {/* Input Bar */}
-          <div className="p-3 border-t border-[#38312C] bg-[#14110F]">
+          <div className="p-3 border-t border-[#26332D] bg-[#0D1210]">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -810,7 +810,7 @@ export default function ChatWidget() {
                   }
                   rows={1}
                   disabled={isLoading}
-                  className="w-full resize-none bg-[#181513] text-stone-100 placeholder-stone-500 border border-[#38312C] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#6B9E97] focus:border-[#6B9E97] transition-colors disabled:opacity-50"
+                  className="w-full resize-none bg-[#121815] text-zinc-100 placeholder-zinc-500 border border-[#26332D] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#2DD4BF] focus:border-[#2DD4BF] transition-colors disabled:opacity-50"
                   style={{ maxHeight: "120px" }}
                 />
               </div>
@@ -823,8 +823,8 @@ export default function ChatWidget() {
                   flex items-center justify-center w-10 h-10 transition-all cursor-pointer flex-shrink-0
                   ${
                     inputValue.trim() && !isLoading
-                      ? "bg-[#6B9E97] hover:bg-[#598882] text-black shadow-md shadow-[#6B9E97]/20"
-                      : "bg-[#241F1C] text-stone-500 cursor-not-allowed opacity-60"
+                      ? "bg-[#2DD4BF] hover:bg-[#14B8A6] text-black shadow-md shadow-[#2DD4BF]/20"
+                      : "bg-[#1B241F] text-zinc-500 cursor-not-allowed opacity-60"
                   }
                 `}
                 aria-label="Send message"
@@ -837,10 +837,10 @@ export default function ChatWidget() {
               </button>
             </form>
             <div className="mt-1.5 flex items-center justify-between px-1">
-              <span className="text-[10px] text-stone-500">
+              <span className="text-[10px] text-zinc-500">
                 Shift + Enter for new line
               </span>
-              <span className="text-[10px] text-stone-500">
+              <span className="text-[10px] text-zinc-500">
                 Powered by Gemini Flash
               </span>
             </div>
@@ -863,10 +863,10 @@ export default function ChatWidget() {
         className="
           relative flex items-center justify-center
           w-13 h-13 sm:w-14 sm:h-14 rounded-full
-          bg-[#6B9E97] hover:bg-[#598882] text-black
-          shadow-lg shadow-[#6B9E97]/30
+          bg-[#2DD4BF] hover:bg-[#14B8A6] text-black
+          shadow-lg shadow-[#2DD4BF]/30
           transition-transform hover:scale-105 active:scale-95 duration-200
-          cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#6B9E97]/60 focus:ring-offset-2 focus:ring-offset-[#110F0E]
+          cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/60 focus:ring-offset-2 focus:ring-offset-[#0A0E0C]
         "
       >
         {isOpen ? (
@@ -878,8 +878,8 @@ export default function ChatWidget() {
         {/* Unread indicator */}
         {hasUnread && !isOpen && (
           <span className="absolute -top-1 -right-1 flex h-4 w-4">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7FB5AE] opacity-75" />
-            <span className="relative inline-flex rounded-full h-4 w-4 bg-[#6B9E97] ring-2 ring-[#110F0E]" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5EEAD4] opacity-75" />
+            <span className="relative inline-flex rounded-full h-4 w-4 bg-[#2DD4BF] ring-2 ring-[#0A0E0C]" />
           </span>
         )}
       </button>

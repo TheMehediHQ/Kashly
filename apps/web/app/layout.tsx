@@ -18,7 +18,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#110F0E",
+  themeColor: "#0A0E0C",
   viewportFit: "cover",
 };
 
@@ -49,7 +49,7 @@ export default function RootLayout({
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
-      <body className="min-h-screen bg-[#110F0E]" suppressHydrationWarning>
+      <body className="min-h-screen bg-[#0A0E0C]" suppressHydrationWarning>
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var saved=localStorage.getItem("theme");var theme=(saved==="light"||saved==="dark"||saved==="system")?saved:"system";var resolved=theme==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):theme;document.documentElement.classList.toggle("dark",resolved==="dark");}catch(e){}})();`,

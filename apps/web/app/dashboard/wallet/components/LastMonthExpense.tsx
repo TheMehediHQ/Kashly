@@ -8,7 +8,7 @@ type LastMonthExpenseProps = {
 
 const LastMonthExpense = ({ expense, count, loading = false }: LastMonthExpenseProps) => {
   return (
-    <div className="relative w-full p-6 sm:p-8 border border-[#38312C] bg-[#181513] shadow-[4px_4px_0px_#000000] transition-all">
+    <div className="relative w-full p-6 sm:p-8 border border-[#26332D] bg-[#121815] shadow-[4px_4px_0px_#000000] transition-all">
       <div className="relative z-10 space-y-6">
         {/* Badge / Header */}
         <div className="flex items-center justify-between">
@@ -38,12 +38,12 @@ const LastMonthExpense = ({ expense, count, loading = false }: LastMonthExpenseP
               <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 {expense?.toLocaleString() || 0}
               </h3>
-              <span className="text-xs font-semibold text-stone-400">
+              <span className="text-xs font-semibold text-zinc-400">
                 BDT
               </span>
             </div>
 
-            <p className="text-xs font-mono text-stone-400">
+            <p className="text-xs font-mono text-zinc-400">
               {count?.toLocaleString() || 0} transaction{count !== 1 ? "s" : ""}
             </p>
           </div>
