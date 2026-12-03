@@ -1,5 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["bun.lock"],
   "tasks": {
     "dev": {
       "cache": false,
@@ -9,6 +10,7 @@
       "dependsOn": ["^build"],
       "outputs": [
         ".next/**",
+        "!.next/cache/**",
         "dist/**"
       ]
     },
