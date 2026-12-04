@@ -29,7 +29,7 @@ const MainBalance: React.FC<MainBalanceProps> = ({ refreshKey }) => {
     axios
       .get("/api/balance", { withCredentials: true })
       .then((res) => {
-        if (res.data) {
+        if (active && res.data) {
           setData({
             income: typeof res.data.income === "number" ? res.data.income : 0,
             expense:

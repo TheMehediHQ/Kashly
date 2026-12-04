@@ -7,25 +7,68 @@ import axios from "axios";
 
 const AuthContext = createContext<any>(null);
 
+// Module-level coordination so child useEffects never fire /api/* requests
+// before Clerk is loaded and the Authorization header can be attached.
+let latestGetToken: (() => Promise<string | null>) | null = null;
+let clerkLoaded = false;
+let resolveClerkReady: (() => void) | null = null;
+let clerkReadyPromise: Promise<void> = new Promise((resolve) => {
+  resolveClerkReady = resolve;
+});
+let interceptorRegistered = false;
+
+function ensureAuthInterceptor() {
+  if (interceptorRegistered || typeof window === "undefined") return;
+  interceptorRegistered = true;
+
+  axios.interceptors.request.use(async (config) => {
+    if (!config.headers.Authorization) {
+      if (!clerkLoaded) {
+        await clerkReadyPromise;
+      }
+      if (latestGetToken) {
+        try {
+          const token = await latestGetToken();
+          if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
+          }
+        } catch {
+          // token fetch failed, skip
+        }
+      }
+    }
+    return config;
+  });
+}
+
+ensureAuthInterceptor();
+
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const { isSignedIn, isLoaded, getToken } = useClerkAuth();
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
+  // Keep module-level getter in sync before any child useEffect runs
+  latestGetToken = getToken;
+  if (isLoaded && !clerkLoaded) {
+    clerkLoaded = true;
+    resolveClerkReady?.();
+  }
+
   useEffect(() => {
     if (!isLoaded) return;
 
-    if (!isSignedIn) {
-      setUser(null);
-      setLoading(false);
-      return;
-    }
-
     const fetchUser = async () => {
+      if (!isSignedIn) {
+        setUser(null);
+        setLoading(false);
+        return;
+      }
+
       try {
         const token = await getToken();
         const res = await axios.get(`/api/me`, {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
         });
         setUser(res.data.user);
       } catch {
@@ -37,27 +80,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
     fetchUser();
   }, [isSignedIn, isLoaded, getToken]);
-
-  // Attach Clerk token to all axios requests automatically
-  useEffect(() => {
-    const interceptor = axios.interceptors.request.use(async (config) => {
-      if (!config.headers.Authorization) {
-        try {
-          const token = await getToken();
-          if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
-          }
-        } catch {
-          // token fetch failed, skip
-        }
-      }
-      return config;
-    });
-
-    return () => {
-      axios.interceptors.request.eject(interceptor);
-    };
-  }, [getToken]);
 
   return (
     <AuthContext.Provider value={{ user, setUser, loading }}>
