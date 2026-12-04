@@ -56,17 +56,18 @@ const DashboardPage = () => {
     let active = true;
     const fetchData = async () => {
       try {
-        const [summaryRes, balanceRes, txnsRes] = await Promise.all([
-          axios.get("/api/summary"),
-          axios.get("/api/balance"),
-          axios.get("/api/transactions?limit=5"),
-        ]);
-
+        const res = await axios.get("/api/dashboard");
         if (!active) return;
+
         setFetchError(null);
-        if (summaryRes.data?.data) setSummary(summaryRes.data.data);
-        if (balanceRes.data) setBalance(balanceRes.data);
-        if (txnsRes.data?.data) setRecentTxns(txnsRes.data.data);
+        const payload = res.data?.data;
+        if (payload?.summary) setSummary(payload.summary);
+        if (typeof payload?.balance === "number") {
+          setBalance({ balance: payload.balance });
+        }
+        if (Array.isArray(payload?.recentTransactions)) {
+          setRecentTxns(payload.recentTransactions);
+        }
       } catch {
         if (active) {
           setFetchError("Could not load your latest financial summary.");

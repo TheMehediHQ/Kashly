@@ -13,9 +13,50 @@ app.set("trust proxy", 1);
 const cors = require("cors");
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const cookieParser = require("cookie-parser");
-const { verifyToken: verifyClerkToken } = require("@clerk/backend");
+const { verifyToken: verifyClerkToken, createClerkClient } = require("@clerk/backend");
 const { Webhook } = require("svix");
 const port = process.env.PORT || 5000;
+
+let _clerkClient = null;
+const getClerkClient = () => {
+  if (!_clerkClient) {
+    _clerkClient = createClerkClient({
+      secretKey: process.env.CLERK_SECRET_KEY,
+    });
+  }
+  return _clerkClient;
+};
+
+// Short-TTL in-memory cache for clerkId -> MongoDB appUser to avoid
+// repeating usersData.findOne on every parallel API request.
+const USER_CACHE_TTL_MS = 30 * 1000;
+const userCache = new Map();
+
+const getCachedUser = (clerkId) => {
+  const entry = userCache.get(clerkId);
+  if (!entry) return null;
+  if (Date.now() > entry.expiresAt) {
+    userCache.delete(clerkId);
+    return null;
+  }
+  return entry.appUser;
+};
+
+const setCachedUser = (clerkId, appUser) => {
+  if (!clerkId || !appUser) return;
+  if (userCache.size > 500) {
+    const oldestKey = userCache.keys().next().value;
+    if (oldestKey) userCache.delete(oldestKey);
+  }
+  userCache.set(clerkId, {
+    appUser,
+    expiresAt: Date.now() + USER_CACHE_TTL_MS,
+  });
+};
+
+const invalidateUserCache = (clerkId) => {
+  if (clerkId) userCache.delete(clerkId);
+};
 
 app.use(cookieParser());
 app.use(express.json());
@@ -38,6 +79,11 @@ const resolveClerkAppUser = async (token) => {
     secretKey: process.env.CLERK_SECRET_KEY,
   });
 
+  const cached = getCachedUser(payload.sub);
+  if (cached) {
+    return { payload, appUser: cached };
+  }
+
   const My_Finance_db = client.db("My_Finance");
   let appUser = await My_Finance_db
     .collection("usersData")
@@ -45,11 +91,7 @@ const resolveClerkAppUser = async (token) => {
 
   // If found by clerkId but user has no real data, check for old user with same email to merge
   if (appUser && !appUser.credits && appUser.credits !== 0) {
-    const { createClerkClient } = require("@clerk/backend");
-    const clerkClient = createClerkClient({
-      secretKey: process.env.CLERK_SECRET_KEY,
-    });
-    const clerkUser = await clerkClient.users.getUser(payload.sub);
+    const clerkUser = await getClerkClient().users.getUser(payload.sub);
     const email = clerkUser.emailAddresses?.[0]?.emailAddress;
 
     const oldUser = await My_Finance_db
@@ -86,11 +128,7 @@ const resolveClerkAppUser = async (token) => {
 
   // If not found by clerkId, try linking by email to existing user
   if (!appUser) {
-    const { createClerkClient } = require("@clerk/backend");
-    const clerkClient = createClerkClient({
-      secretKey: process.env.CLERK_SECRET_KEY,
-    });
-    const clerkUser = await clerkClient.users.getUser(payload.sub);
+    const clerkUser = await getClerkClient().users.getUser(payload.sub);
     const email = clerkUser.emailAddresses?.[0]?.emailAddress;
 
     const existingUser = await My_Finance_db
@@ -141,6 +179,10 @@ const resolveClerkAppUser = async (token) => {
         .collection("usersData")
         .findOne({ _id: result.insertedId });
     }
+  }
+
+  if (appUser) {
+    setCachedUser(payload.sub, appUser);
   }
 
   return { payload, appUser };
@@ -209,6 +251,16 @@ async function run() {
     const budgetsCollection = My_Finance.collection("budgets");
     const notificationsCollection = My_Finance.collection("notifications");
     const incomeGoalsCollection = My_Finance.collection("incomeGoals");
+
+    // Ensure indexes exist (fire-and-forget on cold start)
+    Promise.all([
+      usersCollection.createIndex({ clerkId: 1 }, { unique: true, sparse: true }),
+      transactionsCollection.createIndex({ userId: 1, createdAt: -1 }),
+      transactionsCollection.createIndex({ userId: 1, date: 1 }),
+      budgetsCollection.createIndex({ userId: 1, month: 1, year: 1 }),
+      incomeGoalsCollection.createIndex({ userId: 1, month: 1, year: 1 }),
+      notificationsCollection.createIndex({ userId: 1, createdAt: -1 }),
+    ]).catch(() => {});
 
     // Helper: create notification
     const createNotification = async (userId, type, title, message) => {
@@ -382,6 +434,7 @@ async function run() {
           { _id: new ObjectId(userId) },
           { projection: { password: 0 } }
         );
+        invalidateUserCache(req.auth?.userId);
 
         res.json({
           message: "Profile updated successfully",
@@ -454,85 +507,139 @@ async function run() {
         const userId = req.user.id;
         const { month, year } = req.query;
 
-        let dateMatch = {};
+        // Helper: compute monthly summary in a single aggregation
+        const getSummaryForUser = async (uid, month, year) => {
+          let dateMatch = {};
+          if (month && year) {
+            const regex = new RegExp(`^${year}-${String(month).padStart(2, "0")}-`);
+            dateMatch = { date: { $regex: regex } };
+          } else if (year && !month) {
+            const regex = new RegExp(`^${year}`);
+            dateMatch = { date: { $regex: regex } };
+          } else {
+            const now = new Date();
+            const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+            const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
+            dateMatch = { createdAt: { $gte: startOfMonth, $lte: endOfMonth } };
+          }
 
-        // Build date filter based on month and year parameters
-        if (month && year) {
-          // Specific month and year
-          const regex = new RegExp(
-            `^${year}-${String(month).padStart(2, "0")}-`
-          );
-          dateMatch = { date: { $regex: regex } };
-        } else if (year && !month) {
-          // Entire year
-          const regex = new RegExp(`^${year}`);
-          dateMatch = { date: { $regex: regex } };
-        } else {
-          // Default: current month
-          const now = new Date();
-          const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-          const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
-          
-          // Match createdAt date range for current month
-          dateMatch = {
-            createdAt: {
-              $gte: startOfMonth,
-              $lte: endOfMonth,
-            },
-          };
-        }
-
-        // 📊 helper: total amount based on date filtering
-        const getTotal = async (type) => {
-          const matchStage = {
-            userId,
-            transactionType: type,
-            ...dateMatch,
-          };
-
-          const result = await transactionsCollection
+          const agg = await transactionsCollection
             .aggregate([
-              {
-                $match: matchStage,
-              },
+              { $match: { userId: uid, ...dateMatch } },
               {
                 $group: {
                   _id: null,
-                  total: { $sum: "$amount" },
+                  thisMonthIncome: {
+                    $sum: { $cond: [{ $eq: ["$transactionType", "income"] }, "$amount", 0] },
+                  },
+                  thisMonthExpense: {
+                    $sum: { $cond: [{ $eq: ["$transactionType", "expense"] }, "$amount", 0] },
+                  },
+                  incomeTransactions: {
+                    $sum: { $cond: [{ $eq: ["$transactionType", "income"] }, 1, 0] },
+                  },
+                  expenseTransactions: {
+                    $sum: { $cond: [{ $eq: ["$transactionType", "expense"] }, 1, 0] },
+                  },
                 },
               },
             ])
             .toArray();
 
-          return result.length > 0 ? result[0].total : 0;
+          return {
+            thisMonthIncome: agg[0]?.thisMonthIncome || 0,
+            thisMonthExpense: agg[0]?.thisMonthExpense || 0,
+            incomeTransactions: agg[0]?.incomeTransactions || 0,
+            expenseTransactions: agg[0]?.expenseTransactions || 0,
+          };
         };
 
-        // 📊 helper: transaction count
-        const getCount = async (type) => {
-          return await transactionsCollection.countDocuments({
-            userId,
-            transactionType: type,
-            ...dateMatch,
-          });
-        };
+        const summaryData = await getSummaryForUser(userId, month, year);
 
-        // 💰 income
-        const thisMonthIncome = await getTotal("income");
+        res.json({
+          success: true,
+          data: summaryData,
+        });
+      } catch (error) {
+        res.status(500).json({
+          success: false,
+          message: error.message,
+        });
+      }
+    });
 
-        // 💸 expense
-        const thisMonthExpense = await getTotal("expense");
+    // Combined dashboard endpoint (1 round-trip instead of 3)
+    app.get("/api/dashboard", verifyToken, async (req, res) => {
+      try {
+        const userId = req.user.id;
+        const now = new Date();
+        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+        const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
 
-        // 🔢 counts
-        const incomeTransactions = await getCount("income");
-        const expenseTransactions = await getCount("expense");
+        const [summaryAgg, balanceAgg, recentTransactions] = await Promise.all([
+          transactionsCollection
+            .aggregate([
+              {
+                $match: {
+                  userId,
+                  createdAt: { $gte: startOfMonth, $lte: endOfMonth },
+                },
+              },
+              {
+                $group: {
+                  _id: null,
+                  thisMonthIncome: {
+                    $sum: { $cond: [{ $eq: ["$transactionType", "income"] }, "$amount", 0] },
+                  },
+                  thisMonthExpense: {
+                    $sum: { $cond: [{ $eq: ["$transactionType", "expense"] }, "$amount", 0] },
+                  },
+                  incomeTransactions: {
+                    $sum: { $cond: [{ $eq: ["$transactionType", "income"] }, 1, 0] },
+                  },
+                  expenseTransactions: {
+                    $sum: { $cond: [{ $eq: ["$transactionType", "expense"] }, 1, 0] },
+                  },
+                },
+              },
+            ])
+            .toArray(),
+          transactionsCollection
+            .aggregate([
+              { $match: { userId } },
+              {
+                $group: {
+                  _id: null,
+                  income: {
+                    $sum: { $cond: [{ $eq: ["$transactionType", "income"] }, "$amount", 0] },
+                  },
+                  expense: {
+                    $sum: { $cond: [{ $eq: ["$transactionType", "expense"] }, "$amount", 0] },
+                  },
+                },
+              },
+            ])
+            .toArray(),
+          transactionsCollection
+            .find({ userId })
+            .sort({ createdAt: -1 })
+            .limit(5)
+            .toArray(),
+        ]);
+
+        const balance = (balanceAgg[0]?.income || 0) - (balanceAgg[0]?.expense || 0);
 
         res.json({
           success: true,
           data: {
-            thisMonthIncome,
-            thisMonthExpense,
-            incomeTransactions,
-            expenseTransactions,
+            summary: {
+              thisMonthIncome: summaryAgg[0]?.thisMonthIncome || 0,
+              thisMonthExpense: summaryAgg[0]?.thisMonthExpense || 0,
+              incomeTransactions: summaryAgg[0]?.incomeTransactions || 0,
+              expenseTransactions: summaryAgg[0]?.expenseTransactions || 0,
+            },
+            balance,
+            recentTransactions,
           },
         });
       } catch (error) {
@@ -826,14 +933,15 @@ async function run() {
         const limitNum = parseInt(req.query.limit) || 20;
         const skip = (pageNum - 1) * limitNum;
 
-        const data = await transactionsCollection
-          .find(query)
-          .sort({ createdAt: -1 })
-          .skip(skip)
-          .limit(limitNum)
-          .toArray();
-
-        const totalCount = await transactionsCollection.countDocuments(query);
+        const [data, totalCount] = await Promise.all([
+          transactionsCollection
+            .find(query)
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limitNum)
+            .toArray(),
+          transactionsCollection.countDocuments(query),
+        ]);
 
         res.json({
           success: true,
