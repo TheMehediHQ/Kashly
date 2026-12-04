@@ -77,39 +77,39 @@ export default function DashboardTab() {
 
   const loadDashboard = useCallback(async () => {
     try {
-      const [balRes, sumRes, txRes, anaRes, goalRes, notifRes] =
-        await Promise.all([
-          api.get("/api/balance"),
-          api.get("/api/summary"),
-          api.get("/api/transactions?limit=5"),
+      const [dashResult, anaResult, goalResult, notifResult] =
+        await Promise.allSettled([
+          api.get("/api/dashboard"),
           api.get("/api/analytics?months=6"),
           api.get("/api/income-goals"),
           api.get("/api/notifications"),
         ]);
 
-      if (typeof balRes.data?.balance === "number") {
-        setBalance(balRes.data.balance);
+      if (dashResult.status === "fulfilled" && dashResult.value.data?.data) {
+        const dash = dashResult.value.data.data;
+        if (typeof dash.balance === "number") {
+          setBalance(dash.balance);
+        }
+        if (dash.summary) {
+          setIncome(dash.summary.thisMonthIncome || 0);
+          setExpense(dash.summary.thisMonthExpense || 0);
+        }
+        if (Array.isArray(dash.recentTransactions)) {
+          setRecentTxns(dash.recentTransactions);
+        }
       }
-      if (sumRes.data?.data) {
-        setIncome(sumRes.data.data.thisMonthIncome || 0);
-        setExpense(sumRes.data.data.thisMonthExpense || 0);
+      if (anaResult.status === "fulfilled" && anaResult.value.data?.data) {
+        const ana = anaResult.value.data.data;
+        setSavingsRate(ana.totals?.savingsRate || 0);
+        setTopCategories((ana.categoryBreakdown || []).slice(0, 4));
+        setMonthlyTrend(ana.monthlyTrend || []);
       }
-      if (Array.isArray(txRes.data?.data)) {
-        setRecentTxns(txRes.data.data);
+      if (goalResult.status === "fulfilled" && goalResult.value.data?.success) {
+        setIncomeGoal(goalResult.value.data.data || null);
       }
-      if (anaRes.data?.data) {
-        setSavingsRate(anaRes.data.data.totals?.savingsRate || 0);
-        setTopCategories(
-          (anaRes.data.data.categoryBreakdown || []).slice(0, 4)
-        );
-        setMonthlyTrend(anaRes.data.data.monthlyTrend || []);
-      }
-      if (goalRes.data?.success) {
-        setIncomeGoal(goalRes.data.data || null);
-      }
-      if (notifRes.data?.success) {
-        setNotifications(notifRes.data.notifications || []);
-        setUnreadCount(notifRes.data.unreadCount || 0);
+      if (notifResult.status === "fulfilled" && notifResult.value.data?.success) {
+        setNotifications(notifResult.value.data.notifications || []);
+        setUnreadCount(notifResult.value.data.unreadCount || 0);
       }
     } catch {
       // keep existing state on transient error

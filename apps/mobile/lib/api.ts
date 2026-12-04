@@ -12,18 +12,44 @@ export const api = axios.create({
   },
 });
 
-export function attachAuthToken(getToken: () => Promise<string | null>) {
-  const id = api.interceptors.request.use(async (config) => {
-    try {
-      const token = await getToken();
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-      }
-    } catch {
-      // skip if token unavailable
-    }
-    return config;
-  });
+let latestGetToken: (() => Promise<string | null>) | null = null;
+let clerkLoaded = false;
+let resolveClerkReady: (() => void) | null = null;
+const clerkReadyPromise = new Promise<void>((resolve) => {
+  resolveClerkReady = resolve;
+});
 
-  return () => api.interceptors.request.eject(id);
+export function syncAuthState(
+  isLoaded: boolean,
+  getToken: () => Promise<string | null>
+) {
+  latestGetToken = getToken;
+  if (isLoaded && !clerkLoaded) {
+    clerkLoaded = true;
+    resolveClerkReady?.();
+  }
+}
+
+api.interceptors.request.use(async (config) => {
+  if (!config.headers.Authorization) {
+    if (!clerkLoaded) {
+      await clerkReadyPromise;
+    }
+    if (latestGetToken) {
+      try {
+        const token = await latestGetToken();
+        if (token) {
+          config.headers.Authorization = `Bearer ${token}`;
+        }
+      } catch {
+        // skip if token unavailable
+      }
+    }
+  }
+  return config;
+});
+
+export function attachAuthToken(getToken: () => Promise<string | null>) {
+  latestGetToken = getToken;
+  return () => {};
 }

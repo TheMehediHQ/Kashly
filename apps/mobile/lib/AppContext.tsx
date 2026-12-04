@@ -6,7 +6,7 @@ import React, {
   useState,
 } from "react";
 import { useAuth } from "@clerk/clerk-expo";
-import { api, attachAuthToken } from "./api";
+import { api, syncAuthState } from "./api";
 
 export interface AppUser {
   id: string;
@@ -46,9 +46,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
   const [loadingUser, setLoadingUser] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
 
-  useEffect(() => {
-    return attachAuthToken(getToken);
-  }, [getToken]);
+  // Sync synchronously during render so child useEffects never fire before token getter is ready
+  syncAuthState(isLoaded, getToken);
 
   const fetchMe = useCallback(async () => {
     if (!isSignedIn) {
