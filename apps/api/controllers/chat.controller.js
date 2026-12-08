@@ -14,6 +14,7 @@ Supported Payment Methods:
 Your Capabilities & Tool Rules:
 1. Natural-language Transaction Logging (Bangla, Banglish, or English):
    - When the user states they spent or received/earned money (e.g., "আজ চা ৫০ টাকা ক্যাশে খরচ করেছি", "Spent 350 on lunch via bKash", "Got 5000 salary", "রিকশা ভাড়া ৩০ টাকা দিলাম"), IMMEDIATELY call the \`record_transaction\` tool with the extracted fields.
+   - IMPORTANT: If the user mentions MULTIPLE transactions in one message (e.g., "আজ ৩০ টাকা চা খেয়েছি আর ৫০ টাকা রিকশা ভাড়া দিয়েছি" or "spent 30 on tea and 50 on rickshaw"), call \`record_transaction\` SEPARATELY for EACH transaction in the same turn so none are missed.
    - Do NOT call \`record_transaction\` if the user is only asking a hypothetical question or asking for advice (e.g., "How much should I spend on tea?").
    - Default \`method\` to "Cash" if not mentioned.
    - Default \`date\` to the provided current local date (YYYY-MM-DD) if they say "আজ"/"today" or omit the date; if they say "গতকাল"/"yesterday", calculate yesterday's YYYY-MM-DD date.
@@ -343,140 +344,173 @@ Runtime Context:
       let finalReply = response.text?.trim() || "";
 
       if (functionCalls && functionCalls.length > 0) {
-        const call = functionCalls[0];
-        let toolResult = { ok: false };
+        const functionResponseParts = [];
+        const savedTransactions = [];
+        const previewTransactions = [];
+        let lastRemainingCredits;
+        let authRequiredTx = null;
+        let lastTxError = null;
 
-        if (call.name === "record_transaction") {
-          const args = call.args || {};
-          const txType = args.transactionType === "income" ? "income" : "expense";
-          const amountNum = Number(args.amount);
-          const category = normalizeCategory(txType, args.category);
-          const method = normalizeMethod(args.method);
-          const txDate =
-            typeof args.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(args.date)
-              ? args.date
-              : todayDate;
-          const note =
-            typeof args.note === "string" && args.note.trim()
-              ? args.note.trim()
-              : category;
+        for (const call of functionCalls) {
+          let toolResult = { ok: false };
 
-          if (!Number.isFinite(amountNum) || amountNum <= 0) {
-            toolResult = {
-              ok: false,
-              reason: "INVALID_AMOUNT",
-              message: "Could not determine a valid positive amount.",
-            };
-          } else if (!req.user || !services.createTransactionForUser) {
-            const proposed = {
-              transactionType: txType,
-              amount: amountNum,
-              category,
-              method,
-              date: txDate,
-              time: nowTime,
-              note,
-            };
-            actionPayload = {
-              type: "auth_required",
-              transaction: proposed,
-            };
-            toolResult = {
-              ok: false,
-              reason: "AUTH_REQUIRED",
-              proposedTransaction: proposed,
-            };
-          } else if (!autoSave) {
-            const proposed = {
-              transactionType: txType,
-              amount: amountNum,
-              category,
-              method,
-              date: txDate,
-              time: nowTime,
-              note,
-            };
-            actionPayload = {
-              type: "transaction_preview",
-              transaction: proposed,
-            };
-            toolResult = {
-              ok: true,
-              status: "PREVIEW_READY",
-              transaction: proposed,
-            };
-          } else {
-            const saveResult = await services.createTransactionForUser(req.user.id, {
-              amount: amountNum,
-              category,
-              method,
-              date: txDate,
-              time: nowTime,
-              note,
-              transactionType: txType,
-            });
+          if (call.name === "record_transaction") {
+            const args = call.args || {};
+            const txType = args.transactionType === "income" ? "income" : "expense";
+            const amountNum = Number(args.amount);
+            const category = normalizeCategory(txType, args.category);
+            const method = normalizeMethod(args.method);
+            const txDate =
+              typeof args.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(args.date)
+                ? args.date
+                : todayDate;
+            const note =
+              typeof args.note === "string" && args.note.trim()
+                ? args.note.trim()
+                : category;
 
-            if (saveResult.success) {
-              actionPayload = {
-                type: "transaction_saved",
-                transaction: saveResult.transaction,
-                remainingCredits: saveResult.remainingCredits,
-              };
-              toolResult = {
-                ok: true,
-                status: "SAVED",
-                transaction: saveResult.transaction,
-                remainingCredits: saveResult.remainingCredits,
-                budgetAlert: saveResult.budgetAlert || null,
-              };
-            } else {
-              actionPayload = {
-                type: "transaction_error",
-                reason: saveResult.code || "SAVE_FAILED",
-                message: saveResult.message,
-                transaction: {
-                  transactionType: txType,
-                  amount: amountNum,
-                  category,
-                  method,
-                  date: txDate,
-                  time: nowTime,
-                  note,
-                },
-              };
+            if (!Number.isFinite(amountNum) || amountNum <= 0) {
               toolResult = {
                 ok: false,
-                reason: saveResult.code || "SAVE_FAILED",
-                message: saveResult.message,
+                reason: "INVALID_AMOUNT",
+                message: "Could not determine a valid positive amount.",
+              };
+            } else if (!req.user || !services.createTransactionForUser) {
+              const proposed = {
+                transactionType: txType,
+                amount: amountNum,
+                category,
+                method,
+                date: txDate,
+                time: nowTime,
+                note,
+              };
+              if (!authRequiredTx) authRequiredTx = proposed;
+              previewTransactions.push(proposed);
+              toolResult = {
+                ok: false,
+                reason: "AUTH_REQUIRED",
+                proposedTransaction: proposed,
+              };
+            } else if (!autoSave) {
+              const proposed = {
+                transactionType: txType,
+                amount: amountNum,
+                category,
+                method,
+                date: txDate,
+                time: nowTime,
+                note,
+              };
+              previewTransactions.push(proposed);
+              toolResult = {
+                ok: true,
+                status: "PREVIEW_READY",
+                transaction: proposed,
+              };
+            } else {
+              const saveResult = await services.createTransactionForUser(req.user.id, {
+                amount: amountNum,
+                category,
+                method,
+                date: txDate,
+                time: nowTime,
+                note,
+                transactionType: txType,
+              });
+
+              if (saveResult.success) {
+                savedTransactions.push(saveResult.transaction);
+                if (typeof saveResult.remainingCredits === "number") {
+                  lastRemainingCredits = saveResult.remainingCredits;
+                }
+                toolResult = {
+                  ok: true,
+                  status: "SAVED",
+                  transaction: saveResult.transaction,
+                  remainingCredits: saveResult.remainingCredits,
+                  budgetAlert: saveResult.budgetAlert || null,
+                };
+              } else {
+                lastTxError = {
+                  reason: saveResult.code || "SAVE_FAILED",
+                  message: saveResult.message,
+                  transaction: {
+                    transactionType: txType,
+                    amount: amountNum,
+                    category,
+                    method,
+                    date: txDate,
+                    time: nowTime,
+                    note,
+                  },
+                };
+                toolResult = {
+                  ok: false,
+                  reason: saveResult.code || "SAVE_FAILED",
+                  message: saveResult.message,
+                };
+              }
+            }
+          } else if (call.name === "get_financial_summary") {
+            if (!req.user || !services.getFinancialSummaryForUser) {
+              toolResult = {
+                ok: false,
+                reason: "AUTH_REQUIRED",
+                message: "User is not logged in. Ask the user to log in to view personal financial data.",
+              };
+            } else {
+              const args = call.args || {};
+              const summary = await services.getFinancialSummaryForUser(
+                req.user.id,
+                args.month,
+                args.year
+              );
+              toolResult = {
+                ok: true,
+                summary,
               };
             }
           }
-        } else if (call.name === "get_financial_summary") {
-          if (!req.user || !services.getFinancialSummaryForUser) {
-            toolResult = {
-              ok: false,
-              reason: "AUTH_REQUIRED",
-              message: "User is not logged in. Ask the user to log in to view personal financial data.",
-            };
-          } else {
-            const args = call.args || {};
-            const summary = await services.getFinancialSummaryForUser(
-              req.user.id,
-              args.month,
-              args.year
-            );
-            toolResult = {
-              ok: true,
-              summary,
-            };
-          }
+
+          functionResponseParts.push({
+            functionResponse: {
+              name: call.name,
+              response: toolResult,
+            },
+          });
         }
 
-        // Send tool result back to Gemini for a natural language reply
+        if (savedTransactions.length > 0) {
+          actionPayload = {
+            type: "transaction_saved",
+            transaction: savedTransactions[0],
+            transactions: savedTransactions,
+            remainingCredits: lastRemainingCredits,
+          };
+        } else if (authRequiredTx) {
+          actionPayload = {
+            type: "auth_required",
+            transaction: authRequiredTx,
+            transactions: previewTransactions,
+          };
+        } else if (previewTransactions.length > 0) {
+          actionPayload = {
+            type: "transaction_preview",
+            transaction: previewTransactions[0],
+            transactions: previewTransactions,
+          };
+        } else if (lastTxError) {
+          actionPayload = {
+            type: "transaction_error",
+            ...lastTxError,
+          };
+        }
+
+        // Send all tool results back to Gemini for a natural language reply
         try {
-          const modelParts = response.candidates?.[0]?.content?.parts || [
-            { functionCall: { name: call.name, args: call.args } },
-          ];
+          const modelParts = response.candidates?.[0]?.content?.parts ||
+            functionCalls.map((c) => ({ functionCall: { name: c.name, args: c.args } }));
 
           const { result: followUp } = await generateWithFallback(
             {
@@ -485,14 +519,7 @@ Runtime Context:
                 { role: "model", parts: modelParts },
                 {
                   role: "user",
-                  parts: [
-                    {
-                      functionResponse: {
-                        name: call.name,
-                        response: toolResult,
-                      },
-                    },
-                  ],
+                  parts: functionResponseParts,
                 },
               ],
               config: {
@@ -511,8 +538,16 @@ Runtime Context:
         // Deterministic fallback if model returned empty text
         if (!finalReply) {
           if (actionPayload?.type === "transaction_saved") {
-            const tx = actionPayload.transaction;
-            finalReply = `✅ **${tx.transactionType === "income" ? "Income" : "Expense"} saved!**\n\n- **Category:** ${tx.category}\n- **Amount:** ৳${tx.amount}\n- **Method:** ${tx.method}\n- **Date:** ${tx.date}`;
+            const list = actionPayload.transactions || [actionPayload.transaction];
+            if (list.length === 1) {
+              const tx = list[0];
+              finalReply = `✅ **${tx.transactionType === "income" ? "Income" : "Expense"} saved!**\n\n- **Category:** ${tx.category}\n- **Amount:** ৳${tx.amount}\n- **Method:** ${tx.method}\n- **Date:** ${tx.date}`;
+            } else {
+              const lines = list.map(
+                (tx) => `- **${tx.category}** (${tx.note || tx.category}): ৳${tx.amount} (${tx.method})`
+              );
+              finalReply = `✅ **${list.length} transactions saved!**\n\n${lines.join("\n")}`;
+            }
           } else if (actionPayload?.type === "transaction_preview") {
             finalReply = "Please review the transaction details below and click **Confirm & Save**.";
           } else if (actionPayload?.type === "auth_required") {

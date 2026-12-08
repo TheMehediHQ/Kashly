@@ -34,6 +34,7 @@ interface ChatAction {
     | "transaction_undone"
     | "transaction_error";
   transaction?: ChatTx;
+  transactions?: ChatTx[];
   remainingCredits?: number;
 }
 
@@ -277,30 +278,30 @@ export default function ChatTab() {
                     {item.content}
                   </Text>
 
-                  {item.action && tx && (
-                    <View style={styles.txPreview}>
+                  {item.action && (item.action.transactions?.length ? item.action.transactions : tx ? [tx] : []).map((itemTx, txIdx) => (
+                    <View key={itemTx._id || `${item.id}-tx-${txIdx}`} style={styles.txPreview}>
                       <View style={styles.txPreviewTop}>
                         <Text
                           style={[
                             styles.txTag,
                             {
                               color:
-                                tx.transactionType === "income"
+                                itemTx.transactionType === "income"
                                   ? COLORS.primary
                                   : COLORS.danger,
                             },
                           ]}
                         >
-                          {tx.transactionType.toUpperCase()}
+                          {itemTx.transactionType.toUpperCase()}
                         </Text>
-                        <Text style={styles.txDate}>{tx.date}</Text>
+                        <Text style={styles.txDate}>{itemTx.date}</Text>
                       </View>
                       <View style={styles.txPreviewMid}>
                         <View style={{ flex: 1 }}>
-                          <Text style={styles.txCat}>{tx.category}</Text>
+                          <Text style={styles.txCat}>{itemTx.category}</Text>
                           <Text style={styles.txMethod}>
-                            {tx.method}
-                            {tx.note ? ` • ${tx.note}` : ""}
+                            {itemTx.method}
+                            {itemTx.note ? ` • ${itemTx.note}` : ""}
                           </Text>
                         </View>
                         <Text
@@ -308,23 +309,23 @@ export default function ChatTab() {
                             styles.txAmt,
                             {
                               color:
-                                tx.transactionType === "income"
+                                itemTx.transactionType === "income"
                                   ? COLORS.primary
                                   : COLORS.danger,
                             },
                           ]}
                         >
-                          {tx.transactionType === "income" ? "+" : "-"}
-                          {formatBDT(tx.amount)}
+                          {itemTx.transactionType === "income" ? "+" : "-"}
+                          {formatBDT(itemTx.amount)}
                         </Text>
                       </View>
 
-                      {item.action.type === "transaction_saved" && (
+                      {item.action!.type === "transaction_saved" && (
                         <View style={styles.txPreviewBottom}>
                           <Text style={styles.savedLabel}>✓ Saved</Text>
-                          {tx._id && (
+                          {itemTx._id && (
                             <TouchableOpacity
-                              onPress={() => handleUndo(item.id, tx._id)}
+                              onPress={() => handleUndo(item.id, itemTx._id)}
                             >
                               <Text style={styles.undoLabel}>Undo</Text>
                             </TouchableOpacity>
@@ -332,13 +333,13 @@ export default function ChatTab() {
                         </View>
                       )}
 
-                      {item.action.type === "transaction_undone" && (
+                      {item.action!.type === "transaction_undone" && (
                         <Text style={styles.undoneLabel}>Removed</Text>
                       )}
 
-                      {item.action.type === "transaction_preview" && (
+                      {item.action!.type === "transaction_preview" && (
                         <TouchableOpacity
-                          onPress={() => handleConfirmPreview(item.id, tx)}
+                          onPress={() => handleConfirmPreview(item.id, itemTx)}
                           style={styles.confirmBtn}
                         >
                           <Text style={styles.confirmBtnText}>
@@ -347,7 +348,7 @@ export default function ChatTab() {
                         </TouchableOpacity>
                       )}
                     </View>
-                  )}
+                  ))}
                 </View>
               </View>
             );

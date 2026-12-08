@@ -44,6 +44,7 @@ export interface ChatAction {
     | "transaction_undone"
     | "transaction_dismissed";
   transaction?: ChatTransactionData;
+  transactions?: ChatTransactionData[];
   remainingCredits?: number;
   message?: string;
 }
@@ -347,7 +348,12 @@ export default function ChatWidget() {
           setUser({ ...user, credits: action.remainingCredits });
         }
         notifyKashlyDataUpdated();
-        toast.success("Transaction saved via Kashly AI");
+        const savedCount = action.transactions?.length || 1;
+        toast.success(
+          savedCount > 1
+            ? `${savedCount} transactions saved via Kashly AI`
+            : "Transaction saved via Kashly AI"
+        );
       }
 
       msgCounterRef.current += 1;
@@ -601,48 +607,48 @@ export default function ChatWidget() {
                       <MarkdownRenderer content={message.content} />
                     )}
 
-                    {/* Action Card: Saved / Preview / Auth Required / Undone */}
-                    {action && tx && (
-                      <div className="mt-3 border border-white/10 bg-[#0A0E0C] p-3 text-xs space-y-2">
+                    {/* Action Card(s): Saved / Preview / Auth Required / Undone */}
+                    {action && (action.transactions?.length ? action.transactions : tx ? [tx] : []).map((itemTx, txIdx) => (
+                      <div key={itemTx._id || `${message.id}-tx-${txIdx}`} className="mt-3 border border-white/10 bg-[#0A0E0C] p-3 text-xs space-y-2">
                         <div className="flex items-center justify-between gap-2">
                           <span
                             className={`inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
-                              tx.transactionType === "income"
+                              itemTx.transactionType === "income"
                                 ? "bg-emerald-500/15 text-emerald-400"
                                 : "bg-rose-500/15 text-rose-400"
                             }`}
                           >
-                            {tx.transactionType === "income" ? (
+                            {itemTx.transactionType === "income" ? (
                               <ArrowUpRight className="w-3 h-3" />
                             ) : (
                               <ArrowDownLeft className="w-3 h-3" />
                             )}
-                            {tx.transactionType}
+                            {itemTx.transactionType}
                           </span>
                           <span className="font-mono text-[10px] text-zinc-400">
-                            {tx.date}
+                            {itemTx.date}
                           </span>
                         </div>
 
                         <div className="flex items-baseline justify-between gap-2">
                           <div className="min-w-0">
                             <p className="font-semibold text-white truncate">
-                              {tx.category}
+                              {itemTx.category}
                             </p>
                             <p className="text-[11px] text-zinc-400 truncate">
-                              {tx.method}
-                              {tx.note ? ` • ${tx.note}` : ""}
+                              {itemTx.method}
+                              {itemTx.note ? ` • ${itemTx.note}` : ""}
                             </p>
                           </div>
                           <p
                             className={`text-base font-extrabold font-mono shrink-0 ${
-                              tx.transactionType === "income"
+                              itemTx.transactionType === "income"
                                 ? "text-[#10B981]"
                                 : "text-rose-400"
                             }`}
                           >
-                            {tx.transactionType === "income" ? "+" : "-"}
-                            {formatBDT(tx.amount)}
+                            {itemTx.transactionType === "income" ? "+" : "-"}
+                            {formatBDT(itemTx.amount)}
                           </p>
                         </div>
 
@@ -652,11 +658,11 @@ export default function ChatWidget() {
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               Saved to Wallet
                             </span>
-                            {tx._id && (
+                            {itemTx._id && (
                               <button
                                 type="button"
                                 disabled={isActionBusy}
-                                onClick={() => handleUndoTransaction(message.id, tx._id)}
+                                onClick={() => handleUndoTransaction(message.id, itemTx._id)}
                                 className="inline-flex items-center gap-1 text-[11px] text-rose-400 hover:text-rose-300 font-medium cursor-pointer disabled:opacity-50"
                               >
                                 <Trash2 className="w-3 h-3" />
@@ -677,7 +683,7 @@ export default function ChatWidget() {
                             <button
                               type="button"
                               disabled={isActionBusy}
-                              onClick={() => handleConfirmPreview(message.id, tx)}
+                              onClick={() => handleConfirmPreview(message.id, itemTx)}
                               className="flex-1 py-1.5 px-3 bg-[#10B981] text-black font-semibold text-xs hover:bg-[#059669] transition-colors cursor-pointer disabled:opacity-50"
                             >
                               {isActionBusy ? "Saving..." : "Confirm & Save"}
@@ -711,7 +717,7 @@ export default function ChatWidget() {
                           </div>
                         )}
                       </div>
-                    )}
+                    ))}
 
                     <div
                       className={`text-[10px] mt-1.5 flex justify-end font-normal ${
