@@ -37,18 +37,18 @@ const BudgetsPage = () => {
   }, [handleRefresh, handleModalClose]);
 
   return (
-    <div className="w-full min-h-screen text-[#0F172A] space-y-6 sm:space-y-8 p-3 sm:p-6 lg:p-8">
+    <div className="w-full min-h-screen text-white space-y-6 sm:space-y-8 p-3 sm:p-6 lg:p-8">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#ECFDF5] border border-[#059669]/20 text-xs font-mono tracking-wide text-[#059669] mb-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#10B981]/10 border border-[#10B981]/20 text-xs font-mono tracking-wide text-[#10B981] mb-2.5">
+            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
             FINANCIAL TARGETS
           </div>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#0F172A]">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
             Budgets Overview
           </h1>
-          <p className="text-xs sm:text-sm text-[#64748B] mt-1">
+          <p className="text-xs sm:text-sm text-zinc-400 mt-1">
             Set spending limits and stay aligned with your monthly goals.
           </p>
         </div>
@@ -61,7 +61,7 @@ const BudgetsPage = () => {
               setEditingBudgetData(null);
               setIsModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#059669] text-white font-semibold text-xs sm:text-sm hover:bg-[#047857] hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all active:scale-95 cursor-pointer uppercase tracking-wider"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#10B981] text-black font-semibold text-xs sm:text-sm hover:bg-[#059669] hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all active:scale-95 cursor-pointer uppercase tracking-wider"
           >
             <FiPlusCircle className="w-4 h-4 stroke-[2.5]" />
             <span>New Budget</span>
@@ -70,10 +70,10 @@ const BudgetsPage = () => {
           <button
             onClick={handleRefresh}
             disabled={isRefreshing}
-            className="inline-flex items-center justify-center w-10 h-10 bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] hover:bg-[#ECFDF5] transition-all cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
+            className="inline-flex items-center justify-center w-10 h-10 bg-white/5 border border-white/10 text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
             title="Refresh Budgets"
           >
-            <FiRefreshCw className={`w-4 h-4 ${isRefreshing ? "animate-spin text-[#059669]" : ""}`} />
+            <FiRefreshCw className={`w-4 h-4 ${isRefreshing ? "animate-spin text-[#10B981]" : ""}`} />
           </button>
         </div>
       </div>

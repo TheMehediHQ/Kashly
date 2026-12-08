@@ -14,7 +14,7 @@ export default function DashboardLayout({
   const { user } = useAuth();
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-[#0F172A] selection:bg-[#059669] selection:text-white">
+    <div className="flex min-h-screen bg-[#0A0E0C] text-white selection:bg-[#10B981] selection:text-black">
       {/* Desktop Sidebar */}
       <Sidebar />
 

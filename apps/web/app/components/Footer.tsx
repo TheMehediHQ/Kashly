@@ -11,7 +11,7 @@ export default function Footer() {
   const whatsappLink = `https://wa.me/88${whatsappNumber}`;
 
   return (
-    <footer className="w-full bg-[#FFFFFF] border-t border-[#E2E8F0] relative z-10">
+    <footer className="w-full bg-[#0A0E0C] border-t border-white/10 relative z-10">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
@@ -28,38 +28,38 @@ export default function Footer() {
                   priority
                 />
               </div>
-              <span className="text-xl font-bold tracking-tight text-[#0F172A]">
-                <span className="text-[#059669]">Kashly</span>
+              <span className="text-xl font-bold tracking-tight text-white">
+                <span className="text-[#10B981]">Kashly</span>
               </span>
             </Link>
-            <p className="text-sm text-[#64748B] leading-relaxed max-w-xs">
+            <p className="text-sm text-zinc-400 leading-relaxed max-w-xs">
               Manage your finances proactively with smart tracking, budgeting, and real-time insights.
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-[#0F172A] uppercase tracking-wider font-mono">
+            <h3 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
               Quick Links
             </h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/#features" className="text-sm text-[#64748B] hover:text-[#059669] transition-colors">
+                <Link href="/#features" className="text-sm text-zinc-400 hover:text-[#10B981] transition-colors">
                   Features
                 </Link>
               </li>
               <li>
-                <Link href="/#pricing" className="text-sm text-[#64748B] hover:text-[#059669] transition-colors">
+                <Link href="/#pricing" className="text-sm text-zinc-400 hover:text-[#10B981] transition-colors">
                   Pricing
                 </Link>
               </li>
               <li>
-                <Link href="/#faq" className="text-sm text-[#64748B] hover:text-[#059669] transition-colors">
+                <Link href="/#faq" className="text-sm text-zinc-400 hover:text-[#10B981] transition-colors">
                   FAQ
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-sm text-[#64748B] hover:text-[#059669] transition-colors">
+                <Link href="/contact" className="text-sm text-zinc-400 hover:text-[#10B981] transition-colors">
                   Contact
                 </Link>
               </li>
@@ -68,7 +68,7 @@ export default function Footer() {
 
           {/* Contact Section */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-[#0F172A] uppercase tracking-wider font-mono">
+            <h3 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
               Get In Touch
             </h3>
             <div className="space-y-3">
@@ -76,7 +76,7 @@ export default function Footer() {
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-[#64748B] hover:text-[#25D366] transition-colors"
+                className="flex items-center gap-2 text-zinc-400 hover:text-[#25D366] transition-colors"
               >
                 <LuMessageCircle className="w-4 h-4" />
                 <span className="text-sm">{whatsappNumber}</span>
@@ -86,7 +86,7 @@ export default function Footer() {
                 href="https://github.com/TheMehediHQ/Kashly"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-[#64748B] hover:text-[#0F172A] transition-colors"
+                className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
               >
                 <LuGithub className="w-4 h-4" />
                 <span className="text-sm">GitHub</span>
@@ -98,16 +98,16 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 ">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
-            <p className="text-[#64748B]">
-              &copy; {currentYear} <span className="text-[#059669] font-semibold">Kashly</span>.{" "}
-              <Link href="https://github.com/TheMehediHQ/Kashly/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="hover:text-[#059669] transition-colors">
+            <p className="text-zinc-400">
+              &copy; {currentYear} <span className="text-[#10B981] font-semibold">Kashly</span>.{" "}
+              <Link href="https://github.com/TheMehediHQ/Kashly/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="hover:text-[#10B981] transition-colors">
                 MIT License
               </Link>
             </p>
            
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse" />
-              <span className="text-[#64748B]">System Operational</span>
+              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+              <span className="text-zinc-500">System Operational</span>
             </div>
           </div>
         </div>

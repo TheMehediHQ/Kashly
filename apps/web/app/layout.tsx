@@ -18,7 +18,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#FFFFFF",
+  themeColor: "#0A0E0C",
   viewportFit: "cover",
 };
 
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
+    statusBarStyle: "black-translucent",
     title: "Kashly",
   },
   formatDetection: {
@@ -56,7 +56,12 @@ export default function RootLayout({
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
-      <body className="min-h-screen bg-[#F8FAFC] text-[#0F172A]" suppressHydrationWarning>
+      <body className="min-h-screen bg-[#0A0E0C]" suppressHydrationWarning>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var saved=localStorage.getItem("theme");var theme=(saved==="light"||saved==="dark"||saved==="system")?saved:"system";var resolved=theme==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):theme;document.documentElement.classList.toggle("dark",resolved==="dark");}catch(e){}})();`,
+          }}
+        />
         <RootLayoutWrapper>{children}</RootLayoutWrapper>
       </body>
     </html>

@@ -53,9 +53,9 @@ const MainBalance: React.FC<MainBalanceProps> = ({ refreshKey }) => {
   }, [refreshKey]);
 
   return (
-    <div className="relative w-full overflow-hidden border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm transition-all sm:p-8">
+    <div className="relative w-full overflow-hidden border border-[#26332D] bg-[#121815] p-6 shadow-[4px_4px_0px_#000000] transition-all sm:p-8">
       {/* Background Glow */}
-      <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-[#059669]/5 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-[#10B981]/5 blur-3xl" />
 
       <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         {/* =========================
@@ -63,8 +63,8 @@ const MainBalance: React.FC<MainBalanceProps> = ({ refreshKey }) => {
         ========================== */}
         <div className="min-w-0 space-y-4">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 border border-[#059669]/20 bg-[#ECFDF5] px-3 py-1 text-xs font-mono tracking-wide text-[#059669]">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#059669]" />
+          <div className="inline-flex items-center gap-2 border border-[#10B981]/20 bg-[#10B981]/10 px-3 py-1 text-xs font-mono tracking-wide text-[#10B981]">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#10B981]" />
             NET BALANCE
           </div>
 
@@ -72,28 +72,28 @@ const MainBalance: React.FC<MainBalanceProps> = ({ refreshKey }) => {
           <div>
             {loading ? (
               <div className="flex items-center gap-2 py-2">
-                <div className="h-8 w-7 animate-pulse bg-[#F8FAFC]" />
+                <div className="h-8 w-7 animate-pulse bg-white/10" />
 
-                <div className="h-12 w-52 animate-pulse bg-[#F8FAFC] sm:h-16 sm:w-72" />
+                <div className="h-12 w-52 animate-pulse bg-white/10 sm:h-16 sm:w-72" />
 
-                <div className="h-5 w-12 animate-pulse bg-[#F8FAFC]" />
+                <div className="h-5 w-12 animate-pulse bg-white/5" />
               </div>
             ) : (
               <div className="flex min-w-0 items-baseline gap-2 font-mono select-none">
                 {/* Currency */}
-                <span className="shrink-0 text-2xl font-bold text-[#059669] sm:text-3xl">
+                <span className="shrink-0 text-2xl font-bold text-[#10B981] sm:text-3xl">
                   ৳
                 </span>
 
                 {/* Balance */}
-                <h2 className="truncate text-4xl font-extrabold tracking-tight text-[#0F172A] sm:text-6xl">
+                <h2 className="truncate text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
                   {isVisible
                     ? data.balance.toLocaleString("en-BD")
                     : "••••••••"}
                 </h2>
 
                 {/* BDT */}
-                <span className="shrink-0 text-sm font-semibold text-[#64748B]">
+                <span className="shrink-0 text-sm font-semibold text-zinc-400">
                   BDT
                 </span>
               </div>
@@ -109,14 +109,14 @@ const MainBalance: React.FC<MainBalanceProps> = ({ refreshKey }) => {
             <button
               type="button"
               onClick={() => setIsVisible((prev) => !prev)}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] transition-all duration-200 hover:bg-[#ECFDF5] hover:text-[#0F172A] active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#059669]/30"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-white/10 bg-white/5 text-zinc-300 transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#10B981]/30"
               title={isVisible ? "Hide Balance" : "Show Balance"}
               aria-label={isVisible ? "Hide Balance" : "Show Balance"}
             >
               {isVisible ? (
-                <FiEyeOff className="h-4 w-4 text-[#059669]" />
+                <FiEyeOff className="h-4 w-4 text-[#10B981]" />
               ) : (
-                <FiEye className="h-4 w-4 text-[#059669]" />
+                <FiEye className="h-4 w-4 text-[#10B981]" />
               )}
             </button>
           )}

@@ -1,16 +1,24 @@
 @import "tailwindcss";
 
-/* Fresh Emerald & Crisp White theme */
+/* Apply dark mode based on html element class */
+html.dark {
+  color-scheme: dark;
+  --background: #0A0E0C;
+  --foreground: #ffffff;
+  --muted-foreground: #a1a1aa;
+  --border: #26332D;
+  --card-bg: #121815;
+  --hover-bg: #1B241F;
+}
+
 html {
   color-scheme: light;
-  --background: #F8FAFC;
-  --foreground: #0F172A;
-  --muted-foreground: #64748B;
-  --border: #E2E8F0;
-  --card-bg: #FFFFFF;
-  --hover-bg: #ECFDF5;
-  --primary: #059669;
-  --primary-dark: #047857;
+  --background: #ffffff;
+  --foreground: #000000;
+  --muted-foreground: #52525b;
+  --border: #e5e5e5;
+  --card-bg: #f9f9f9;
+  --hover-bg: #f3f3f3;
 }
 
 /* Base styles */
