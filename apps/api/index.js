@@ -1250,10 +1250,157 @@ async function run() {
         period: analytics.period,
         monthlyTotals: analytics.totals,
         topExpenseCategories: analytics.categoryBreakdown.slice(0, 5),
+        allExpenseCategories: analytics.categoryBreakdown,
         budgets: budgets.map((b) => ({
           category: b.category,
           limit: b.limit,
         })),
+      };
+    };
+
+    const searchTransactionsForUser = async (userId, filters = {}) => {
+      const {
+        date,
+        startDate,
+        endDate,
+        month,
+        year,
+        category,
+        categories,
+        transactionType,
+        search,
+        limit,
+      } = filters;
+
+      const query = { userId };
+
+      if (transactionType === "income" || transactionType === "expense") {
+        query.transactionType = transactionType;
+      }
+
+      if (Array.isArray(categories) && categories.length > 0) {
+        query.category = { $in: categories };
+      } else if (typeof category === "string" && category.trim()) {
+        query.category = category.trim();
+      }
+
+      if (typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        query.date = date;
+      } else if (
+        typeof startDate === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(startDate) &&
+        typeof endDate === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(endDate)
+      ) {
+        query.date = { $gte: startDate, $lte: endDate };
+      } else if (month && year) {
+        const regex = new RegExp(`^${year}-${String(month).padStart(2, "0")}-`);
+        query.date = { $regex: regex };
+      } else if (year) {
+        const regex = new RegExp(`^${year}-`);
+        query.date = { $regex: regex };
+      } else if (month) {
+        const currentYear = new Date().getFullYear();
+        const regex = new RegExp(`^${currentYear}-${String(month).padStart(2, "0")}-`);
+        query.date = { $regex: regex };
+      }
+
+      if (typeof search === "string" && search.trim()) {
+        const escaped = search.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const searchRegex = new RegExp(escaped, "i");
+        query.$or = [
+          { category: { $regex: searchRegex } },
+          { note: { $regex: searchRegex } },
+          { method: { $regex: searchRegex } },
+        ];
+      }
+
+      const limitNum = Math.min(Math.max(parseInt(limit) || 20, 1), 50);
+      const items = await transactionsCollection
+        .find(query)
+        .sort({ date: -1, createdAt: -1 })
+        .limit(limitNum)
+        .toArray();
+
+      const totalAmount = items.reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+
+      return {
+        count: items.length,
+        totalAmount,
+        transactions: items.map((tx) => ({
+          _id: tx._id.toString(),
+          transactionType: tx.transactionType,
+          amount: tx.amount,
+          category: tx.category,
+          method: tx.method,
+          date: tx.date,
+          time: tx.time,
+          note: tx.note,
+        })),
+      };
+    };
+
+    const updateTransactionForUser = async (userId, txId, updates = {}) => {
+      if (!ObjectId.isValid(txId)) {
+        return { success: false, code: "INVALID_ID", message: "Invalid transaction ID." };
+      }
+
+      const existing = await transactionsCollection.findOne({
+        _id: new ObjectId(txId),
+        userId,
+      });
+
+      if (!existing) {
+        return { success: false, code: "NOT_FOUND", message: "Transaction not found." };
+      }
+
+      const setFields = { updatedAt: new Date() };
+
+      if (updates.amount !== undefined) {
+        const amt = Number(updates.amount);
+        if (!Number.isFinite(amt) || amt <= 0) {
+          return { success: false, code: "INVALID_AMOUNT", message: "Amount must be a positive number." };
+        }
+        setFields.amount = amt;
+      }
+      if (updates.transactionType === "income" || updates.transactionType === "expense") {
+        setFields.transactionType = updates.transactionType;
+      }
+      if (typeof updates.category === "string" && updates.category.trim()) {
+        setFields.category = updates.category.trim();
+      }
+      if (typeof updates.method === "string" && updates.method.trim()) {
+        setFields.method = updates.method.trim();
+      }
+      if (typeof updates.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(updates.date)) {
+        setFields.date = updates.date;
+      }
+      if (typeof updates.note === "string") {
+        setFields.note = updates.note.trim();
+      }
+
+      await transactionsCollection.updateOne(
+        { _id: new ObjectId(txId), userId },
+        { $set: setFields }
+      );
+
+      const updated = await transactionsCollection.findOne({
+        _id: new ObjectId(txId),
+        userId,
+      });
+
+      return {
+        success: true,
+        transaction: {
+          _id: updated._id.toString(),
+          transactionType: updated.transactionType,
+          amount: updated.amount,
+          category: updated.category,
+          method: updated.method,
+          date: updated.date,
+          time: updated.time,
+          note: updated.note,
+        },
       };
     };
 
@@ -1263,6 +1410,8 @@ async function run() {
       createChatRoutes(optionalVerifyToken, {
         createTransactionForUser,
         getFinancialSummaryForUser,
+        searchTransactionsForUser,
+        updateTransactionForUser,
       })
     );
 

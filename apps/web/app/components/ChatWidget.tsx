@@ -38,6 +38,7 @@ export interface ChatTransactionData {
 export interface ChatAction {
   type:
     | "transaction_saved"
+    | "transaction_updated"
     | "transaction_preview"
     | "auth_required"
     | "transaction_error"
@@ -354,6 +355,9 @@ export default function ChatWidget() {
             ? `${savedCount} transactions saved via Kashly AI`
             : "Transaction saved via Kashly AI"
         );
+      } else if (action?.type === "transaction_updated") {
+        notifyKashlyDataUpdated();
+        toast.success("Transaction updated via Kashly AI");
       }
 
       msgCounterRef.current += 1;
@@ -652,13 +656,13 @@ export default function ChatWidget() {
                           </p>
                         </div>
 
-                        {action.type === "transaction_saved" && (
+                        {(action.type === "transaction_saved" || action.type === "transaction_updated") && (
                           <div className="flex items-center justify-between pt-2 border-t border-white/10">
                             <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-medium">
                               <CheckCircle2 className="w-3.5 h-3.5" />
-                              Saved to Wallet
+                              {action.type === "transaction_updated" ? "Updated in Wallet" : "Saved to Wallet"}
                             </span>
-                            {itemTx._id && (
+                            {itemTx._id && action.type === "transaction_saved" && (
                               <button
                                 type="button"
                                 disabled={isActionBusy}

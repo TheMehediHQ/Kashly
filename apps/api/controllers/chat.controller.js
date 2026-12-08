@@ -19,9 +19,13 @@ Your Capabilities & Tool Rules:
    - Default \`method\` to "Cash" if not mentioned.
    - Default \`date\` to the provided current local date (YYYY-MM-DD) if they say "আজ"/"today" or omit the date; if they say "গতকাল"/"yesterday", calculate yesterday's YYYY-MM-DD date.
    - Put a clean, concise description in \`note\` (e.g., "চা", "Lunch", "Rickshaw fare").
-2. Financial Q&A:
-   - When the user asks about their current balance, monthly spending, top categories, or budgets (e.g., "এই মাসে কত খরচ হয়েছে?", "What is my balance?"), call \`get_financial_summary\`.
-3. Language & Tone:
+2. Financial Q&A, Search & History:
+   - When the user asks about their current balance, monthly spending, top/all categories, or budgets (e.g., "এই মাসে কত খরচ হয়েছে?", "সারা মাসের সামারি দাও", "What is my balance?"), call \`get_financial_summary\`.
+   - When the user asks about a specific date, date range, category, or item (e.g., "২ তারিখে ফুড কস্ট কত?", "সারা মাসের খাবারের খরচ দেখাও", "গতকাল রিকশা ভাড়া কত ছিল?"), call \`search_transactions\`. For "food" / "খাবার" queries, search across \`["Dining", "Groceries", "Tea"]\` (and/or use \`search\`).
+3. Editing Existing Transactions:
+   - When the user asks to edit/update an existing transaction (e.g., "২ তারিখের রিকশা ভাড়া ৫০ এর জায়গায় ৬০ টাকা করে দাও", "চায়ের খরচটা পরিবর্তন করে ৪০ করো"), FIRST call \`search_transactions\` to find the matching transaction's \`_id\`.
+   - If exactly 1 clear match is found, immediately call \`update_transaction\` with that \`transactionId\` and the updated fields. If multiple matches are ambiguous, list them clearly with date, amount, and note and ask which one to edit.
+4. Language & Tone:
    - Reply in the SAME language/script the user used (Bengali if they wrote in Bengali, Banglish/English if they wrote in Banglish/English).
    - Keep replies concise, warm, mobile-friendly, and formatted with light markdown.
    - Never ask for passwords, PINs, or card numbers.
@@ -291,7 +295,7 @@ const createChatController = (services = {}) => {
             {
               name: "get_financial_summary",
               description:
-                "Retrieve the logged-in user's current total balance, monthly income/expense summary, top spending categories, and budgets.",
+                "Retrieve the logged-in user's current total balance, monthly income/expense summary, full category breakdown, and budgets.",
               parameters: {
                 type: Type.OBJECT,
                 properties: {
@@ -304,6 +308,96 @@ const createChatController = (services = {}) => {
                     description: "4-digit year (optional, defaults to current year).",
                   },
                 },
+              },
+            },
+            {
+              name: "search_transactions",
+              description:
+                "Search the logged-in user's past transactions by exact date, date range, month/year, category/categories, type, or keyword (note/category/method). Returns matching transactions with _id and totalAmount.",
+              parameters: {
+                type: Type.OBJECT,
+                properties: {
+                  date: {
+                    type: Type.STRING,
+                    description: "Exact date in YYYY-MM-DD format (e.g. '2026-12-02').",
+                  },
+                  startDate: {
+                    type: Type.STRING,
+                    description: "Range start date in YYYY-MM-DD format.",
+                  },
+                  endDate: {
+                    type: Type.STRING,
+                    description: "Range end date in YYYY-MM-DD format.",
+                  },
+                  month: {
+                    type: Type.INTEGER,
+                    description: "Month number 1-12.",
+                  },
+                  year: {
+                    type: Type.INTEGER,
+                    description: "4-digit year.",
+                  },
+                  category: {
+                    type: Type.STRING,
+                    description: "Single exact Kashly category name.",
+                  },
+                  categories: {
+                    type: Type.ARRAY,
+                    items: { type: Type.STRING },
+                    description: "Multiple exact Kashly categories (e.g. ['Dining', 'Groceries', 'Tea'] for food).",
+                  },
+                  transactionType: {
+                    type: Type.STRING,
+                    description: "Optional filter: 'expense' or 'income'.",
+                  },
+                  search: {
+                    type: Type.STRING,
+                    description: "Keyword to search in note, category, or method.",
+                  },
+                  limit: {
+                    type: Type.INTEGER,
+                    description: "Maximum transactions to return (default 20, max 50).",
+                  },
+                },
+              },
+            },
+            {
+              name: "update_transaction",
+              description:
+                "Update an existing transaction by its _id. Always search first with search_transactions if _id is not known.",
+              parameters: {
+                type: Type.OBJECT,
+                properties: {
+                  transactionId: {
+                    type: Type.STRING,
+                    description: "The MongoDB _id of the transaction to update.",
+                  },
+                  amount: {
+                    type: Type.NUMBER,
+                    description: "New positive numeric amount in BDT.",
+                  },
+                  category: {
+                    type: Type.STRING,
+                    description: "New exact Kashly category name.",
+                  },
+                  method: {
+                    type: Type.STRING,
+                    description: "New payment method: Cash, bKash, Nagad, Rocket, Bank, Card, or Other.",
+                  },
+                  date: {
+                    type: Type.STRING,
+                    description: "New transaction date in YYYY-MM-DD format.",
+                  },
+                  note: {
+                    type: Type.STRING,
+                    description: "New note/description.",
+                  },
+                  transactionType: {
+                    type: Type.STRING,
+                    description: "Optional new type: 'expense' or 'income'.",
+                  },
+                },
+                required: ["transactionId"],
               },
             },
           ],
@@ -330,8 +424,9 @@ Runtime Context:
 - Current Date (YYYY-MM-DD): ${todayDate}
 - Authenticated User: ${req.user ? `Yes (${req.user.fullName || "User"}, Credits: ${req.user.credits ?? 0})` : "No (Guest user)"}`;
 
-      const { result: response, modelUsed } = await generateWithFallback({
-        contents: formattedContents,
+      const conversationContents = [...formattedContents];
+      let { result: response, modelUsed } = await generateWithFallback({
+        contents: conversationContents,
         config: {
           systemInstruction: systemWithContext,
           temperature: 0.4,
@@ -339,17 +434,23 @@ Runtime Context:
         },
       });
 
-      const functionCalls = response.functionCalls;
       let actionPayload = null;
       let finalReply = response.text?.trim() || "";
+      const savedTransactions = [];
+      const updatedTransactions = [];
+      const previewTransactions = [];
+      let lastRemainingCredits;
+      let authRequiredTx = null;
+      let lastTxError = null;
 
-      if (functionCalls && functionCalls.length > 0) {
+      // Multi-turn tool loop (supports search -> update -> reply, or multi-record)
+      for (let round = 0; round < 4; round++) {
+        const functionCalls = response.functionCalls;
+        if (!functionCalls || functionCalls.length === 0) {
+          break;
+        }
+
         const functionResponseParts = [];
-        const savedTransactions = [];
-        const previewTransactions = [];
-        let lastRemainingCredits;
-        let authRequiredTx = null;
-        let lastTxError = null;
 
         for (const call of functionCalls) {
           let toolResult = { ok: false };
@@ -471,6 +572,66 @@ Runtime Context:
                 summary,
               };
             }
+          } else if (call.name === "search_transactions") {
+            if (!req.user || !services.searchTransactionsForUser) {
+              toolResult = {
+                ok: false,
+                reason: "AUTH_REQUIRED",
+                message: "User is not logged in. Ask the user to log in to search transactions.",
+              };
+            } else {
+              const args = call.args || {};
+              const searchRes = await services.searchTransactionsForUser(req.user.id, args);
+              toolResult = {
+                ok: true,
+                ...searchRes,
+              };
+            }
+          } else if (call.name === "update_transaction") {
+            if (!req.user || !services.updateTransactionForUser) {
+              toolResult = {
+                ok: false,
+                reason: "AUTH_REQUIRED",
+                message: "User is not logged in. Ask the user to log in to edit transactions.",
+              };
+            } else {
+              const args = call.args || {};
+              const updates = {};
+              if (args.amount !== undefined) updates.amount = args.amount;
+              if (args.transactionType === "income" || args.transactionType === "expense") {
+                updates.transactionType = args.transactionType;
+              }
+              if (args.category) {
+                updates.category = normalizeCategory(
+                  updates.transactionType || "expense",
+                  args.category
+                );
+              }
+              if (args.method) updates.method = normalizeMethod(args.method);
+              if (args.date) updates.date = args.date;
+              if (args.note !== undefined) updates.note = args.note;
+
+              const updateRes = await services.updateTransactionForUser(
+                req.user.id,
+                args.transactionId,
+                updates
+              );
+
+              if (updateRes.success) {
+                updatedTransactions.push(updateRes.transaction);
+                toolResult = {
+                  ok: true,
+                  status: "UPDATED",
+                  transaction: updateRes.transaction,
+                };
+              } else {
+                toolResult = {
+                  ok: false,
+                  reason: updateRes.code || "UPDATE_FAILED",
+                  message: updateRes.message,
+                };
+              }
+            }
           }
 
           functionResponseParts.push({
@@ -481,82 +642,89 @@ Runtime Context:
           });
         }
 
-        if (savedTransactions.length > 0) {
-          actionPayload = {
-            type: "transaction_saved",
-            transaction: savedTransactions[0],
-            transactions: savedTransactions,
-            remainingCredits: lastRemainingCredits,
-          };
-        } else if (authRequiredTx) {
-          actionPayload = {
-            type: "auth_required",
-            transaction: authRequiredTx,
-            transactions: previewTransactions,
-          };
-        } else if (previewTransactions.length > 0) {
-          actionPayload = {
-            type: "transaction_preview",
-            transaction: previewTransactions[0],
-            transactions: previewTransactions,
-          };
-        } else if (lastTxError) {
-          actionPayload = {
-            type: "transaction_error",
-            ...lastTxError,
-          };
-        }
+        const modelParts =
+          response.candidates?.[0]?.content?.parts ||
+          functionCalls.map((c) => ({ functionCall: { name: c.name, args: c.args } }));
 
-        // Send all tool results back to Gemini for a natural language reply
+        conversationContents.push(
+          { role: "model", parts: modelParts },
+          { role: "user", parts: functionResponseParts }
+        );
+
         try {
-          const modelParts = response.candidates?.[0]?.content?.parts ||
-            functionCalls.map((c) => ({ functionCall: { name: c.name, args: c.args } }));
-
-          const { result: followUp } = await generateWithFallback(
+          const nextStep = await generateWithFallback(
             {
-              contents: [
-                ...formattedContents,
-                { role: "model", parts: modelParts },
-                {
-                  role: "user",
-                  parts: functionResponseParts,
-                },
-              ],
+              contents: conversationContents,
               config: {
                 systemInstruction: systemWithContext,
-                temperature: 0.5,
+                temperature: 0.4,
+                tools,
               },
             },
             modelUsed
           );
-
-          finalReply = followUp.text?.trim() || "";
+          response = nextStep.result;
+          finalReply = response.text?.trim() || "";
         } catch (followUpErr) {
           console.error("[Kashly AI Follow-up Error]:", followUpErr);
+          break;
         }
+      }
 
-        // Deterministic fallback if model returned empty text
-        if (!finalReply) {
-          if (actionPayload?.type === "transaction_saved") {
-            const list = actionPayload.transactions || [actionPayload.transaction];
-            if (list.length === 1) {
-              const tx = list[0];
-              finalReply = `✅ **${tx.transactionType === "income" ? "Income" : "Expense"} saved!**\n\n- **Category:** ${tx.category}\n- **Amount:** ৳${tx.amount}\n- **Method:** ${tx.method}\n- **Date:** ${tx.date}`;
-            } else {
-              const lines = list.map(
-                (tx) => `- **${tx.category}** (${tx.note || tx.category}): ৳${tx.amount} (${tx.method})`
-              );
-              finalReply = `✅ **${list.length} transactions saved!**\n\n${lines.join("\n")}`;
-            }
-          } else if (actionPayload?.type === "transaction_preview") {
-            finalReply = "Please review the transaction details below and click **Confirm & Save**.";
-          } else if (actionPayload?.type === "auth_required") {
-            finalReply = "Please log in to your Kashly account to save transactions directly from chat.";
-          } else if (actionPayload?.type === "transaction_error") {
-            finalReply = `⚠️ Could not save transaction: ${actionPayload.message}`;
+      if (savedTransactions.length > 0) {
+        actionPayload = {
+          type: "transaction_saved",
+          transaction: savedTransactions[0],
+          transactions: savedTransactions,
+          remainingCredits: lastRemainingCredits,
+        };
+      } else if (updatedTransactions.length > 0) {
+        actionPayload = {
+          type: "transaction_updated",
+          transaction: updatedTransactions[0],
+          transactions: updatedTransactions,
+        };
+      } else if (authRequiredTx) {
+        actionPayload = {
+          type: "auth_required",
+          transaction: authRequiredTx,
+          transactions: previewTransactions,
+        };
+      } else if (previewTransactions.length > 0) {
+        actionPayload = {
+          type: "transaction_preview",
+          transaction: previewTransactions[0],
+          transactions: previewTransactions,
+        };
+      } else if (lastTxError) {
+        actionPayload = {
+          type: "transaction_error",
+          ...lastTxError,
+        };
+      }
+
+      // Deterministic fallback if model returned empty text after tool execution
+      if (!finalReply && actionPayload) {
+        if (actionPayload.type === "transaction_saved") {
+          const list = actionPayload.transactions || [actionPayload.transaction];
+          if (list.length === 1) {
+            const tx = list[0];
+            finalReply = `✅ **${tx.transactionType === "income" ? "Income" : "Expense"} saved!**\n\n- **Category:** ${tx.category}\n- **Amount:** ৳${tx.amount}\n- **Method:** ${tx.method}\n- **Date:** ${tx.date}`;
           } else {
-            finalReply = "Done! Let me know if you need anything else.";
+            const lines = list.map(
+              (tx) => `- **${tx.category}** (${tx.note || tx.category}): ৳${tx.amount} (${tx.method})`
+            );
+            finalReply = `✅ **${list.length} transactions saved!**\n\n${lines.join("\n")}`;
           }
+        } else if (actionPayload.type === "transaction_updated") {
+          const tx = actionPayload.transaction;
+          finalReply = `✅ **Transaction updated!**\n\n- **Category:** ${tx.category}\n- **Amount:** ৳${tx.amount}\n- **Method:** ${tx.method}\n- **Date:** ${tx.date}`;
+        } else if (actionPayload.type === "transaction_preview") {
+          finalReply = "Please review the transaction details below and click **Confirm & Save**.";
+        } else if (actionPayload.type === "auth_required") {
+          finalReply = "Please log in to your Kashly account to manage transactions directly from chat.";
+        } else if (actionPayload.type === "transaction_error") {
+          finalReply = `⚠️ Could not save transaction: ${actionPayload.message}`;
         }
       }
 

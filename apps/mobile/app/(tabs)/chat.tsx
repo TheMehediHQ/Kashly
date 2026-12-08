@@ -30,6 +30,7 @@ interface ChatTx {
 interface ChatAction {
   type:
     | "transaction_saved"
+    | "transaction_updated"
     | "transaction_preview"
     | "transaction_undone"
     | "transaction_error";
@@ -110,6 +111,8 @@ export default function ChatTab() {
         if (typeof action.remainingCredits === "number" && user) {
           setUser({ ...user, credits: action.remainingCredits });
         }
+        triggerRefresh();
+      } else if (action?.type === "transaction_updated") {
         triggerRefresh();
       }
 
@@ -320,10 +323,12 @@ export default function ChatTab() {
                         </Text>
                       </View>
 
-                      {item.action!.type === "transaction_saved" && (
+                      {(item.action!.type === "transaction_saved" || item.action!.type === "transaction_updated") && (
                         <View style={styles.txPreviewBottom}>
-                          <Text style={styles.savedLabel}>✓ Saved</Text>
-                          {itemTx._id && (
+                          <Text style={styles.savedLabel}>
+                            {item.action!.type === "transaction_updated" ? "✓ Updated" : "✓ Saved"}
+                          </Text>
+                          {itemTx._id && item.action!.type === "transaction_saved" && (
                             <TouchableOpacity
                               onPress={() => handleUndo(item.id, itemTx._id)}
                             >
