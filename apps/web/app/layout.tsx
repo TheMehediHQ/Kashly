@@ -56,7 +56,7 @@ export default function RootLayout({
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
-      <body className="min-h-screen bg-[#F8FAFC] text-slate-900" suppressHydrationWarning>
+      <body className="min-h-screen bg-[#FFFFFF] text-[#000000]" suppressHydrationWarning>
         <RootLayoutWrapper>{children}</RootLayoutWrapper>
       </body>
     </html>

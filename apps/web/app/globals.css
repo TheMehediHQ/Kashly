@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
-/* Light theme defaults */
+/* Light theme defaults (lwhh.org palette) */
 html {
   color-scheme: light;
-  --background: #F8FAFC;
-  --foreground: #0F172A;
-  --muted-foreground: #475569;
-  --border: #E2E8F0;
-  --card-bg: #FFFFFF;
-  --hover-bg: #F1F5F9;
+  --background: #FFFFFF;
+  --foreground: #000000;
+  --muted-foreground: #666666;
+  --border: #D6D6D6;
+  --card-bg: #F5F5F0;
+  --hover-bg: #FFEDED;
+  --primary: #E60000;
+  --primary-dark: #B30000;
 }
 
 /* Base styles */

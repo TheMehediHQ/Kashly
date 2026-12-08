@@ -71,23 +71,23 @@ const Wallet = () => {
   }, [refreshKey]);
 
   return (
-    <div className="min-h-screen w-full space-y-6 bg-[#F8FAFC] p-3 text-slate-900 sm:space-y-8 sm:p-6 lg:p-8">
+    <div className="min-h-screen w-full space-y-6 bg-[#FFFFFF] p-3 text-[#000000] sm:space-y-8 sm:p-6 lg:p-8">
       {/* =========================
           HEADER
       ========================== */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#D6D6D6] pb-6 md:flex-row md:items-center">
         {/* Header Content */}
         <div>
-          <div className="mb-2.5 inline-flex items-center gap-2 border border-[#10B981]/20 bg-[#10B981]/10 px-3 py-1 text-xs font-mono tracking-wide text-[#10B981]">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#10B981]" />
+          <div className="mb-2.5 inline-flex items-center gap-2 border border-[#E60000]/20 bg-[#FFEDED] px-3 py-1 text-xs font-mono tracking-wide text-[#E60000]">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#E60000]" />
             FINANCIAL OVERVIEW
           </div>
 
-          <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+          <h1 className="text-2xl font-black tracking-tight text-[#000000] sm:text-3xl lg:text-4xl">
             Wallet &amp; Cash Flow
           </h1>
 
-          <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+          <p className="mt-1 text-xs text-[#666666] sm:text-sm">
             Monitor real-time balance, log income and expenses, and review
             recent activity.
           </p>
@@ -98,10 +98,10 @@ const Wallet = () => {
           {/* Budgets */}
           <Link
             href="/dashboard/budgets"
-            className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 border border-slate-200 bg-slate-100 px-4 text-xs font-semibold uppercase tracking-wider text-slate-700 shadow-sm transition-all hover:bg-slate-100 hover:text-slate-900 active:scale-95"
+            className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 border border-[#D6D6D6] bg-[#F5F5F0] px-4 text-xs font-semibold uppercase tracking-wider text-[#666666] shadow-sm transition-all hover:bg-[#F5F5F0] hover:text-[#000000] active:scale-95"
             title="View budget history"
           >
-            <FiArchive className="h-4 w-4 text-[#10B981]" />
+            <FiArchive className="h-4 w-4 text-[#E60000]" />
             <span>Budgets</span>
           </Link>
 
@@ -110,12 +110,12 @@ const Wallet = () => {
             type="button"
             onClick={handleRefresh}
             disabled={isRefreshing}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-slate-200 bg-slate-100 text-slate-700 shadow-sm transition-all hover:bg-slate-100 hover:text-slate-900 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[#D6D6D6] bg-[#F5F5F0] text-[#666666] shadow-sm transition-all hover:bg-[#F5F5F0] hover:text-[#000000] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
             title="Refresh"
           >
             <FiRefreshCw
               className={`h-4 w-4 ${
-                isRefreshing ? "animate-spin text-[#10B981]" : ""
+                isRefreshing ? "animate-spin text-[#E60000]" : ""
               }`}
             />
           </button>
@@ -132,12 +132,12 @@ const Wallet = () => {
       {/* =========================
           TRANSACTION ACTIONS
       ========================== */}
-      <div className="border-b border-slate-200 pb-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-b border-[#D6D6D6] pb-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         {/* Left: Title */}
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">Monthly Cash Flow</h2>
+          <h2 className="text-2xl font-bold text-[#000000]">Monthly Cash Flow</h2>
 
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-[#666666]">
             Active spending and earning flow for current month
           </p>
         </div>
