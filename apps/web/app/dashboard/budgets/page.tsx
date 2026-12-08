@@ -37,18 +37,18 @@ const BudgetsPage = () => {
   }, [handleRefresh, handleModalClose]);
 
   return (
-    <div className="w-full min-h-screen text-white space-y-6 sm:space-y-8 p-3 sm:p-6 lg:p-8">
+    <div className="w-full min-h-screen text-slate-900 space-y-6 sm:space-y-8 p-3 sm:p-6 lg:p-8">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#10B981]/10 border border-[#10B981]/20 text-xs font-mono tracking-wide text-[#10B981] mb-2.5">
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
             FINANCIAL TARGETS
           </div>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900">
             Budgets Overview
           </h1>
-          <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">
             Set spending limits and stay aligned with your monthly goals.
           </p>
         </div>
@@ -70,7 +70,7 @@ const BudgetsPage = () => {
           <button
             onClick={handleRefresh}
             disabled={isRefreshing}
-            className="inline-flex items-center justify-center w-10 h-10 bg-white/5 border border-white/10 text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
+            className="inline-flex items-center justify-center w-10 h-10 bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
             title="Refresh Budgets"
           >
             <FiRefreshCw className={`w-4 h-4 ${isRefreshing ? "animate-spin text-[#10B981]" : ""}`} />

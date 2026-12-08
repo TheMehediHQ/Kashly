@@ -69,7 +69,7 @@ const Sidebar = () => {
       {/* Mobile Menu Toggle Button */}
       <button
         onClick={() => setIsMobileMenuOpen(true)}
-        className="fixed top-4 left-4 z-40 md:hidden p-2.5 bg-[#0A0E0C] text-white border border-white/10 shadow-lg hover:bg-white/5 transition-colors cursor-pointer"
+        className="fixed top-4 left-4 z-40 md:hidden p-2.5 bg-[#F8FAFC] text-slate-900 border border-slate-200 shadow-lg hover:bg-slate-100 transition-colors cursor-pointer"
       >
         <LuMenu size={20} />
       </button>
@@ -89,14 +89,14 @@ const Sidebar = () => {
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col justify-between border-r border-white/10 bg-[#0A0E0C] p-6 shadow-xl transition-transform duration-300 md:translate-x-0 ${
+        className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col justify-between border-r border-slate-200 bg-[#F8FAFC] p-6 shadow-xl transition-transform duration-300 md:translate-x-0 ${
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Close Button for Mobile */}
         <button
           onClick={() => setIsMobileMenuOpen(false)}
-          className="absolute top-4 right-4 p-2 text-zinc-400 hover:text-white hover:bg-white/5 md:hidden transition-colors cursor-pointer"
+          className="absolute top-4 right-4 p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 md:hidden transition-colors cursor-pointer"
         >
           <LuX size={20} />
         </button>
@@ -119,7 +119,7 @@ const Sidebar = () => {
               />
             </div>
           
-            <span className="text-xl font-bold tracking-tight text-white">
+            <span className="text-xl font-bold tracking-tight text-slate-900">
               <span className="text-[#10B981]">Kashly</span>
             </span>
           </Link>
@@ -143,7 +143,7 @@ const Sidebar = () => {
                       className={`group relative flex items-center justify-between px-4 py-3 text-sm font-semibold transition-all duration-200 ${
                         isActive
                           ? "bg-[#10B981] text-black shadow-[0_0_20px_rgba(16,185,129,0.2)]"
-                          : "text-zinc-400 hover:bg-white/5 hover:text-white"
+                          : "text-slate-500 hover:bg-slate-100 hover:text-white"
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -151,7 +151,7 @@ const Sidebar = () => {
                           className={`transition-colors ${
                             isActive
                               ? "text-black"
-                              : "text-zinc-400 group-hover:text-[#10B981]"
+                              : "text-slate-500 group-hover:text-[#10B981]"
                           }`}
                         >
                           {item.icon}
@@ -174,13 +174,13 @@ const Sidebar = () => {
         </div>
 
         {/* Footer & User Profile Info */}
-        <div className="border-t border-white/10 pt-4 space-y-3">
+        <div className="border-t border-slate-200 pt-4 space-y-3">
           {/* Return Home Link */}
           <div>
             <Link
               href="/"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-zinc-400 hover:bg-white/5 hover:text-white transition-colors"
+              className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
             >
               <LucideHome size={18} className="text-[#10B981]" />
               <span>Return to Home</span>
@@ -188,7 +188,7 @@ const Sidebar = () => {
           </div>
 
           {/* User Profile Summary */}
-          <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10">
+          <div className="flex items-center gap-3 p-3 bg-slate-100 border border-slate-200">
             <div className="h-9 w-9 rounded-full bg-[#10B981]/10 border border-[#10B981]/30 flex items-center justify-center text-[#10B981] shrink-0">
               <FiUser className="text-base" />
             </div>
@@ -196,14 +196,14 @@ const Sidebar = () => {
               <p className="truncate text-sm font-semibold text-zinc-100">
                 {user?.fullName || user?.email || "User"}
               </p>
-              <p className="truncate text-xs font-mono text-zinc-400">
+              <p className="truncate text-xs font-mono text-slate-500">
                 Credits: <span className="text-[#10B981]">{user?.credits ?? 0}</span> left
               </p>
             </div>
           </div>
 
           {/* Copyright Tag */}
-          <p className="text-center text-[10px] font-mono uppercase tracking-widest text-zinc-500 pt-1">
+          <p className="text-center text-[10px] font-mono uppercase tracking-widest text-slate-500 pt-1">
             © {new Date().getFullYear()} Kashly 
           </p>
         </div>

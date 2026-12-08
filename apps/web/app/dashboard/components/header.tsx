@@ -90,7 +90,7 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-[#0A0E0C]/80 backdrop-blur-xl px-4 sm:px-6 lg:px-8 h-16">
+    <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-[#F8FAFC]/80 backdrop-blur-xl px-4 sm:px-6 lg:px-8 h-16">
       <Link
   href="/"
   className="flex md:hidden items-center gap-2.5 group"
@@ -106,7 +106,7 @@ const Header = () => {
     />
   </div>
 
-  <span className="text-xl font-bold tracking-tight text-white">
+  <span className="text-xl font-bold tracking-tight text-slate-900">
     <span className="text-[#10B981]">Kashly</span>
   </span>
 </Link>
@@ -118,10 +118,10 @@ const Header = () => {
       {/* Left */}
       <div className="flex items-center gap-4">
         <div className="hidden sm:block">
-          <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+          <p className="text-[10px] font-mono uppercase tracking-widest text-slate-500">
             {currentMonth} {currentYear}
           </p>
-          <p className="text-sm font-semibold text-white">
+          <p className="text-sm font-semibold text-slate-900">
             Hello, {user?.fullName?.split(" ")[0] || "User"}{" "}
             <span className="text-[#10B981]">👋</span>
           </p>
@@ -137,11 +137,11 @@ const Header = () => {
               setIsNotifOpen(!isNotifOpen);
               if (!isNotifOpen) fetchNotifications();
             }}
-            className="relative p-2 bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="relative p-2 bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
           >
             <LuBell size={16} />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-rose-500 text-white text-[9px] font-bold px-1 border-2 border-[#0A0E0C]">
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-rose-500 text-white text-[9px] font-bold px-1 border-2 border-[#F8FAFC]">
                 {unreadCount > 9 ? "9+" : unreadCount}
               </span>
             )}
@@ -154,12 +154,12 @@ const Header = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.96 }}
                 transition={{ duration: 0.15 }}
-                className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-full mt-2 sm:mt-2 z-50 w-auto sm:w-[360px] max-w-[calc(100vw-24px)] origin-top-right border border-white/10 bg-[#0A0E0C] shadow-2xl overflow-hidden"
+                className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-full mt-2 sm:mt-2 z-50 w-auto sm:w-[360px] max-w-[calc(100vw-24px)] origin-top-right border border-slate-200 bg-[#F8FAFC] shadow-2xl overflow-hidden"
               >
                 {/* Header */}
-                <div className="flex items-center justify-between p-4 border-b border-white/10">
+                <div className="flex items-center justify-between p-4 border-b border-slate-200">
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-bold text-white font-mono uppercase tracking-wider">
+                    <h3 className="text-sm font-bold text-slate-900 font-mono uppercase tracking-wider">
                       Notifications
                     </h3>
                     {unreadCount > 0 && (
@@ -179,15 +179,15 @@ const Header = () => {
                 </div>
 
                 {/* List */}
-                <div className="max-h-80 overflow-y-auto divide-y divide-white/5">
+                <div className="max-h-80 overflow-y-auto divide-y divide-slate-200">
                   {notifications.length > 0 ? (
                     notifications.map((notif) => {
                       const style = typeStyles[notif.type] || typeStyles.info;
                       return (
                         <div
                           key={notif._id}
-                          className={`flex items-start gap-3 p-4 hover:bg-white/[0.02] transition-colors ${
-                            !notif.read ? "bg-white/[0.02]" : ""
+                          className={`flex items-start gap-3 p-4 hover:bg-slate-100 transition-colors ${
+                            !notif.read ? "bg-slate-100" : ""
                           }`}
                         >
                           <div className={`w-8 h-8 ${style.bg} border ${style.border} flex items-center justify-center shrink-0 mt-0.5`}>
@@ -195,14 +195,14 @@ const Header = () => {
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2">
-                              <p className="text-xs font-bold text-white truncate">
+                              <p className="text-xs font-bold text-slate-900 truncate">
                                 {notif.title}
                               </p>
                               {!notif.read && (
                                 <div className="w-1.5 h-1.5 bg-[#10B981] shrink-0" />
                               )}
                             </div>
-                            <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-2">
+                            <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">
                               {notif.message}
                             </p>
                             <p className="text-[9px] font-mono text-zinc-600 mt-1">
@@ -221,7 +221,7 @@ const Header = () => {
                   ) : (
                     <div className="p-8 text-center">
                       <LuBell size={24} className="mx-auto text-zinc-700 mb-2" />
-                      <p className="text-xs text-zinc-500">No notifications yet</p>
+                      <p className="text-xs text-slate-500">No notifications yet</p>
                     </div>
                   )}
                 </div>
@@ -234,7 +234,7 @@ const Header = () => {
         <UserButton
           appearance={{
             elements: {
-              avatarBox:"h-8 w-8 border border-white/20",
+              avatarBox:"h-8 w-8 border border-slate-200",
             },
           }}
         />

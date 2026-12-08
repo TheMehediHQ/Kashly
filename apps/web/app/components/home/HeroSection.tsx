@@ -9,7 +9,7 @@ export function HeroSection() {
     <section className="w-full pt-20 pb-16 md:pt-32 md:pb-24 px-4 relative z-10">
       <div className="max-w-4xl mx-auto text-center space-y-6">
         {/* Badge Tag */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 text-xs font-mono tracking-wide text-[#10B981]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-100 border border-slate-200 text-xs font-mono tracking-wide text-[#10B981]">
           <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
           KASHLY FINANCIAL PLATFORM
         </div>
@@ -19,7 +19,7 @@ export function HeroSection() {
           <span className="text-[#10B981]">Proactively & Effortlessly</span>
         </h1>
 
-        <p className="text-base md:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-base md:text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
           Simple, secure, and effective financial tracking—monitor real-time expenses, set smart budgets, and achieve financial clarity.
         </p>
 
@@ -38,7 +38,7 @@ export function HeroSection() {
             href="https://github.com/TheMehediHQ/Kashly"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-3.5 bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white border border-white/10 hover:border-white/20 font-medium backdrop-blur-md transition-all duration-300 transform active:scale-95"
+            className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-3.5 bg-slate-100 hover:bg-slate-100 text-zinc-200 hover:text-slate-900 border border-slate-200 hover:border-slate-200 font-medium backdrop-blur-md transition-all duration-300 transform active:scale-95"
           >
             <LuGithub size={19} />
             <span>Star on GitHub</span>

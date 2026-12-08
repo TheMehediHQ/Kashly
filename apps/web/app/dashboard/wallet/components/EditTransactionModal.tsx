@@ -264,12 +264,12 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
           aria-modal="true"
           aria-labelledby="edit-transaction-modal-title"
           tabIndex={-1}
-          className="pointer-events-auto relative w-full max-w-md border border-white/10 bg-[#0A0E0C] shadow-2xl overflow-hidden max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh]"
+          className="pointer-events-auto relative w-full max-w-md border border-slate-200 bg-[#F8FAFC] shadow-2xl overflow-hidden max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh]"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="overflow-y-auto max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] p-6 sm:p-8">
             {/* Header */}
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-200">
               <div>
                 <div
                   className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-mono tracking-wide mb-1 ${
@@ -285,7 +285,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                 </div>
                 <h2
                   id="edit-transaction-modal-title"
-                  className="text-xl font-bold text-white"
+                  className="text-xl font-bold text-slate-900"
                 >
                   Update Entry
                 </h2>
@@ -293,7 +293,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
               <button
                 type="button"
                 onClick={handleClose}
-                className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+                className="p-2 rounded-full text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <FiX size={20} />
               </button>
@@ -305,17 +305,17 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                 {!preview ? (
                   <div
                     onClick={() => fileInputRef.current?.click()}
-                    className="group relative flex h-24 w-24 sm:h-28 sm:w-28 cursor-pointer flex-col items-center justify-center border border-dashed border-white/10 bg-white/5 hover:border-[#10B981]/50 hover:bg-white/10 transition-all duration-300"
+                    className="group relative flex h-24 w-24 sm:h-28 sm:w-28 cursor-pointer flex-col items-center justify-center border border-dashed border-slate-200 bg-slate-100 hover:border-[#10B981]/50 hover:bg-slate-100 transition-all duration-300"
                   >
                     <FiUploadCloud
                       size={24}
                       className={`transition-colors duration-200 group-hover:scale-110 ${
                         isUploading
                           ? "animate-spin text-[#10B981]"
-                          : "text-zinc-400 group-hover:text-[#10B981]"
+                          : "text-slate-500 group-hover:text-[#10B981]"
                       }`}
                     />
-                    <span className="mt-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400 group-hover:text-white">
+                    <span className="mt-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 group-hover:text-slate-900">
                       Receipt
                     </span>
                     <input
@@ -332,7 +332,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                       src={preview || ""}
                       alt="Preview"
                       fill
-                      className="object-cover border border-white/10"
+                      className="object-cover border border-slate-200"
                     />
                     <button
                       type="button"
@@ -349,7 +349,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
               </div>
 
               {/* Amount Display */}
-              <div className="p-5 bg-white/5 border border-white/10 focus-within:border-[#10B981]/60 transition-colors">
+              <div className="p-5 bg-slate-100 border border-slate-200 focus-within:border-[#10B981]/60 transition-colors">
                 <p
                   className={`text-[10px] font-mono font-bold uppercase tracking-widest mb-1 ${
                     isIncome ? "text-[#10B981]" : "text-rose-400"
@@ -358,7 +358,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                   Total {label}
                 </p>
                 <div className="flex items-center gap-3">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white font-mono">
+                  <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono">
                     ৳
                   </span>
                   <input
@@ -377,7 +377,7 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                       },
                     })}
                     placeholder="0.00"
-                    className="w-full bg-transparent text-3xl sm:text-4xl font-extrabold font-mono text-white outline-none placeholder:text-zinc-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    className="w-full bg-transparent text-3xl sm:text-4xl font-extrabold font-mono text-slate-900 outline-none placeholder:text-zinc-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   />
                 </div>
                 {errors.amount && (
@@ -391,100 +391,100 @@ const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="relative">
                   <FiTag
-                    className={`absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 ${
+                    className={`absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 ${
                       isIncome ? "text-[#10B981]" : "text-rose-400"
                     }`}
                   />
                   <select
                     {...register("category", { required: true })}
-                    className="w-full appearance-none border border-white/10 bg-white/5 pl-10 pr-9 py-3 text-sm font-medium text-white focus:outline-none focus:border-[#10B981]/60 transition-colors cursor-pointer"
+                    className="w-full appearance-none border border-slate-200 bg-slate-100 pl-10 pr-9 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:border-[#10B981]/60 transition-colors cursor-pointer"
                   >
                     {categories.map((cat) => (
                       <option
                         key={cat}
                         value={cat}
-                        className="bg-[#0A0E0C] text-white"
+                        className="bg-[#F8FAFC] text-slate-900"
                       >
                         {cat}
                       </option>
                     ))}
                   </select>
-                  <FiChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
+                  <FiChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
                 </div>
 
                 <div className="relative">
                   <FiCreditCard
-                    className={`absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 ${
+                    className={`absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 ${
                       isIncome ? "text-[#10B981]" : "text-rose-400"
                     }`}
                   />
                   <select
                     {...register("method", { required: true })}
-                    className="w-full appearance-none border border-white/10 bg-white/5 pl-10 pr-9 py-3 text-sm font-medium text-white focus:outline-none focus:border-[#10B981]/60 transition-colors cursor-pointer"
+                    className="w-full appearance-none border border-slate-200 bg-slate-100 pl-10 pr-9 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:border-[#10B981]/60 transition-colors cursor-pointer"
                   >
-                    <option value="Cash" className="bg-[#0A0E0C] text-white">
+                    <option value="Cash" className="bg-[#F8FAFC] text-slate-900">
                       Cash
                     </option>
-                    <option value="bKash" className="bg-[#0A0E0C] text-white">
+                    <option value="bKash" className="bg-[#F8FAFC] text-slate-900">
                       BKash
                     </option>
-                    <option value="Nagad" className="bg-[#0A0E0C] text-white">
+                    <option value="Nagad" className="bg-[#F8FAFC] text-slate-900">
                       Nagad
                     </option>
-                    <option value="Rocket" className="bg-[#0A0E0C] text-white">
+                    <option value="Rocket" className="bg-[#F8FAFC] text-slate-900">
                       Rocket
                     </option>
-                    <option value="Bank" className="bg-[#0A0E0C] text-white">
+                    <option value="Bank" className="bg-[#F8FAFC] text-slate-900">
                       Bank Transfer
                     </option>
-                    <option value="Card" className="bg-[#0A0E0C] text-white">
+                    <option value="Card" className="bg-[#F8FAFC] text-slate-900">
                       Card
                     </option>
-                    <option value="Other" className="bg-[#0A0E0C] text-white">
+                    <option value="Other" className="bg-[#F8FAFC] text-slate-900">
                       Other
                     </option>
                   </select>
-                  <FiChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
+                  <FiChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
                 </div>
               </div>
 
               {/* Date & Time Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="relative">
-                  <FiCalendar className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
+                  <FiCalendar className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                   <input
                     type="date"
                     {...register("date", { required: true })}
-                    className="w-full border border-white/10 bg-white/5 pl-10 pr-3 py-3 text-sm font-medium text-white focus:outline-none focus:border-[#10B981]/60 transition-colors cursor-pointer"
+                    className="w-full border border-slate-200 bg-slate-100 pl-10 pr-3 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:border-[#10B981]/60 transition-colors cursor-pointer"
                   />
                 </div>
                 <div className="relative">
-                  <FiClock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
+                  <FiClock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                   <input
                     type="time"
                     {...register("time", { required: true })}
-                    className="w-full border border-white/10 bg-white/5 pl-10 pr-3 py-3 text-sm font-medium text-white focus:outline-none focus:border-[#10B981]/60 transition-colors cursor-pointer"
+                    className="w-full border border-slate-200 bg-slate-100 pl-10 pr-3 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:border-[#10B981]/60 transition-colors cursor-pointer"
                   />
                 </div>
               </div>
 
               {/* Note Area */}
               <div className="relative">
-                <FiEdit3 className="absolute left-3.5 top-3.5 text-zinc-400" />
+                <FiEdit3 className="absolute left-3.5 top-3.5 text-slate-500" />
                 <textarea
                   placeholder="Add a reference note..."
                   rows={3}
                   {...register("note")}
-                  className="w-full border border-white/10 bg-white/5 pl-10 pr-4 py-3 text-sm font-medium text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#10B981]/60 transition-colors resize-none"
+                  className="w-full border border-slate-200 bg-slate-100 pl-10 pr-4 py-3 text-sm font-medium text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-[#10B981]/60 transition-colors resize-none"
                 />
               </div>
 
               {/* Footer Actions */}
-              <div className="flex gap-3 pt-4 border-t border-white/10">
+              <div className="flex gap-3 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="flex-1 py-3 text-sm font-semibold border border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                  className="flex-1 py-3 text-sm font-semibold border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>

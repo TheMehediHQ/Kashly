@@ -44,7 +44,7 @@ export default function RootLayout() {
     return (
       <SafeAreaProvider>
         <View style={styles.loader}>
-          <StatusBar style="light" />
+          <StatusBar style="dark" />
           <Text style={styles.errorTitle}>Missing Clerk Key</Text>
           <Text style={styles.errorDesc}>
             Set EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY in apps/mobile/.env
@@ -59,7 +59,7 @@ export default function RootLayout() {
       <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
         <ClerkLoaded>
           <AppProvider>
-            <StatusBar style="light" />
+            <StatusBar style="dark" />
             <AuthGate />
           </AppProvider>
         </ClerkLoaded>

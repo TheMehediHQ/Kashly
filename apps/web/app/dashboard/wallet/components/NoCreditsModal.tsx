@@ -37,14 +37,14 @@ const NoCreditsModal: React.FC<NoCreditsModalProps> = ({ isOpen, onClose }) => {
           aria-modal="true"
           aria-labelledby="no-credits-modal-title"
           tabIndex={-1}
-          className="pointer-events-auto relative w-full max-w-md bg-[#0A0E0C]/95 border border-rose-500/30 backdrop-blur-xl shadow-2xl overflow-y-auto overflow-x-hidden max-h-[calc(100dvh-2rem)]"
+          className="pointer-events-auto relative w-full max-w-md bg-[#F8FAFC]/95 border border-rose-500/30 backdrop-blur-xl shadow-2xl overflow-y-auto overflow-x-hidden max-h-[calc(100dvh-2rem)]"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button */}
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-4 top-4 p-2 text-zinc-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer z-10"
+            className="absolute right-4 top-4 p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer z-10"
           >
             <FiX size={20} />
           </button>
@@ -57,21 +57,21 @@ const NoCreditsModal: React.FC<NoCreditsModalProps> = ({ isOpen, onClose }) => {
             </div>
 
             {/* Title */}
-            <h2 id="no-credits-modal-title" className="text-2xl font-bold text-white mb-2">
+            <h2 id="no-credits-modal-title" className="text-2xl font-bold text-slate-900 mb-2">
               No Credits Left!
             </h2>
 
             {/* Description */}
-            <p className="text-sm text-zinc-400 mb-6 leading-relaxed">
+            <p className="text-sm text-slate-500 mb-6 leading-relaxed">
               You have used all your credits. To continue adding transactions, please contact the admin to recharge your account.
             </p>
 
             {/* Admin Contact Info */}
-            <div className="bg-white/5 border border-white/10 p-4 mb-6">
-              <p className="text-xs text-zinc-400 mb-2 font-mono uppercase tracking-wider">
+            <div className="bg-slate-100 border border-slate-200 p-4 mb-6">
+              <p className="text-xs text-slate-500 mb-2 font-mono uppercase tracking-wider">
                 Contact Admin
               </p>
-              <p className="text-lg font-bold text-white mb-1">
+              <p className="text-lg font-bold text-slate-900 mb-1">
                 WhatsApp Support
               </p>
               <p className="text-sm text-[#10B981] font-mono font-bold">
@@ -96,14 +96,14 @@ const NoCreditsModal: React.FC<NoCreditsModalProps> = ({ isOpen, onClose }) => {
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full py-3 text-xs font-mono font-semibold border border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
+                className="w-full py-3 text-xs font-mono font-semibold border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer uppercase tracking-wider"
               >
                 Close
               </button>
             </div>
 
             {/* Footer Note */}
-            <p className="mt-6 text-xs text-zinc-500">
+            <p className="mt-6 text-xs text-slate-500">
               Admin will add credits to your account after verification.
             </p>
           </div>

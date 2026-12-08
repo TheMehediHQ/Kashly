@@ -13,7 +13,7 @@ export default function ContactPage() {
   const emailLink = `mailto:${email}`;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0A0E0C] text-white p-4 relative overflow-hidden">
+    <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] text-slate-900 p-4 relative overflow-hidden">
       {/* Background Effects */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#10B981]/5 blur-[140px] pointer-events-none rounded-full" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[400px] bg-[#2DD4BF]/5 blur-[160px] pointer-events-none rounded-full" />
@@ -26,11 +26,11 @@ export default function ContactPage() {
             GET IN TOUCH
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900">
             Contact <span className="text-[#10B981]">Us</span>
           </h1>
 
-          <p className="text-base sm:text-lg text-zinc-400 max-w-md mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-500 max-w-md mx-auto leading-relaxed">
             Have questions or need support? Reach out to us through your preferred channel.
           </p>
         </div>
@@ -42,7 +42,7 @@ export default function ContactPage() {
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative bg-[#121815] shadow-[4px_4px_0px_#000000] border border-[#26332D] p-8 hover:border-[#25D366]/40 transition-all duration-300 overflow-hidden"
+            className="group relative bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-8 hover:border-[#25D366]/40 transition-all duration-300 overflow-hidden"
           >
             <div className="relative z-10 space-y-4">
               <div className="w-16 h-16 bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
@@ -50,8 +50,8 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <h3 className="text-xl font-bold text-white mb-2">WhatsApp</h3>
-                <p className="text-sm text-zinc-400 mb-4">
+                <h3 className="text-xl font-bold text-slate-900 mb-2">WhatsApp</h3>
+                <p className="text-sm text-slate-500 mb-4">
                   Quick response, direct communication
                 </p>
                 <div className="text-lg font-mono font-bold text-[#25D366]">
@@ -72,7 +72,7 @@ export default function ContactPage() {
           {/* Email Card */}
           <a
             href={emailLink}
-            className="group relative bg-[#121815] shadow-[4px_4px_0px_#000000] border border-[#26332D] p-8 hover:border-[#2DD4BF]/40 transition-all duration-300 overflow-hidden"
+            className="group relative bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-8 hover:border-[#2DD4BF]/40 transition-all duration-300 overflow-hidden"
           >
             <div className="relative z-10 space-y-4">
               <div className="w-16 h-16 bg-[#2DD4BF]/10 border border-[#2DD4BF]/20 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
@@ -80,8 +80,8 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <h3 className="text-xl font-bold text-white mb-2">Email</h3>
-                <p className="text-sm text-zinc-400 mb-4">
+                <h3 className="text-xl font-bold text-slate-900 mb-2">Email</h3>
+                <p className="text-sm text-slate-500 mb-4">
                   Detailed inquiries and support
                 </p>
                 <div className="text-lg font-mono font-bold text-[#2DD4BF] break-all">
@@ -101,8 +101,8 @@ export default function ContactPage() {
         </div>
 
         {/* Footer Note */}
-        <div className="pt-8 border-t border-white/10">
-          <p className="text-xs text-zinc-500 font-mono">
+        <div className="pt-8 border-t border-slate-200">
+          <p className="text-xs text-slate-500 font-mono">
             We typically respond within 24 hours
           </p>
         </div>

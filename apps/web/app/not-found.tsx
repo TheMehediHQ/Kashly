@@ -6,7 +6,7 @@ import { LuHouse, LuArrowLeft, LuSearch } from "react-icons/lu";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0A0E0C] text-white p-4 relative overflow-hidden">
+    <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] text-slate-900 p-4 relative overflow-hidden">
       {/* Background Effects */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#10B981]/5 blur-[140px] pointer-events-none rounded-full" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[400px] bg-rose-500/5 blur-[160px] pointer-events-none rounded-full" />
@@ -31,11 +31,11 @@ export default function NotFound() {
             PAGE NOT FOUND
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
             Oops! Page Lost in Space
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-400 max-w-md mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-500 max-w-md mx-auto leading-relaxed">
             The page you're looking for doesn't exist or has been moved. Let's get you back on track.
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function NotFound() {
 
           <button
             onClick={() => window.history.back()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white border border-white/10 hover:border-white/20 font-medium backdrop-blur-md transition-all duration-300 transform active:scale-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-slate-100 hover:bg-slate-100 text-zinc-200 hover:text-slate-900 border border-slate-200 hover:border-slate-200 font-medium backdrop-blur-md transition-all duration-300 transform active:scale-95"
           >
             <LuArrowLeft className="w-5 h-5" />
             <span>Go Back</span>
@@ -60,26 +60,26 @@ export default function NotFound() {
         </div>
 
         {/* Helpful Links */}
-        <div className="pt-8 border-t border-white/10">
-          <p className="text-xs text-zinc-500 mb-4 font-mono uppercase tracking-wider">
+        <div className="pt-8 border-t border-slate-200">
+          <p className="text-xs text-slate-500 mb-4 font-mono uppercase tracking-wider">
             Quick Links
           </p>
           <div className="flex flex-wrap items-center justify-center gap-6">
             <Link
               href="/dashboard"
-              className="text-sm text-zinc-400 hover:text-[#10B981] transition-colors"
+              className="text-sm text-slate-500 hover:text-[#10B981] transition-colors"
             >
               Dashboard
             </Link>
             <Link
               href="/dashboard/wallet"
-              className="text-sm text-zinc-400 hover:text-[#10B981] transition-colors"
+              className="text-sm text-slate-500 hover:text-[#10B981] transition-colors"
             >
               Wallet
             </Link>
             <Link
               href="/dashboard/budgets"
-              className="text-sm text-zinc-400 hover:text-[#10B981] transition-colors"
+              className="text-sm text-slate-500 hover:text-[#10B981] transition-colors"
             >
               Budgets
             </Link>
