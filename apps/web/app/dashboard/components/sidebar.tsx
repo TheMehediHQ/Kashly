@@ -142,15 +142,15 @@ const Sidebar = () => {
                       onClick={() => setIsMobileMenuOpen(false)}
                       className={`group relative flex items-center justify-between px-4 py-3 text-sm font-semibold transition-all duration-200 ${
                         isActive
-                          ? "bg-[#059669] text-black shadow-[0_0_20px_rgba(16,185,129,0.2)]"
-                          : "text-[#64748B] hover:bg-[#ECFDF5] hover:text-white"
+                          ? "bg-[#059669] text-white shadow-sm"
+                          : "text-[#64748B] hover:bg-[#ECFDF5] hover:text-[#059669]"
                       }`}
                     >
                       <div className="flex items-center gap-3">
                         <span
                           className={`transition-colors ${
                             isActive
-                              ? "text-black"
+                              ? "text-white"
                               : "text-[#64748B] group-hover:text-[#059669]"
                           }`}
                         >
@@ -162,7 +162,7 @@ const Sidebar = () => {
                       {/* Active Indicator Arrow */}
                       {isActive && (
                         <motion.div layoutId="activeArrow">
-                          <LuChevronRight size={16} className="text-black" />
+                          <LuChevronRight size={16} className="text-white" />
                         </motion.div>
                       )}
                     </Link>
@@ -193,7 +193,7 @@ const Sidebar = () => {
               <FiUser className="text-base" />
             </div>
             <div className="overflow-hidden">
-              <p className="truncate text-sm font-semibold text-zinc-100">
+              <p className="truncate text-sm font-semibold text-[#0F172A]">
                 {user?.fullName || user?.email || "User"}
               </p>
               <p className="truncate text-xs font-mono text-[#64748B]">

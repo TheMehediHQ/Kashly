@@ -404,8 +404,8 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                 onClick={() => setType("all")}
                 className={`px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   type === "all"
-                    ? "bg-[#059669] text-black shadow-[0_0_15px_rgba(16,185,129,0.2)]"
-                    : "text-[#64748B] hover:text-white"
+                    ? "bg-[#059669] text-white shadow-[0_0_15px_rgba(16,185,129,0.2)]"
+                    : "text-[#64748B] hover:text-[#0F172A]"
                 }`}
               >
                 All
@@ -414,8 +414,8 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                 onClick={() => setType("income")}
                 className={`px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   type === "income"
-                    ? "bg-[#059669] text-black shadow-[0_0_15px_rgba(16,185,129,0.2)]"
-                    : "text-[#64748B] hover:text-white"
+                    ? "bg-[#059669] text-white shadow-[0_0_15px_rgba(16,185,129,0.2)]"
+                    : "text-[#64748B] hover:text-[#0F172A]"
                 }`}
               >
                 Income
@@ -424,8 +424,8 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                 onClick={() => setType("expense")}
                 className={`px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   type === "expense"
-                    ? "bg-[#059669] text-black shadow-[0_0_15px_rgba(16,185,129,0.2)]"
-                    : "text-[#64748B] hover:text-white"
+                    ? "bg-[#059669] text-white shadow-[0_0_15px_rgba(16,185,129,0.2)]"
+                    : "text-[#64748B] hover:text-[#0F172A]"
                 }`}
               >
                 Expense
@@ -577,7 +577,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
       {summary && (
         <div className="mb-8 grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* INCOME CARD */}
-          <div className="border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-[4px_4px_0px_#E2E8F0] relative overflow-hidden">
+          <div className="border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm relative overflow-hidden">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#059669] mb-1">
@@ -597,7 +597,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
           </div>
 
           {/* EXPENSE CARD */}
-          <div className="border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-[4px_4px_0px_#E2E8F0] relative overflow-hidden">
+          <div className="border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm relative overflow-hidden">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-mono font-bold uppercase tracking-wider text-rose-400 mb-1">
@@ -628,7 +628,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             return (
               <div
                 key={transactionId}
-                className="group flex flex-col gap-4 border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between transition-all hover:border-[#E2E8F0] shadow-[4px_4px_0px_#E2E8F0]"
+                className="group flex flex-col gap-4 border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between transition-all hover:border-[#E2E8F0] shadow-sm"
               >
                 <div className="flex items-center gap-4">
                   <div className="relative h-12 w-12 shrink-0">
@@ -654,7 +654,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                     )}
                     <div
                       className={`absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#FFFFFF] ${
-                        isIncome ? "bg-[#059669] text-black" : "bg-rose-500 text-white"
+                        isIncome ? "bg-[#059669] text-white" : "bg-rose-500 text-white"
                       } text-[10px] font-bold`}
                     >
                       {isIncome ? <FiArrowUpRight /> : <FiArrowDownLeft />}
@@ -719,7 +719,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
             <button
               onClick={loadMore}
               disabled={isLoadingMore}
-              className="px-6 py-3 font-semibold border border-[#E2E8F0] bg-[#F8FAFC] text-zinc-200 hover:bg-[#ECFDF5] hover:text-[#0F172A] transition-all cursor-pointer disabled:opacity-50"
+              className="px-6 py-3 font-semibold border border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:bg-[#ECFDF5] hover:text-[#0F172A] transition-all cursor-pointer disabled:opacity-50"
             >
               {isLoadingMore ? "Loading..." : "Load More Activity"}
             </button>

@@ -137,7 +137,7 @@ function MarkdownRenderer({ content }: { content: string }) {
           return (
             <div key={lineIdx} className="flex items-start space-x-2 pl-1 my-0.5">
               <span className="text-[#059669] font-bold mt-1 text-xs">•</span>
-              <span className="flex-1 text-zinc-200">{formatInline(itemText)}</span>
+              <span className="flex-1 text-[#334155]">{formatInline(itemText)}</span>
             </div>
           );
         }
@@ -178,7 +178,7 @@ function formatInline(text: string): React.ReactNode {
     }
     if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
       return (
-        <em key={index} className="italic text-zinc-200">
+        <em key={index} className="italic text-[#334155]">
           {part.slice(1, -1)}
         </em>
       );
@@ -493,7 +493,7 @@ export default function ChatWidget() {
             fixed sm:absolute bottom-0 right-0 sm:bottom-16 sm:right-0
             w-full sm:w-[420px] h-[85vh] sm:h-[600px] sm:max-h-[82vh]
             flex flex-col
-            bg-[#FFFFFF] text-zinc-100
+            bg-[#FFFFFF] text-[#0F172A]
             border border-[#E2E8F0] 
             shadow-2xl shadow-black/80
             backdrop-blur-md overflow-hidden
@@ -503,7 +503,7 @@ export default function ChatWidget() {
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#E2E8F0] bg-[#F8FAFC]">
             <div className="flex items-center space-x-3">
-              <div className="relative flex items-center justify-center w-9 h-9 bg-gradient-to-tr from-[#059669] to-[#ECFDF5] text-black shadow-md shadow-[#059669]/20">
+              <div className="relative flex items-center justify-center w-9 h-9 bg-[#059669] text-white shadow-md shadow-[#059669]/20">
                 <Sparkles className="w-5 h-5 fill-current" />
                 <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#FFFFFF]" />
               </div>
@@ -547,7 +547,7 @@ export default function ChatWidget() {
                 type="button"
                 onClick={handleClearChat}
                 title="Reset conversation"
-                className="p-1.5 text-[#64748B] hover:text-zinc-200 hover:bg-[#ECFDF5] transition-colors cursor-pointer"
+                className="p-1.5 text-[#64748B] hover:text-[#334155] hover:bg-[#ECFDF5] transition-colors cursor-pointer"
                 aria-label="Clear chat"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -556,7 +556,7 @@ export default function ChatWidget() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 title="Close chat"
-                className="p-1.5 text-[#64748B] hover:text-zinc-200 hover:bg-[#ECFDF5] transition-colors cursor-pointer"
+                className="p-1.5 text-[#64748B] hover:text-[#334155] hover:bg-[#ECFDF5] transition-colors cursor-pointer"
                 aria-label="Close chat"
               >
                 <X className="w-4 h-4" />
@@ -588,8 +588,8 @@ export default function ChatWidget() {
                       max-w-[85%] px-4 py-3 text-sm
                       ${
                         isUser
-                          ?"bg-[#059669] text-black font-medium shadow-md shadow-[#059669]/10"
-                          :"bg-[#FFFFFF] text-zinc-200 border border-[#E2E8F0] shadow-sm"
+                          ?"bg-[#059669] text-white font-medium shadow-md shadow-[#059669]/10"
+                          :"bg-[#FFFFFF] text-[#334155] border border-[#E2E8F0] shadow-sm"
                       }
                     `}
                   >
@@ -657,7 +657,7 @@ export default function ChatWidget() {
                                 type="button"
                                 disabled={isActionBusy}
                                 onClick={() => handleUndoTransaction(message.id, tx._id)}
-                                className="inline-flex items-center gap-1 text-[11px] text-rose-400 hover:text-rose-300 font-medium cursor-pointer disabled:opacity-50"
+                                className="inline-flex items-center gap-1 text-[11px] text-rose-400 hover:text-rose-600 font-medium cursor-pointer disabled:opacity-50"
                               >
                                 <Trash2 className="w-3 h-3" />
                                 {isActionBusy ? "Removing..." : "Undo"}
@@ -776,10 +776,10 @@ export default function ChatWidget() {
 
             {/* Error banner */}
             {error && (
-              <div className="flex items-start gap-2 bg-rose-950/40 border border-rose-800/50 p-3 text-rose-300 text-xs">
+              <div className="flex items-start gap-2 bg-rose-50 border border-rose-200 p-3 text-rose-600 text-xs">
                 <AlertCircle className="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0" />
                 <div className="flex-1">
-                  <p className="font-semibold text-rose-200">Error</p>
+                  <p className="font-semibold text-rose-800">Error</p>
                   <p className="mt-0.5">{error}</p>
                 </div>
               </div>
@@ -810,7 +810,7 @@ export default function ChatWidget() {
                   }
                   rows={1}
                   disabled={isLoading}
-                  className="w-full resize-none bg-[#FFFFFF] text-zinc-100 placeholder-[#64748B] border border-[#E2E8F0] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#059669] focus:border-[#059669] transition-colors disabled:opacity-50"
+                  className="w-full resize-none bg-[#FFFFFF] text-[#0F172A] placeholder-[#64748B] border border-[#E2E8F0] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#059669] focus:border-[#059669] transition-colors disabled:opacity-50"
                   style={{ maxHeight: "120px" }}
                 />
               </div>
@@ -823,7 +823,7 @@ export default function ChatWidget() {
                   flex items-center justify-center w-10 h-10 transition-all cursor-pointer flex-shrink-0
                   ${
                     inputValue.trim() && !isLoading
-                      ? "bg-[#059669] hover:bg-[#059669] text-black shadow-md shadow-[#059669]/20"
+                      ? "bg-[#059669] hover:bg-[#059669] text-white shadow-md shadow-[#059669]/20"
                       : "bg-[#F8FAFC] text-[#64748B] cursor-not-allowed opacity-60"
                   }
                 `}

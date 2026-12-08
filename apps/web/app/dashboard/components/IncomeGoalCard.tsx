@@ -58,7 +58,7 @@ const IncomeGoalCard: React.FC<IncomeGoalCardProps> = ({
   };
 
   return (
-    <div className="p-5 bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#E2E8F0] transition-all duration-300 shadow-[4px_4px_0px_#E2E8F0]">
+    <div className="p-5 bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#E2E8F0] transition-all duration-300 shadow-sm">
       <div className="flex items-center justify-between mb-4 pb-3 border-b border-dashed border-[#E2E8F0]">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 bg-[#ECFDF5] border border-[#059669]/30 flex items-center justify-center text-[#059669]">

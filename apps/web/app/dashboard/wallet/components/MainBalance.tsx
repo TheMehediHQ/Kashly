@@ -53,7 +53,7 @@ const MainBalance: React.FC<MainBalanceProps> = ({ refreshKey }) => {
   }, [refreshKey]);
 
   return (
-    <div className="relative w-full overflow-hidden border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-[4px_4px_0px_#E2E8F0] transition-all sm:p-8">
+    <div className="relative w-full overflow-hidden border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm transition-all sm:p-8">
       {/* Background Glow */}
       <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-[#059669]/5 blur-3xl" />
 

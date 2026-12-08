@@ -204,7 +204,7 @@ const UserManagement = () => {
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="p-5 bg-[#FFFFFF] border border-[#E2E8F0] space-y-4 shadow-[4px_4px_0px_#E2E8F0] animate-pulse"
+                className="p-5 bg-[#FFFFFF] border border-[#E2E8F0] space-y-4 shadow-sm animate-pulse"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
@@ -235,7 +235,7 @@ const UserManagement = () => {
           filteredUsers.map((user) => (
             <div
               key={user._id}
-              className="p-5 bg-[#FFFFFF] border border-[#E2E8F0] space-y-4 shadow-[4px_4px_0px_#E2E8F0]"
+              className="p-5 bg-[#FFFFFF] border border-[#E2E8F0] space-y-4 shadow-sm"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
@@ -327,7 +327,7 @@ const UserManagement = () => {
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden md:block bg-[#FFFFFF] border border-[#E2E8F0] overflow-hidden shadow-[4px_4px_0px_#E2E8F0]">
+      <div className="hidden md:block bg-[#FFFFFF] border border-[#E2E8F0] overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-separate border-spacing-0">
             <thead>

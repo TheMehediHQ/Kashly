@@ -127,7 +127,7 @@ const DashboardPage = () => {
 
       {/* Error Retry Banner */}
       {fetchError && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-600">
           <span>{fetchError}</span>
           <button
             type="button"
@@ -148,7 +148,7 @@ const DashboardPage = () => {
         {loading ? (
           <>
             {/* Balance Skeleton */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#059669]/10 via-[#FFFFFF] to-[#FFFFFF] border border-[#059669]/30 p-5 shadow-[4px_4px_0px_#E2E8F0]">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#059669]/10 via-[#FFFFFF] to-[#FFFFFF] border border-[#059669]/30 p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
                 <div className="h-3 w-20 bg-[#F8FAFC] animate-pulse" />
                 <div className="w-8 h-8 bg-[#ECFDF5] animate-pulse" />
@@ -158,7 +158,7 @@ const DashboardPage = () => {
             </div>
 
             {/* Income Skeleton */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <div className="h-3 w-24 bg-[#F8FAFC] animate-pulse" />
                 <div className="w-8 h-8 bg-emerald-500/10 animate-pulse" />
@@ -168,7 +168,7 @@ const DashboardPage = () => {
             </div>
 
             {/* Expense Skeleton */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <div className="h-3 w-24 bg-[#F8FAFC] animate-pulse" />
                 <div className="w-8 h-8 bg-rose-500/10 animate-pulse" />
@@ -178,7 +178,7 @@ const DashboardPage = () => {
             </div>
 
             {/* Credits Skeleton */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <div className="h-3 w-20 bg-[#F8FAFC] animate-pulse" />
                 <div className="w-8 h-8 bg-[#ECFDF5] animate-pulse" />
@@ -190,7 +190,7 @@ const DashboardPage = () => {
         ) : (
           <>
             {/* Balance */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#059669]/10 via-[#FFFFFF] to-[#FFFFFF] border border-[#059669]/30 p-5 shadow-[4px_4px_0px_#E2E8F0]">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#059669]/10 via-[#FFFFFF] to-[#FFFFFF] border border-[#059669]/30 p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
                   Total Balance
@@ -208,7 +208,7 @@ const DashboardPage = () => {
             </div>
 
             {/* Income */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
                   Monthly Income
@@ -226,7 +226,7 @@ const DashboardPage = () => {
             </div>
 
             {/* Expense */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
                   Monthly Expense
@@ -244,7 +244,7 @@ const DashboardPage = () => {
             </div>
 
             {/* Credits */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
                   Credits Left
@@ -270,7 +270,7 @@ const DashboardPage = () => {
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent Transactions */}
-        <div className="lg:col-span-2 bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] overflow-hidden">
+        <div className="lg:col-span-2 bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] overflow-hidden">
           <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0]">
             <div className="flex items-center gap-2">
               <LuClock size={16} className="text-[#059669]" />
@@ -355,7 +355,7 @@ const DashboardPage = () => {
         {/* Right Sidebar */}
         <div className="space-y-6">
           {/* Quick Actions */}
-          <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+          <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
             <h2 className="text-sm font-bold text-[#0F172A] uppercase tracking-wider font-mono mb-4 flex items-center gap-2">
               <LuZap size={14} className="text-[#059669]" />
               Quick Actions
@@ -398,7 +398,7 @@ const DashboardPage = () => {
           </div>
 
           {/* Account Info */}
-          <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+          <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
             <h2 className="text-sm font-bold text-[#0F172A] uppercase tracking-wider font-mono mb-4 flex items-center gap-2">
               <LuShield size={14} className="text-[#059669]" />
               Account

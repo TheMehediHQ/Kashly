@@ -77,7 +77,7 @@ export function PricingSection() {
               className={`relative backdrop-blur-xl p-6 transition-all duration-300 ${
                 plan.popular
                   ? "bg-gradient-to-br from-[#059669]/10 via-[#FFFFFF] to-[#FFFFFF] border-2 border-[#059669]/40 shadow-[0_0_30px_rgba(16,185,129,0.15)]"
-                  :"bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] hover:border-[#E2E8F0]"
+                  :"bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] hover:border-[#E2E8F0]"
               }`}
             >
               {/* Popular Badge */}
@@ -100,7 +100,7 @@ export function PricingSection() {
                 <div className="flex items-baseline justify-center gap-1 mb-2">
                   <span className="text-4xl font-black text-[#0F172A]">$</span>
                   <span className={`text-5xl font-black ${
-                    plan.popular ? "text-[#059669]" : "text-white"
+                    plan.popular ? "text-[#059669]" : "text-[#0F172A]"
                   }`}>
                     {plan.price}
                   </span>
@@ -138,8 +138,8 @@ export function PricingSection() {
                 onClick={() => handleGetStarted(plan.credits, plan.price)}
                 className={`w-full py-3 font-semibold text-sm transition-all duration-300 cursor-pointer ${
                   plan.popular
-                    ? "bg-[#059669] text-black hover:bg-[#047857] hover:shadow-[0_0_20px_rgba(16,185,129,0.3)]"
-                    : "bg-[#F8FAFC] border border-[#E2E8F0] text-white hover:bg-[#ECFDF5] hover:border-[#E2E8F0]"
+                    ? "bg-[#059669] text-white hover:bg-[#047857] hover:shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                    : "bg-[#FFFFFF] border border-[#E2E8F0] text-[#0F172A] hover:bg-[#ECFDF5] hover:border-[#059669]/30"
                 }`}
               >
                 Get Started

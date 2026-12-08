@@ -387,7 +387,7 @@ const IncomePage = () => {
                       <div key={`${year}-${month}`} className="space-y-4">
                         {/* Month Header */}
                         <div className="flex items-center gap-3">
-                          <h3 className="text-xl font-bold text-zinc-200">
+                          <h3 className="text-xl font-bold text-[#334155]">
                             {monthNames[month]} {year}
                           </h3>
                           <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B]">
@@ -397,7 +397,7 @@ const IncomePage = () => {
                         </div>
 
                         {/* Monthly Summary */}
-                        <div className="border border-[#E2E8F0] bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] p-5">
+                        <div className="border border-[#E2E8F0] bg-[#FFFFFF] shadow-sm p-5">
                           <div className="grid grid-cols-3 gap-4 font-mono text-center sm:text-left">
                             <div>
                               <p className="text-xs uppercase tracking-wider text-[#64748B] mb-1">
@@ -444,7 +444,7 @@ const IncomePage = () => {
                             return (
                               <div
                                 key={goal._id}
-                                className="p-5 border border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#E2E8F0] transition-all duration-300 shadow-[4px_4px_0px_#E2E8F0]"
+                                className="p-5 border border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#E2E8F0] transition-all duration-300 shadow-sm"
                               >
                                 <div className="flex items-center justify-between mb-3">
                                   <div className="flex items-center gap-2">
@@ -547,7 +547,7 @@ const IncomePage = () => {
           <button
             onClick={loadMore}
             disabled={isLoadingMore}
-            className="px-6 py-3 font-semibold border border-[#E2E8F0] bg-[#F8FAFC] text-zinc-200 hover:bg-[#ECFDF5] hover:text-[#0F172A] transition-all cursor-pointer disabled:opacity-50"
+            className="px-6 py-3 font-semibold border border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:bg-[#ECFDF5] hover:text-[#0F172A] transition-all cursor-pointer disabled:opacity-50"
           >
             {isLoadingMore ? "Loading..." : "Load More"}
           </button>

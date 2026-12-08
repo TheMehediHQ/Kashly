@@ -42,7 +42,7 @@ export default function ContactPage() {
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-8 hover:border-[#25D366]/40 transition-all duration-300 overflow-hidden"
+            className="group relative bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-8 hover:border-[#25D366]/40 transition-all duration-300 overflow-hidden"
           >
             <div className="relative z-10 space-y-4">
               <div className="w-16 h-16 bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
@@ -72,7 +72,7 @@ export default function ContactPage() {
           {/* Email Card */}
           <a
             href={emailLink}
-            className="group relative bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-8 hover:border-[#059669]/40 transition-all duration-300 overflow-hidden"
+            className="group relative bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-8 hover:border-[#059669]/40 transition-all duration-300 overflow-hidden"
           >
             <div className="relative z-10 space-y-4">
               <div className="w-16 h-16 bg-[#ECFDF5] border border-[#059669]/20 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">

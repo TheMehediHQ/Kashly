@@ -8,7 +8,7 @@ type LastMonthIncomeProps = {
 
 const LastMonthIncome = ({ income, count, loading = false }: LastMonthIncomeProps) => {
   return (
-    <div className="relative w-full p-6 sm:p-8 border border-[#E2E8F0] bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] transition-all">
+    <div className="relative w-full p-6 sm:p-8 border border-[#E2E8F0] bg-[#FFFFFF] shadow-sm transition-all">
       <div className="relative z-10 space-y-6">
         {/* Badge / Header */}
         <div className="flex items-center justify-between">

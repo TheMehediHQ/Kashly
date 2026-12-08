@@ -330,7 +330,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                               isUploading ? "animate-spin text-[#059669]" : ""
                             }`}
                           />
-                          <span className="mt-2 text-[10px] font-mono uppercase tracking-widest text-[#64748B] group-hover:text-zinc-200">
+                          <span className="mt-2 text-[10px] font-mono uppercase tracking-widest text-[#64748B] group-hover:text-[#334155]">
                             Receipt
                           </span>
                           <input
@@ -369,7 +369,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
 
                     {/* Amount Display */}
                     <div
-                      className={` p-4 border transition-all bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] ${
+                      className={` p-4 border transition-all bg-[#FFFFFF] shadow-sm ${
                         errors.amount
                           ? "border-rose-500/80"
                           : "border-[#E2E8F0] focus-within:border-[#059669]/60"
@@ -531,7 +531,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
                         disabled={isUploading}
                         className={`py-3 text-xs font-mono font-bold transition-all cursor-pointer uppercase tracking-wider disabled:opacity-50 ${
                           isIncome
-                            ? "bg-[#059669] text-black hover:bg-[#047857] hover:shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                            ? "bg-[#059669] text-white hover:bg-[#047857] hover:shadow-[0_0_20px_rgba(16,185,129,0.3)]"
                             : "bg-rose-500 text-white hover:bg-rose-600 hover:shadow-[0_0_20px_rgba(244,63,94,0.3)]"
                         }`}
                       >

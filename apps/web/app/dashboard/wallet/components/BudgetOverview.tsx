@@ -195,7 +195,7 @@ const BudgetOverview: React.FC<BudgetOverviewProps> = ({ refreshKey }) => {
 
       {/* Total Budget Summary */}
       {budgets.length > 0 && (
-        <div className="border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-[4px_4px_0px_#E2E8F0]">
+        <div className="border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm">
           <h3 className="text-sm font-mono uppercase tracking-wider text-[#64748B] mb-4 pb-2 border-b border-dashed border-[#E2E8F0]">
             Total Budget Summary
           </h3>

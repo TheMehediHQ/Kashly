@@ -38,7 +38,7 @@ export function HeroSection() {
             href="https://github.com/TheMehediHQ/Kashly"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#F8FAFC] hover:bg-[#ECFDF5] text-zinc-200 hover:text-[#0F172A] border border-[#E2E8F0] hover:border-[#E2E8F0] font-medium backdrop-blur-md transition-all duration-300 transform active:scale-95"
+            className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#F8FAFC] hover:bg-[#ECFDF5] text-[#334155] hover:text-[#0F172A] border border-[#E2E8F0] hover:border-[#E2E8F0] font-medium backdrop-blur-md transition-all duration-300 transform active:scale-95"
           >
             <LuGithub size={19} />
             <span>Star on GitHub</span>

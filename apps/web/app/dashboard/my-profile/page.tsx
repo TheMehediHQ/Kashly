@@ -90,7 +90,7 @@ const MyProfile = () => {
       </div>
 
       {/* Profile Identity Card */}
-      <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] overflow-hidden">
+      <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] overflow-hidden">
         <div className="h-20 bg-gradient-to-br from-[#059669]/8 via-transparent to-[#059669]/8 " />
         <div className="px-5 sm:px-8 -mt-10 pb-6">
           <div className="flex items-center gap-4">
@@ -153,7 +153,7 @@ const MyProfile = () => {
         {loading ? (
           <>
             {/* Credits Skeleton */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <div className="h-3 w-16 bg-[#F8FAFC] animate-pulse" />
                 <div className="w-8 h-8 bg-[#ECFDF5] animate-pulse" />
@@ -163,7 +163,7 @@ const MyProfile = () => {
             </div>
 
             {/* Role Skeleton */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <div className="h-3 w-12 bg-[#F8FAFC] animate-pulse" />
                 <div className="w-8 h-8 bg-[#ECFDF5] animate-pulse" />
@@ -173,7 +173,7 @@ const MyProfile = () => {
             </div>
 
             {/* Transaction Status Skeleton */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <div className="h-3 w-24 bg-[#F8FAFC] animate-pulse" />
                 <div className="w-8 h-8 bg-emerald-500/10 animate-pulse" />
@@ -183,7 +183,7 @@ const MyProfile = () => {
             </div>
 
             {/* Member Since Skeleton */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <div className="h-3 w-24 bg-[#F8FAFC] animate-pulse" />
                 <div className="w-8 h-8 bg-purple-500/10 animate-pulse" />
@@ -195,7 +195,7 @@ const MyProfile = () => {
         ) : (
           <>
             {/* Credits */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
                   Credits
@@ -213,7 +213,7 @@ const MyProfile = () => {
             </div>
 
             {/* Role */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
                   Role
@@ -233,7 +233,7 @@ const MyProfile = () => {
             </div>
 
             {/* Transaction Status */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
                   Transactions
@@ -253,7 +253,7 @@ const MyProfile = () => {
             </div>
 
             {/* Member Since */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+            <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
                   Member Since
@@ -279,7 +279,7 @@ const MyProfile = () => {
       </div>
 
       {/* Account Details */}
-      <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] overflow-hidden">
+      <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] overflow-hidden">
         <div className="flex items-center gap-2 p-5 border-b border-[#E2E8F0]">
           <LuSettings size={16} className="text-[#059669]" />
           <h2 className="text-sm font-bold text-[#0F172A] uppercase tracking-wider font-mono">
@@ -344,7 +344,7 @@ const MyProfile = () => {
       <div className="bg-rose-950/20 border border-rose-500/20 backdrop-blur-xl overflow-hidden">
         <div className="flex items-center gap-2 p-5 border-b border-rose-500/20">
           <LuTriangleAlert size={16} className="text-rose-400" />
-          <h2 className="text-sm font-bold text-rose-300 uppercase tracking-wider font-mono">
+          <h2 className="text-sm font-bold text-rose-600 uppercase tracking-wider font-mono">
             Danger Zone
           </h2>
         </div>
@@ -360,7 +360,7 @@ const MyProfile = () => {
             type="button"
             onClick={handleDeleteAccount}
             disabled={isDeleting || loading}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-rose-500/15 border border-rose-500/40 text-rose-300 hover:bg-rose-500 hover:text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50 shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-rose-500/15 border border-rose-500/40 text-rose-600 hover:bg-rose-500 hover:text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50 shrink-0"
           >
             <LuTrash2 size={14} />
             <span>{isDeleting ? "Deleting..." : "Delete Account"}</span>

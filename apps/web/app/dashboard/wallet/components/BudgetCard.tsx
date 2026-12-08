@@ -43,7 +43,7 @@ const BudgetCard: React.FC<BudgetCardProps> = ({
   };
 
   return (
-    <div className="p-6 bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#E2E8F0] transition-all duration-300 shadow-[4px_4px_0px_#E2E8F0] group">
+    <div className="p-6 bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#E2E8F0] transition-all duration-300 shadow-sm group">
       {/* Header & Actions */}
       <div className="flex items-center justify-between mb-4 pb-3 border-b border-dashed border-[#E2E8F0]">
         <h3 className="text-lg font-bold text-[#0F172A] tracking-wide">

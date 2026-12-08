@@ -15,7 +15,7 @@ export function FeaturesSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Core Financial Tracking */}
-          <div className="p-8 bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] hover:border-[#059669]/40 transition-all duration-300 group">
+          <div className="p-8 bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] hover:border-[#059669]/40 transition-all duration-300 group">
             <div className="w-12 h-12 bg-[#ECFDF5] flex items-center justify-center text-[#059669] mb-6 group-hover:scale-110 transition-transform">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
@@ -43,7 +43,7 @@ export function FeaturesSection() {
           </div>
 
           {/* Security */}
-          <div className="p-8 bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] hover:border-[#059669]/40 transition-all duration-300 group">
+          <div className="p-8 bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] hover:border-[#059669]/40 transition-all duration-300 group">
             <div className="w-12 h-12 bg-[#ECFDF5] flex items-center justify-center text-[#059669] mb-6 group-hover:scale-110 transition-transform">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />

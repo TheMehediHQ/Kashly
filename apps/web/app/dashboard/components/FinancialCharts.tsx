@@ -136,7 +136,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
       {/* 6-Month Cash Flow Bar Chart */}
-      <div className="lg:col-span-3 bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5 flex flex-col justify-between">
+      <div className="lg:col-span-3 bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5 flex flex-col justify-between">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div className="flex items-center gap-2">
             <LuChartColumn size={16} className="text-[#059669]" />
@@ -230,7 +230,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
       </div>
 
       {/* Category Spending Breakdown Donut */}
-      <div className="lg:col-span-2 bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5 flex flex-col justify-between">
+      <div className="lg:col-span-2 bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5 flex flex-col justify-between">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <LuChartPie size={16} className="text-[#059669]" />
@@ -295,7 +295,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
                 return (
                   <div key={item.category} className="space-y-1">
                     <div className="flex items-center justify-between text-xs gap-2">
-                      <span className="flex items-center gap-2 min-w-0 text-zinc-200 truncate">
+                      <span className="flex items-center gap-2 min-w-0 text-[#334155] truncate">
                         <span
                           className="w-2 h-2 rounded-full shrink-0"
                           style={{ backgroundColor: color }}

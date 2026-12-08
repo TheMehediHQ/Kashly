@@ -144,7 +144,7 @@ const IncomeGoalOverview: React.FC<IncomeGoalOverviewProps> = ({
       </div>
 
       {/* Goal Card */}
-      <div className="border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-[4px_4px_0px_#E2E8F0] space-y-5">
+      <div className="border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm space-y-5">
         {/* Amount Summary */}
         <div className="grid grid-cols-3 gap-4 font-mono">
           <div>

@@ -56,7 +56,7 @@ export function AppPreviewSection() {
             {/* Stats Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Balance */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#059669]/10 via-[#FFFFFF] to-[#FFFFFF] border border-[#059669]/30 p-5 shadow-[4px_4px_0px_#E2E8F0]">
+              <div className="relative overflow-hidden bg-gradient-to-br from-[#059669]/10 via-[#FFFFFF] to-[#FFFFFF] border border-[#059669]/30 p-5 shadow-sm">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">Total Balance</span>
                   <div className="w-8 h-8 bg-[#ECFDF5] flex items-center justify-center text-[#059669]">
@@ -70,7 +70,7 @@ export function AppPreviewSection() {
               </div>
 
               {/* Income */}
-              <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+              <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">Monthly Income</span>
                   <div className="w-8 h-8 bg-emerald-500/10 flex items-center justify-center text-emerald-400">
@@ -84,7 +84,7 @@ export function AppPreviewSection() {
               </div>
 
               {/* Expense */}
-              <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+              <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">Monthly Expense</span>
                   <div className="w-8 h-8 bg-rose-500/10 flex items-center justify-center text-rose-400">
@@ -98,7 +98,7 @@ export function AppPreviewSection() {
               </div>
 
               {/* Credits */}
-              <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+              <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">Credits Left</span>
                   <div className="w-8 h-8 bg-[#ECFDF5] flex items-center justify-center text-[#059669]">
@@ -115,7 +115,7 @@ export function AppPreviewSection() {
             {/* Main Content Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Recent Transactions */}
-              <div className="lg:col-span-2 bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] overflow-hidden">
+              <div className="lg:col-span-2 bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] overflow-hidden">
                 <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0]">
                   <div className="flex items-center gap-2">
                     <svg className="w-4 h-4 text-[#059669]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -166,7 +166,7 @@ export function AppPreviewSection() {
               </div>
 
               {/* Quick Actions */}
-              <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
+              <div className="bg-[#FFFFFF] shadow-sm border border-[#E2E8F0] p-5">
                 <h2 className="text-sm font-bold text-[#0F172A] uppercase tracking-wider font-mono mb-4 flex items-center gap-2">
                   <svg className="w-3.5 h-3.5 text-[#059669]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
