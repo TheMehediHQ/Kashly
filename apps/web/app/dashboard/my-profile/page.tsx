@@ -34,7 +34,7 @@ const MyProfile = () => {
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#e11d48",
-      cancelButtonColor: "#F5F5F0",
+      cancelButtonColor: "#F8FAFC",
       background: "#FFFFFF",
       color: "#ffffff",
       confirmButtonText: "Delete My Account",
@@ -74,30 +74,30 @@ const MyProfile = () => {
   return (
     <div className="w-full min-h-screen p-3 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#D6D6D6]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFEDED] border border-[#E60000]/20 text-xs font-mono tracking-wide text-[#E60000] mb-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#E60000] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#ECFDF5] border border-[#059669]/20 text-xs font-mono tracking-wide text-[#059669] mb-2.5">
+            <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse" />
             ACCOUNT SETTINGS
           </div>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#000000]">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#0F172A]">
             My Profile
           </h1>
-          <p className="text-xs sm:text-sm text-[#666666] mt-1">
+          <p className="text-xs sm:text-sm text-[#64748B] mt-1">
             View your account info and manage identity settings.
           </p>
         </div>
       </div>
 
       {/* Profile Identity Card */}
-      <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] overflow-hidden">
-        <div className="h-20 bg-gradient-to-br from-[#E60000]/8 via-transparent to-[#E60000]/8 " />
+      <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] overflow-hidden">
+        <div className="h-20 bg-gradient-to-br from-[#059669]/8 via-transparent to-[#059669]/8 " />
         <div className="px-5 sm:px-8 -mt-10 pb-6">
           <div className="flex items-center gap-4">
             {/* Avatar */}
             <div className=" overflow-hidden  shadow-xl">
               {loading ? (
-                <div className="w-20 h-20 rounded-full bg-[#F5F5F0] animate-pulse" />
+                <div className="w-20 h-20 rounded-full bg-[#F8FAFC] animate-pulse" />
               ) : (
                 <UserButton
                   appearance={{
@@ -113,27 +113,27 @@ const MyProfile = () => {
             <div className="flex-1 min-w-0">
               {loading ? (
                 <div className="space-y-2">
-                  <div className="h-8 w-48 bg-[#F5F5F0] animate-pulse" />
-                  <div className="h-4 w-64 bg-[#F5F5F0] animate-pulse" />
+                  <div className="h-8 w-48 bg-[#F8FAFC] animate-pulse" />
+                  <div className="h-4 w-64 bg-[#F8FAFC] animate-pulse" />
                   <div className="flex gap-2 mt-2">
-                    <div className="h-5 w-16 bg-[#F5F5F0] animate-pulse" />
-                    <div className="h-5 w-16 bg-[#F5F5F0] animate-pulse" />
+                    <div className="h-5 w-16 bg-[#F8FAFC] animate-pulse" />
+                    <div className="h-5 w-16 bg-[#F8FAFC] animate-pulse" />
                   </div>
                 </div>
               ) : (
                 <>
-                  <h2 className="text-2xl sm:text-4xl font-black text-[#000000] tracking-tight truncate">
+                  <h2 className="text-2xl sm:text-4xl font-black text-[#0F172A] tracking-tight truncate">
                     {user?.fullName}
                   </h2>
-                  <p className="text-xs text-[#666666] font-mono truncate">
+                  <p className="text-xs text-[#64748B] font-mono truncate">
                     {user?.email}
                   </p>
                   <div className="flex items-center gap-1.5 flex-wrap mt-2">
-                    <span className="flex items-center gap-1 px-2 py-0.5 bg-[#FFEDED] border border-[#E60000]/20 text-[#E60000] text-[9px] font-mono font-bold uppercase tracking-wider">
+                    <span className="flex items-center gap-1 px-2 py-0.5 bg-[#ECFDF5] border border-[#059669]/20 text-[#059669] text-[9px] font-mono font-bold uppercase tracking-wider">
                       <LuCheck size={9} /> Verified
                     </span>
                     {user?.role === "admin" && (
-                      <span className="flex items-center gap-1 px-2 py-0.5 bg-[#FFEDED] border border-[#E60000]/20 text-[#E60000] text-[9px] font-mono font-bold uppercase tracking-wider">
+                      <span className="flex items-center gap-1 px-2 py-0.5 bg-[#ECFDF5] border border-[#059669]/20 text-[#059669] text-[9px] font-mono font-bold uppercase tracking-wider">
                         <LuStar size={9} /> Admin
                       </span>
                     )}
@@ -153,89 +153,89 @@ const MyProfile = () => {
         {loading ? (
           <>
             {/* Credits Skeleton */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] p-5">
+            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
-                <div className="h-3 w-16 bg-[#F5F5F0] animate-pulse" />
-                <div className="w-8 h-8 bg-[#FFEDED] animate-pulse" />
+                <div className="h-3 w-16 bg-[#F8FAFC] animate-pulse" />
+                <div className="w-8 h-8 bg-[#ECFDF5] animate-pulse" />
               </div>
-              <div className="h-8 w-20 bg-[#F5F5F0] animate-pulse" />
-              <div className="h-2 w-24 bg-[#F5F5F0] animate-pulse mt-2" />
+              <div className="h-8 w-20 bg-[#F8FAFC] animate-pulse" />
+              <div className="h-2 w-24 bg-[#F8FAFC] animate-pulse mt-2" />
             </div>
 
             {/* Role Skeleton */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] p-5">
+            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
-                <div className="h-3 w-12 bg-[#F5F5F0] animate-pulse" />
-                <div className="w-8 h-8 bg-[#FFEDED] animate-pulse" />
+                <div className="h-3 w-12 bg-[#F8FAFC] animate-pulse" />
+                <div className="w-8 h-8 bg-[#ECFDF5] animate-pulse" />
               </div>
-              <div className="h-8 w-16 bg-[#F5F5F0] animate-pulse" />
-              <div className="h-2 w-20 bg-[#F5F5F0] animate-pulse mt-2" />
+              <div className="h-8 w-16 bg-[#F8FAFC] animate-pulse" />
+              <div className="h-2 w-20 bg-[#F8FAFC] animate-pulse mt-2" />
             </div>
 
             {/* Transaction Status Skeleton */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] p-5">
+            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
-                <div className="h-3 w-24 bg-[#F5F5F0] animate-pulse" />
+                <div className="h-3 w-24 bg-[#F8FAFC] animate-pulse" />
                 <div className="w-8 h-8 bg-emerald-500/10 animate-pulse" />
               </div>
-              <div className="h-8 w-20 bg-[#F5F5F0] animate-pulse" />
-              <div className="h-2 w-28 bg-[#F5F5F0] animate-pulse mt-2" />
+              <div className="h-8 w-20 bg-[#F8FAFC] animate-pulse" />
+              <div className="h-2 w-28 bg-[#F8FAFC] animate-pulse mt-2" />
             </div>
 
             {/* Member Since Skeleton */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] p-5">
+            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
-                <div className="h-3 w-24 bg-[#F5F5F0] animate-pulse" />
+                <div className="h-3 w-24 bg-[#F8FAFC] animate-pulse" />
                 <div className="w-8 h-8 bg-purple-500/10 animate-pulse" />
               </div>
-              <div className="h-8 w-24 bg-[#F5F5F0] animate-pulse" />
-              <div className="h-2 w-28 bg-[#F5F5F0] animate-pulse mt-2" />
+              <div className="h-8 w-24 bg-[#F8FAFC] animate-pulse" />
+              <div className="h-2 w-28 bg-[#F8FAFC] animate-pulse mt-2" />
             </div>
           </>
         ) : (
           <>
             {/* Credits */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] p-5">
+            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#666666]">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
                   Credits
                 </span>
-                <div className="w-8 h-8 bg-[#FFEDED] flex items-center justify-center text-[#E60000]">
+                <div className="w-8 h-8 bg-[#ECFDF5] flex items-center justify-center text-[#059669]">
                   <LuCreditCard size={16} />
                 </div>
               </div>
-              <p className="text-2xl sm:text-3xl font-black text-[#E60000] tracking-tight">
+              <p className="text-2xl sm:text-3xl font-black text-[#059669] tracking-tight">
                 {user?.credits ?? 0}
               </p>
-              <p className="text-[10px] font-mono text-[#666666] mt-1">
+              <p className="text-[10px] font-mono text-[#64748B] mt-1">
                 {user?.credits < 50 ? "Running low" : "1 credit per txn"}
               </p>
             </div>
 
             {/* Role */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] p-5">
+            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#666666]">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
                   Role
                 </span>
-                <div className="w-8 h-8 bg-[#FFEDED] flex items-center justify-center text-[#E60000]">
+                <div className="w-8 h-8 bg-[#ECFDF5] flex items-center justify-center text-[#059669]">
                   <LuShield size={16} />
                 </div>
               </div>
               <p className={`text-2xl sm:text-3xl font-black tracking-tight ${
-                user?.role === "admin" ? "text-[#E60000]" : "text-[#666666]"
+                user?.role === "admin" ? "text-[#059669]" : "text-[#64748B]"
               }`}>
                 {user?.role?.toUpperCase() || "USER"}
               </p>
-              <p className="text-[10px] font-mono text-[#666666] mt-1">
+              <p className="text-[10px] font-mono text-[#64748B] mt-1">
                 {user?.role === "admin" ? "Full access" : "Standard access"}
               </p>
             </div>
 
             {/* Transaction Status */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] p-5">
+            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#666666]">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
                   Transactions
                 </span>
                 <div className="w-8 h-8 bg-emerald-500/10 flex items-center justify-center text-emerald-400">
@@ -247,22 +247,22 @@ const MyProfile = () => {
               }`}>
                 {user?.isTransactionAllowed ? "ACTIVE" : "LOCKED"}
               </p>
-              <p className="text-[10px] font-mono text-[#666666] mt-1">
+              <p className="text-[10px] font-mono text-[#64748B] mt-1">
                 {user?.isTransactionAllowed ? "Can add transactions" : "Blocked by admin"}
               </p>
             </div>
 
             {/* Member Since */}
-            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] p-5">
+            <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#666666]">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
                   Member Since
                 </span>
                 <div className="w-8 h-8 bg-purple-500/10 flex items-center justify-center text-purple-400">
                   <LuCalendar size={16} />
                 </div>
               </div>
-              <p className="text-2xl sm:text-3xl font-black text-[#000000] tracking-tight">
+              <p className="text-2xl sm:text-3xl font-black text-[#0F172A] tracking-tight">
                 {user?.createdAt
                   ? new Date(user.createdAt).toLocaleDateString("en-US", {
                       month: "short",
@@ -270,7 +270,7 @@ const MyProfile = () => {
                     })
                   : "—"}
               </p>
-              <p className="text-[10px] font-mono text-[#666666] mt-1">
+              <p className="text-[10px] font-mono text-[#64748B] mt-1">
                 Account creation date
               </p>
             </div>
@@ -279,56 +279,56 @@ const MyProfile = () => {
       </div>
 
       {/* Account Details */}
-      <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] overflow-hidden">
-        <div className="flex items-center gap-2 p-5 border-b border-[#D6D6D6]">
-          <LuSettings size={16} className="text-[#E60000]" />
-          <h2 className="text-sm font-bold text-[#000000] uppercase tracking-wider font-mono">
+      <div className="bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] overflow-hidden">
+        <div className="flex items-center gap-2 p-5 border-b border-[#E2E8F0]">
+          <LuSettings size={16} className="text-[#059669]" />
+          <h2 className="text-sm font-bold text-[#0F172A] uppercase tracking-wider font-mono">
             Account Details
           </h2>
         </div>
 
-        <div className="divide-y divide-[#D6D6D6]">
+        <div className="divide-y divide-[#E2E8F0]">
           {/* Full Name */}
-          <div className="flex items-center justify-between p-5 hover:bg-[#F5F5F0] transition-colors">
+          <div className="flex items-center justify-between p-5 hover:bg-[#ECFDF5] transition-colors">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-[#FFEDED] flex items-center justify-center text-[#E60000]">
+              <div className="w-9 h-9 bg-[#ECFDF5] flex items-center justify-center text-[#059669]">
                 <LuUser size={16} />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#000000]">Full Name</p>
-                <p className="text-[10px] font-mono text-[#666666] uppercase tracking-wider">Managed via Clerk</p>
+                <p className="text-sm font-semibold text-[#0F172A]">Full Name</p>
+                <p className="text-[10px] font-mono text-[#64748B] uppercase tracking-wider">Managed via Clerk</p>
               </div>
             </div>
-            <span className="text-sm text-[#666666] font-medium">
+            <span className="text-sm text-[#64748B] font-medium">
               {user?.fullName || "—"}
             </span>
           </div>
 
           {/* Email */}
-          <div className="flex items-center justify-between p-5 hover:bg-[#F5F5F0] transition-colors">
+          <div className="flex items-center justify-between p-5 hover:bg-[#ECFDF5] transition-colors">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-[#FFEDED] flex items-center justify-center text-[#E60000]">
+              <div className="w-9 h-9 bg-[#ECFDF5] flex items-center justify-center text-[#059669]">
                 <LuMail size={16} />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#000000]">Email Address</p>
-                <p className="text-[10px] font-mono text-[#666666] uppercase tracking-wider">Managed via Clerk</p>
+                <p className="text-sm font-semibold text-[#0F172A]">Email Address</p>
+                <p className="text-[10px] font-mono text-[#64748B] uppercase tracking-wider">Managed via Clerk</p>
               </div>
             </div>
-           <span className="text-sm text-[#666666] font-mono break-all line-clamp-2">
+           <span className="text-sm text-[#64748B] font-mono break-all line-clamp-2">
   {user?.email || "—"}
 </span>
           </div>
 
           {/* Security */}
-          <div className="flex items-center justify-between p-5 hover:bg-[#F5F5F0] transition-colors">
+          <div className="flex items-center justify-between p-5 hover:bg-[#ECFDF5] transition-colors">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 bg-purple-500/10 flex items-center justify-center text-purple-400">
                 <LuShield size={16} />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#000000]">Security</p>
-                <p className="text-[10px] font-mono text-[#666666] uppercase tracking-wider">Password, 2FA, Sessions</p>
+                <p className="text-sm font-semibold text-[#0F172A]">Security</p>
+                <p className="text-[10px] font-mono text-[#64748B] uppercase tracking-wider">Password, 2FA, Sessions</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -351,8 +351,8 @@ const MyProfile = () => {
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5">
           <div>
-            <p className="text-sm font-semibold text-[#000000]">Delete Account &amp; Data</p>
-            <p className="text-xs text-[#666666] mt-1 max-w-xl">
+            <p className="text-sm font-semibold text-[#0F172A]">Delete Account &amp; Data</p>
+            <p className="text-xs text-[#64748B] mt-1 max-w-xl">
               Permanently delete your Kashly account, transactions, budgets, income goals, and notifications. This action cannot be undone.
             </p>
           </div>

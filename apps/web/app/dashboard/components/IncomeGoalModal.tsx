@@ -143,24 +143,24 @@ const IncomeGoalModal: React.FC<IncomeGoalModalProps> = ({
           aria-modal="true"
           aria-labelledby="income-goal-modal-title"
           tabIndex={-1}
-          className="pointer-events-auto my-auto w-full max-w-md bg-[#FFFFFF] border border-[#D6D6D6] shadow-2xl overflow-y-auto overflow-x-hidden max-h-[calc(100dvh-2rem)]"
+          className="pointer-events-auto my-auto w-full max-w-md bg-[#FFFFFF] border border-[#E2E8F0] shadow-2xl overflow-y-auto overflow-x-hidden max-h-[calc(100dvh-2rem)]"
         >
-          <div className="flex items-center justify-between px-6 py-5 border-b border-[#D6D6D6]">
+          <div className="flex items-center justify-between px-6 py-5 border-b border-[#E2E8F0]">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#FFEDED] border border-[#E60000]/20 text-[10px] font-mono tracking-wide text-[#E60000] mb-1">
-                <span className="w-1.5 h-1.5 bg-[#E60000] animate-pulse" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#ECFDF5] border border-[#059669]/20 text-[10px] font-mono tracking-wide text-[#059669] mb-1">
+                <span className="w-1.5 h-1.5 bg-[#059669] animate-pulse" />
                 INCOME GOAL
               </div>
               <h2
                 id="income-goal-modal-title"
-                className="text-xl font-bold text-[#000000]"
+                className="text-xl font-bold text-[#0F172A]"
               >
                 {editingGoalId ? "Edit Income Goal" : "Set Income Goal"}
               </h2>
             </div>
             <button
               onClick={onClose}
-              className="p-2 rounded-full text-[#666666] hover:text-[#000000] hover:bg-[#F5F5F0] transition-colors cursor-pointer"
+              className="p-2 rounded-full text-[#64748B] hover:text-[#0F172A] hover:bg-[#ECFDF5] transition-colors cursor-pointer"
             >
               <FiX className="w-5 h-5" />
             </button>
@@ -168,11 +168,11 @@ const IncomeGoalModal: React.FC<IncomeGoalModalProps> = ({
 
           <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-4">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#666666] mb-2">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#64748B] mb-2">
                 Goal Amount (৳)
               </label>
               <div className="relative">
-                <FiTarget className="absolute left-3.5 top-3.5 text-[#666666]" />
+                <FiTarget className="absolute left-3.5 top-3.5 text-[#64748B]" />
                 <input
                   type="number"
                   placeholder="Enter monthly income goal"
@@ -183,7 +183,7 @@ const IncomeGoalModal: React.FC<IncomeGoalModalProps> = ({
                       message: "Amount must be greater than 0",
                     },
                   })}
-                  className="w-full pl-10 pr-4 py-3 border border-[#D6D6D6] bg-[#F5F5F0] text-[#000000] font-mono placeholder:text-[#666666] focus:outline-none focus:border-[#E60000]/60 transition-colors"
+                  className="w-full pl-10 pr-4 py-3 border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] font-mono placeholder:text-[#64748B] focus:outline-none focus:border-[#059669]/60 transition-colors"
                 />
               </div>
               {errors.goalAmount && (
@@ -195,18 +195,18 @@ const IncomeGoalModal: React.FC<IncomeGoalModalProps> = ({
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#666666] mb-2">
+                <label className="block text-xs font-mono uppercase tracking-wider text-[#64748B] mb-2">
                   Month
                 </label>
                 <select
                   {...register("month", { required: "Month is required" })}
-                  className="w-full px-4 py-3 border border-[#D6D6D6] bg-[#F5F5F0] text-[#000000] focus:outline-none focus:border-[#E60000]/60 transition-colors cursor-pointer"
+                  className="w-full px-4 py-3 border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] focus:outline-none focus:border-[#059669]/60 transition-colors cursor-pointer"
                 >
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((month) => (
                     <option
                       key={month}
                       value={month}
-                      className="bg-[#FFFFFF] text-[#000000]"
+                      className="bg-[#FFFFFF] text-[#0F172A]"
                     >
                       {new Date(0, month - 1).toLocaleString("default", {
                         month: "long",
@@ -222,7 +222,7 @@ const IncomeGoalModal: React.FC<IncomeGoalModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#666666] mb-2">
+                <label className="block text-xs font-mono uppercase tracking-wider text-[#64748B] mb-2">
                   Year
                 </label>
                 <input
@@ -235,7 +235,7 @@ const IncomeGoalModal: React.FC<IncomeGoalModalProps> = ({
                       message: "Year cannot be in the past",
                     },
                   })}
-                  className="w-full px-4 py-3 border border-[#D6D6D6] bg-[#F5F5F0] text-[#000000] font-mono placeholder:text-[#666666] focus:outline-none focus:border-[#E60000]/60 transition-colors"
+                  className="w-full px-4 py-3 border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] font-mono placeholder:text-[#64748B] focus:outline-none focus:border-[#059669]/60 transition-colors"
                 />
                 {errors.year && (
                   <p className="text-rose-400 text-xs mt-1.5">
@@ -246,16 +246,16 @@ const IncomeGoalModal: React.FC<IncomeGoalModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#666666] mb-2">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#64748B] mb-2">
                 Reference Note (Optional)
               </label>
               <div className="relative">
-                <FiEdit3 className="absolute left-3.5 top-3.5 text-[#666666]" />
+                <FiEdit3 className="absolute left-3.5 top-3.5 text-[#64748B]" />
                 <textarea
                   rows={3}
                   placeholder="Add a reference note..."
                   {...register("note")}
-                  className="w-full pl-10 pr-4 py-3 border border-[#D6D6D6] bg-[#F5F5F0] text-[#000000] placeholder:text-[#666666] focus:outline-none focus:border-[#E60000]/60 transition-colors resize-none"
+                  className="w-full pl-10 pr-4 py-3 border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] placeholder:text-[#64748B] focus:outline-none focus:border-[#059669]/60 transition-colors resize-none"
                 />
               </div>
             </div>
@@ -264,14 +264,14 @@ const IncomeGoalModal: React.FC<IncomeGoalModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 px-4 py-3 font-semibold border border-[#D6D6D6] bg-[#F5F5F0] text-[#666666] hover:bg-[#F5F5F0] hover:text-[#000000] transition-colors cursor-pointer"
+                className="flex-1 px-4 py-3 font-semibold border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] hover:bg-[#ECFDF5] hover:text-[#0F172A] transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isLoading}
-                className="flex-1 px-4 py-3 font-semibold bg-[#E60000] text-white hover:bg-[#B30000] hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all cursor-pointer disabled:opacity-50"
+                className="flex-1 px-4 py-3 font-semibold bg-[#059669] text-white hover:bg-[#047857] hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all cursor-pointer disabled:opacity-50"
               >
                 {isLoading
                   ? "Saving..."

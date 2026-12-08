@@ -7,64 +7,64 @@ export function FeaturesSection() {
     <section id="features" className="w-full py-16 md:py-24 px-4 relative z-10">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#000000]">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#0F172A]">
             Powerful Core Features
           </h2>
-          <p className="text-[#666666] text-sm mt-2">Everything you need to control your cash flow</p>
+          <p className="text-[#64748B] text-sm mt-2">Everything you need to control your cash flow</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Core Financial Tracking */}
-          <div className="p-8 bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] hover:border-[#E60000]/40 transition-all duration-300 group">
-            <div className="w-12 h-12 bg-[#FFEDED] flex items-center justify-center text-[#E60000] mb-6 group-hover:scale-110 transition-transform">
+          <div className="p-8 bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] hover:border-[#059669]/40 transition-all duration-300 group">
+            <div className="w-12 h-12 bg-[#ECFDF5] flex items-center justify-center text-[#059669] mb-6 group-hover:scale-110 transition-transform">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
               </svg>
             </div>
-            <h3 className="text-xl font-semibold mb-4 text-[#000000]">Core Financial Tracking</h3>
-            <ul className="space-y-3 text-sm text-[#666666]">
+            <h3 className="text-xl font-semibold mb-4 text-[#0F172A]">Core Financial Tracking</h3>
+            <ul className="space-y-3 text-sm text-[#64748B]">
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[#E60000]" />
+                <span className="w-1.5 h-1.5 bg-[#059669]" />
                 Track income and expenses with pinpoint accuracy
               </li>
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[#E60000]" />
+                <span className="w-1.5 h-1.5 bg-[#059669]" />
                 Review categorized transaction history seamlessly
               </li>
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[#E60000]" />
+                <span className="w-1.5 h-1.5 bg-[#059669]" />
                 Measure monthly and yearly performance metrics
               </li>
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[#E60000]" />
+                <span className="w-1.5 h-1.5 bg-[#059669]" />
                 Maintain a unified, clear financial overview
               </li>
             </ul>
           </div>
 
           {/* Security */}
-          <div className="p-8 bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] hover:border-[#E60000]/40 transition-all duration-300 group">
-            <div className="w-12 h-12 bg-[#FFEDED] flex items-center justify-center text-[#E60000] mb-6 group-hover:scale-110 transition-transform">
+          <div className="p-8 bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] hover:border-[#059669]/40 transition-all duration-300 group">
+            <div className="w-12 h-12 bg-[#ECFDF5] flex items-center justify-center text-[#059669] mb-6 group-hover:scale-110 transition-transform">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
             </div>
-            <h3 className="text-xl font-semibold mb-4 text-[#000000]">Secure and Dependable</h3>
-            <ul className="space-y-3 text-sm text-[#666666]">
+            <h3 className="text-xl font-semibold mb-4 text-[#0F172A]">Secure and Dependable</h3>
+            <ul className="space-y-3 text-sm text-[#64748B]">
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[#E60000]" />
+                <span className="w-1.5 h-1.5 bg-[#059669]" />
                 Protected authentication & session handling
               </li>
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[#E60000]" />
+                <span className="w-1.5 h-1.5 bg-[#059669]" />
                 Security-first backend architecture
               </li>
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[#E60000]" />
+                <span className="w-1.5 h-1.5 bg-[#059669]" />
                 Straightforward interface designed for daily use
               </li>
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[#E60000]" />
+                <span className="w-1.5 h-1.5 bg-[#059669]" />
                 Built for consistent long-term tracking
               </li>
             </ul>

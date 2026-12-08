@@ -6,9 +6,9 @@ import { LuHouse, LuArrowLeft, LuSearch } from "react-icons/lu";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-[#000000] p-4 relative overflow-hidden">
+    <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] text-[#0F172A] p-4 relative overflow-hidden">
       {/* Background Effects */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#E60000]/5 blur-[140px] pointer-events-none rounded-full" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#059669]/5 blur-[140px] pointer-events-none rounded-full" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[400px] bg-rose-500/5 blur-[160px] pointer-events-none rounded-full" />
 
       <div className="relative z-10 max-w-2xl w-full text-center space-y-8">
@@ -31,11 +31,11 @@ export default function NotFound() {
             PAGE NOT FOUND
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#000000]">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
             Oops! Page Lost in Space
           </h2>
 
-          <p className="text-base sm:text-lg text-[#666666] max-w-md mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-[#64748B] max-w-md mx-auto leading-relaxed">
             The page you're looking for doesn't exist or has been moved. Let's get you back on track.
           </p>
         </div>
@@ -44,7 +44,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#E60000] text-white font-semibold hover:bg-[#B30000] hover:shadow-[0_0_25px_rgba(16,185,129,0.4)] transition-all duration-300 transform active:scale-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#059669] text-white font-semibold hover:bg-[#047857] hover:shadow-[0_0_25px_rgba(16,185,129,0.4)] transition-all duration-300 transform active:scale-95"
           >
             <LuHouse className="w-5 h-5" />
             <span>Go Home</span>
@@ -52,7 +52,7 @@ export default function NotFound() {
 
           <button
             onClick={() => window.history.back()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#F5F5F0] hover:bg-[#F5F5F0] text-zinc-200 hover:text-[#000000] border border-[#D6D6D6] hover:border-[#D6D6D6] font-medium backdrop-blur-md transition-all duration-300 transform active:scale-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#F8FAFC] hover:bg-[#ECFDF5] text-zinc-200 hover:text-[#0F172A] border border-[#E2E8F0] hover:border-[#E2E8F0] font-medium backdrop-blur-md transition-all duration-300 transform active:scale-95"
           >
             <LuArrowLeft className="w-5 h-5" />
             <span>Go Back</span>
@@ -60,26 +60,26 @@ export default function NotFound() {
         </div>
 
         {/* Helpful Links */}
-        <div className="pt-8 border-t border-[#D6D6D6]">
-          <p className="text-xs text-[#666666] mb-4 font-mono uppercase tracking-wider">
+        <div className="pt-8 border-t border-[#E2E8F0]">
+          <p className="text-xs text-[#64748B] mb-4 font-mono uppercase tracking-wider">
             Quick Links
           </p>
           <div className="flex flex-wrap items-center justify-center gap-6">
             <Link
               href="/dashboard"
-              className="text-sm text-[#666666] hover:text-[#E60000] transition-colors"
+              className="text-sm text-[#64748B] hover:text-[#059669] transition-colors"
             >
               Dashboard
             </Link>
             <Link
               href="/dashboard/wallet"
-              className="text-sm text-[#666666] hover:text-[#E60000] transition-colors"
+              className="text-sm text-[#64748B] hover:text-[#059669] transition-colors"
             >
               Wallet
             </Link>
             <Link
               href="/dashboard/budgets"
-              className="text-sm text-[#666666] hover:text-[#E60000] transition-colors"
+              className="text-sm text-[#64748B] hover:text-[#059669] transition-colors"
             >
               Budgets
             </Link>

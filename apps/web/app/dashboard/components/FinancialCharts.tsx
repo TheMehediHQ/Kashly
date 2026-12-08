@@ -33,8 +33,8 @@ interface AnalyticsData {
 }
 
 const DONUT_COLORS = [
-  "#E60000",
-  "#E60000",
+  "#059669",
+  "#059669",
   "#F43F5E",
   "#F59E0B",
   "#38BDF8",
@@ -74,8 +74,8 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
   if (loading) {
     return (
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        <div className="lg:col-span-3 h-72 bg-[#FFFFFF] border border-[#D6D6D6] p-5 animate-pulse" />
-        <div className="lg:col-span-2 h-72 bg-[#FFFFFF] border border-[#D6D6D6] p-5 animate-pulse" />
+        <div className="lg:col-span-3 h-72 bg-[#FFFFFF] border border-[#E2E8F0] p-5 animate-pulse" />
+        <div className="lg:col-span-2 h-72 bg-[#FFFFFF] border border-[#E2E8F0] p-5 animate-pulse" />
       </div>
     );
   }
@@ -136,21 +136,21 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
       {/* 6-Month Cash Flow Bar Chart */}
-      <div className="lg:col-span-3 bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] p-5 flex flex-col justify-between">
+      <div className="lg:col-span-3 bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5 flex flex-col justify-between">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div className="flex items-center gap-2">
-            <LuChartColumn size={16} className="text-[#E60000]" />
-            <h2 className="text-sm font-bold text-[#000000] uppercase tracking-wider font-mono">
+            <LuChartColumn size={16} className="text-[#059669]" />
+            <h2 className="text-sm font-bold text-[#0F172A] uppercase tracking-wider font-mono">
               6-Month Cash Flow
             </h2>
           </div>
 
           <div className="flex items-center gap-4 text-[11px] font-mono">
-            <span className="inline-flex items-center gap-1.5 text-[#666666]">
-              <span className="w-2.5 h-2.5 bg-[#E60000]" />
+            <span className="inline-flex items-center gap-1.5 text-[#64748B]">
+              <span className="w-2.5 h-2.5 bg-[#059669]" />
               Income
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[#666666]">
+            <span className="inline-flex items-center gap-1.5 text-[#64748B]">
               <span className="w-2.5 h-2.5 bg-rose-500" />
               Expense
             </span>
@@ -159,7 +159,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
                 totals.savingsRate >= 20
                   ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                   : totals.savingsRate > 0
-                    ? "bg-[#FFEDED] text-[#E60000] border-[#E60000]/30"
+                    ? "bg-[#ECFDF5] text-[#059669] border-[#059669]/30"
                     : "bg-rose-500/10 text-rose-400 border-rose-500/30"
               }`}
             >
@@ -169,7 +169,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
         </div>
 
         {/* Bars */}
-        <div className="relative h-48 flex items-end justify-between gap-2 sm:gap-4 pt-6 border-b border-[#D6D6D6] pb-2">
+        <div className="relative h-48 flex items-end justify-between gap-2 sm:gap-4 pt-6 border-b border-[#E2E8F0] pb-2">
           {monthlyTrend.map((item, idx) => {
             const incomePct = Math.round((item.income / maxTrendValue) * 100);
             const expensePct = Math.round((item.expense / maxTrendValue) * 100);
@@ -184,11 +184,11 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
               >
                 {/* Tooltip */}
                 {isHovered && (
-                  <div className="absolute -top-12 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-[#FFFFFF] border border-[#D6D6D6] px-3 py-1.5 text-[10px] font-mono shadow-xl pointer-events-none">
-                    <p className="text-[#000000] font-bold mb-0.5">
+                  <div className="absolute -top-12 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-[#FFFFFF] border border-[#E2E8F0] px-3 py-1.5 text-[10px] font-mono shadow-xl pointer-events-none">
+                    <p className="text-[#0F172A] font-bold mb-0.5">
                       {item.label} {item.year}
                     </p>
-                    <p className="text-[#E60000]">In: {formatBDT(item.income)}</p>
+                    <p className="text-[#059669]">In: {formatBDT(item.income)}</p>
                     <p className="text-rose-400">Out: {formatBDT(item.expense)}</p>
                   </div>
                 )}
@@ -198,8 +198,8 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
                     style={{ height: `${Math.max(incomePct, item.income > 0 ? 6 : 2)}%` }}
                     className={`w-3 sm:w-4 transition-all duration-300 ${
                       item.income > 0
-                        ? "bg-[#E60000] group-hover:shadow-[0_0_12px_rgba(16,185,129,0.4)]"
-                        : "bg-[#F5F5F0]"
+                        ? "bg-[#059669] group-hover:shadow-[0_0_12px_rgba(16,185,129,0.4)]"
+                        : "bg-[#F8FAFC]"
                     }`}
                   />
                   <div
@@ -207,7 +207,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
                     className={`w-3 sm:w-4 transition-all duration-300 ${
                       item.expense > 0
                         ? "bg-rose-500 group-hover:shadow-[0_0_12px_rgba(244,63,94,0.4)]"
-                        : "bg-[#F5F5F0]"
+                        : "bg-[#F8FAFC]"
                     }`}
                   />
                 </div>
@@ -221,7 +221,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
           {monthlyTrend.map((item) => (
             <div
               key={`lbl-${item.year}-${item.month}`}
-              className="flex-1 text-center text-[10px] font-mono text-[#666666] uppercase"
+              className="flex-1 text-center text-[10px] font-mono text-[#64748B] uppercase"
             >
               {item.label}
             </div>
@@ -230,15 +230,15 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
       </div>
 
       {/* Category Spending Breakdown Donut */}
-      <div className="lg:col-span-2 bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] p-5 flex flex-col justify-between">
+      <div className="lg:col-span-2 bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] p-5 flex flex-col justify-between">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <LuChartPie size={16} className="text-[#E60000]" />
-            <h2 className="text-sm font-bold text-[#000000] uppercase tracking-wider font-mono">
+            <LuChartPie size={16} className="text-[#059669]" />
+            <h2 className="text-sm font-bold text-[#0F172A] uppercase tracking-wider font-mono">
               Spending Breakdown
             </h2>
           </div>
-          <span className="text-[10px] font-mono text-[#666666]">
+          <span className="text-[10px] font-mono text-[#64748B]">
             This Month
           </span>
         </div>
@@ -246,7 +246,7 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
         {donutItems.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center py-8 text-center">
             <LuTrendingUp size={28} className="text-zinc-600 mb-2" />
-            <p className="text-xs text-[#666666]">
+            <p className="text-xs text-[#64748B]">
               No expense data recorded for this month yet.
             </p>
           </div>
@@ -279,10 +279,10 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
                 ))}
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
-                <span className="text-[9px] font-mono uppercase text-[#666666]">
+                <span className="text-[9px] font-mono uppercase text-[#64748B]">
                   Spent
                 </span>
-                <span className="text-xs font-extrabold font-mono text-[#000000] truncate max-w-[84px]">
+                <span className="text-xs font-extrabold font-mono text-[#0F172A] truncate max-w-[84px]">
                   {formatBDT(totals.expense)}
                 </span>
               </div>
@@ -302,11 +302,11 @@ const FinancialCharts: React.FC<FinancialChartsProps> = ({ refreshKey = 0 }) => 
                         />
                         <span className="truncate">{item.category}</span>
                       </span>
-                      <span className="font-mono text-[11px] text-[#666666] shrink-0">
+                      <span className="font-mono text-[11px] text-[#64748B] shrink-0">
                         {item.percentage}%
                       </span>
                     </div>
-                    <div className="h-1.5 w-full bg-[#F5F5F0] overflow-hidden">
+                    <div className="h-1.5 w-full bg-[#F8FAFC] overflow-hidden">
                       <div
                         className="h-full transition-all duration-500"
                         style={{

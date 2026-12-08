@@ -61,10 +61,10 @@ export function PricingSection() {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#000000] mb-2">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#0F172A] mb-2">
             Simple, Transparent Pricing
           </h2>
-          <p className="text-[#666666] text-sm max-w-md mx-auto">
+          <p className="text-[#64748B] text-sm max-w-md mx-auto">
             Choose the credit pack that fits your needs. No hidden fees, no subscriptions.
           </p>
         </div>
@@ -76,14 +76,14 @@ export function PricingSection() {
               key={index}
               className={`relative backdrop-blur-xl p-6 transition-all duration-300 ${
                 plan.popular
-                  ? "bg-gradient-to-br from-[#E60000]/10 via-[#FFFFFF] to-[#FFFFFF] border-2 border-[#E60000]/40 shadow-[0_0_30px_rgba(16,185,129,0.15)]"
-                  :"bg-[#FFFFFF] shadow-[4px_4px_0px_#D6D6D6] border border-[#D6D6D6] hover:border-[#D6D6D6]"
+                  ? "bg-gradient-to-br from-[#059669]/10 via-[#FFFFFF] to-[#FFFFFF] border-2 border-[#059669]/40 shadow-[0_0_30px_rgba(16,185,129,0.15)]"
+                  :"bg-[#FFFFFF] shadow-[4px_4px_0px_#E2E8F0] border border-[#E2E8F0] hover:border-[#E2E8F0]"
               }`}
             >
               {/* Popular Badge */}
               {plan.popular && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <div className="px-4 py-1 bg-[#E60000] text-white text-xs font-bold uppercase tracking-wider">
+                  <div className="px-4 py-1 bg-[#059669] text-white text-xs font-bold uppercase tracking-wider">
                     Most Popular
                   </div>
                 </div>
@@ -91,27 +91,27 @@ export function PricingSection() {
 
               {/* Plan Header */}
               <div className="text-center mb-6">
-                <h3 className="text-xl font-bold text-[#000000] mb-2">
+                <h3 className="text-xl font-bold text-[#0F172A] mb-2">
                   {plan.name}
                 </h3>
-                <p className="text-xs text-[#666666] mb-4">{plan.description}</p>
+                <p className="text-xs text-[#64748B] mb-4">{plan.description}</p>
                 
                 {/* Price */}
                 <div className="flex items-baseline justify-center gap-1 mb-2">
-                  <span className="text-4xl font-black text-[#000000]">$</span>
+                  <span className="text-4xl font-black text-[#0F172A]">$</span>
                   <span className={`text-5xl font-black ${
-                    plan.popular ? "text-[#E60000]" : "text-white"
+                    plan.popular ? "text-[#059669]" : "text-white"
                   }`}>
                     {plan.price}
                   </span>
                 </div>
                 
                 {/* Credits */}
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F5F5F0] border border-[#D6D6D6]">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0]">
                   <LuZap className={`w-4 h-4 ${
-                    plan.popular ? "text-[#E60000]" : "text-[#666666]"
+                    plan.popular ? "text-[#059669]" : "text-[#64748B]"
                   }`} />
-                  <span className="text-sm font-bold text-[#000000]">
+                  <span className="text-sm font-bold text-[#0F172A]">
                     {plan.credits} Credits
                   </span>
                 </div>
@@ -123,12 +123,12 @@ export function PricingSection() {
                   <li key={featureIndex} className="flex items-start gap-3">
                     <div className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center ${
                       plan.popular
-                        ? "bg-[#E60000]/20 text-[#E60000]"
-                        : "bg-[#F5F5F0] text-[#666666]"
+                        ? "bg-[#059669]/20 text-[#059669]"
+                        : "bg-[#F8FAFC] text-[#64748B]"
                     }`}>
                       <LuCheck className="w-3 h-3" />
                     </div>
-                    <span className="text-sm text-[#666666]">{feature}</span>
+                    <span className="text-sm text-[#64748B]">{feature}</span>
                   </li>
                 ))}
               </ul>
@@ -138,8 +138,8 @@ export function PricingSection() {
                 onClick={() => handleGetStarted(plan.credits, plan.price)}
                 className={`w-full py-3 font-semibold text-sm transition-all duration-300 cursor-pointer ${
                   plan.popular
-                    ? "bg-[#E60000] text-black hover:bg-[#B30000] hover:shadow-[0_0_20px_rgba(16,185,129,0.3)]"
-                    : "bg-[#F5F5F0] border border-[#D6D6D6] text-white hover:bg-[#F5F5F0] hover:border-[#D6D6D6]"
+                    ? "bg-[#059669] text-black hover:bg-[#047857] hover:shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                    : "bg-[#F8FAFC] border border-[#E2E8F0] text-white hover:bg-[#ECFDF5] hover:border-[#E2E8F0]"
                 }`}
               >
                 Get Started
@@ -150,7 +150,7 @@ export function PricingSection() {
 
         {/* Footer Note */}
         <div className="text-center mt-8">
-          <p className="text-xs text-[#666666] font-mono">
+          <p className="text-xs text-[#64748B] font-mono">
             One-time payment • No subscription • Instant credit delivery
           </p>
         </div>

@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
-/* Light theme defaults (lwhh.org palette) */
+/* Fresh Emerald & Crisp White theme */
 html {
   color-scheme: light;
-  --background: #FFFFFF;
-  --foreground: #000000;
-  --muted-foreground: #666666;
-  --border: #D6D6D6;
-  --card-bg: #F5F5F0;
-  --hover-bg: #FFEDED;
-  --primary: #E60000;
-  --primary-dark: #B30000;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --muted-foreground: #64748B;
+  --border: #E2E8F0;
+  --card-bg: #FFFFFF;
+  --hover-bg: #ECFDF5;
+  --primary: #059669;
+  --primary-dark: #047857;
 }
 
 /* Base styles */

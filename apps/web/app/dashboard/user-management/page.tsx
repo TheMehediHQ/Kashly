@@ -168,31 +168,31 @@ const UserManagement = () => {
   );
 
   return (
-    <div className="w-full min-h-screen text-[#000000] space-y-6 sm:space-y-8 p-3 sm:p-6 lg:p-8">
+    <div className="w-full min-h-screen text-[#0F172A] space-y-6 sm:space-y-8 p-3 sm:p-6 lg:p-8">
       {/* Header */}
-      <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-6 border-b border-[#D6D6D6]">
+      <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-6 border-b border-[#E2E8F0]">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFEDED] border border-[#E60000]/20 text-xs font-mono tracking-wide text-[#E60000] mb-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#E60000] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#ECFDF5] border border-[#059669]/20 text-xs font-mono tracking-wide text-[#059669] mb-2.5">
+            <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse" />
             ADMIN CONSOLE
           </div>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#000000]">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#0F172A]">
             User Management
           </h1>
-          <p className="text-xs sm:text-sm text-[#666666] mt-1">
+          <p className="text-xs sm:text-sm text-[#64748B] mt-1">
             Control permissions, manage credits, and monitor system accounts.
           </p>
         </div>
 
         {/* Search Control */}
         <div className="relative group w-full md:w-80">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#666666] group-focus-within:text-[#E60000] transition-colors" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B] group-focus-within:text-[#059669] transition-colors" />
           <input
             type="text"
             placeholder="Search by name or email..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-[#F5F5F0] border border-[#D6D6D6] text-[#000000] placeholder:text-[#666666] text-xs sm:text-sm focus:outline-none focus:border-[#E60000]/60 transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] placeholder:text-[#64748B] text-xs sm:text-sm focus:outline-none focus:border-[#059669]/60 transition-colors"
           />
         </div>
       </header>
@@ -204,29 +204,29 @@ const UserManagement = () => {
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="p-5 bg-[#FFFFFF] border border-[#D6D6D6] space-y-4 shadow-[4px_4px_0px_#D6D6D6] animate-pulse"
+                className="p-5 bg-[#FFFFFF] border border-[#E2E8F0] space-y-4 shadow-[4px_4px_0px_#E2E8F0] animate-pulse"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-11 w-11 bg-[#F5F5F0] shrink-0" />
+                    <div className="h-11 w-11 bg-[#F8FAFC] shrink-0" />
                     <div className="min-w-0 space-y-2">
-                      <div className="h-4 w-32 bg-[#F5F5F0]" />
-                      <div className="h-3 w-40 bg-[#F5F5F0]" />
+                      <div className="h-4 w-32 bg-[#F8FAFC]" />
+                      <div className="h-3 w-40 bg-[#F8FAFC]" />
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <div className="p-2.5 bg-[#F5F5F0]" />
-                    <div className="p-2.5 bg-[#F5F5F0]" />
+                    <div className="p-2.5 bg-[#F8FAFC]" />
+                    <div className="p-2.5 bg-[#F8FAFC]" />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-[#D6D6D6]">
-                  <div className="h-6 w-20 bg-[#F5F5F0]" />
-                  <div className="h-6 w-16 bg-[#F5F5F0]" />
+                <div className="flex items-center justify-between pt-3 border-t border-[#E2E8F0]">
+                  <div className="h-6 w-20 bg-[#F8FAFC]" />
+                  <div className="h-6 w-16 bg-[#F8FAFC]" />
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-[#D6D6D6]">
-                  <div className="h-6 w-24 rounded-full bg-[#F5F5F0]" />
+                <div className="flex items-center justify-between pt-3 border-t border-[#E2E8F0]">
+                  <div className="h-6 w-24 rounded-full bg-[#F8FAFC]" />
                 </div>
               </div>
             ))}
@@ -235,21 +235,21 @@ const UserManagement = () => {
           filteredUsers.map((user) => (
             <div
               key={user._id}
-              className="p-5 bg-[#FFFFFF] border border-[#D6D6D6] space-y-4 shadow-[4px_4px_0px_#D6D6D6]"
+              className="p-5 bg-[#FFFFFF] border border-[#E2E8F0] space-y-4 shadow-[4px_4px_0px_#E2E8F0]"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="h-11 w-11 bg-[#FFEDED] border border-[#E60000]/20 text-[#E60000] flex items-center justify-center font-bold text-base shrink-0">
+                  <div className="h-11 w-11 bg-[#ECFDF5] border border-[#059669]/20 text-[#059669] flex items-center justify-center font-bold text-base shrink-0">
                     {user.fullName.charAt(0)}
                   </div>
                   <div className="min-w-0">
-                    <div className="text-sm font-bold text-[#000000] flex items-center gap-1.5 truncate">
+                    <div className="text-sm font-bold text-[#0F172A] flex items-center gap-1.5 truncate">
                       <span className="truncate">{user.fullName}</span>
                       {user.isVerified && (
-                        <CheckCircle2 size={14} className="text-[#E60000] shrink-0" />
+                        <CheckCircle2 size={14} className="text-[#059669] shrink-0" />
                       )}
                     </div>
-                    <div className="text-xs text-[#666666] font-mono truncate">
+                    <div className="text-xs text-[#64748B] font-mono truncate">
                       {user.email}
                     </div>
                   </div>
@@ -260,7 +260,7 @@ const UserManagement = () => {
                       setSelectedUser(user);
                       setIsModalOpen(true);
                     }}
-                    className="p-2.5 bg-[#E60000] text-white hover:bg-[#B30000] transition-all cursor-pointer"
+                    className="p-2.5 bg-[#059669] text-white hover:bg-[#047857] transition-all cursor-pointer"
                     title="Add Credits"
                   >
                     <Plus size={18} strokeWidth={2.5} />
@@ -275,10 +275,10 @@ const UserManagement = () => {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-[#D6D6D6]">
+              <div className="flex items-center justify-between pt-3 border-t border-[#E2E8F0]">
                 <div className="flex items-center gap-2 font-mono text-xs">
-                  <span className="text-[#666666]">Credits:</span>
-                  <span className="px-2.5 py-1 bg-[#F5F5F0] border border-[#D6D6D6] text-[#E60000] font-bold">
+                  <span className="text-[#64748B]">Credits:</span>
+                  <span className="px-2.5 py-1 bg-[#F8FAFC] border border-[#E2E8F0] text-[#059669] font-bold">
                     {user.credits}
                   </span>
                 </div>
@@ -287,8 +287,8 @@ const UserManagement = () => {
                   onClick={() => handleRoleToggle(user._id, user.role)}
                   className={`flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
                     user.role === "admin"
-                      ? "bg-[#FFEDED] border border-[#E60000]/30 text-[#E60000] hover:bg-[#E60000]/20"
-                      : "bg-[#F5F5F0] border border-[#D6D6D6] text-[#666666] hover:bg-[#F5F5F0]"
+                      ? "bg-[#ECFDF5] border border-[#059669]/30 text-[#059669] hover:bg-[#059669]/20"
+                      : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] hover:bg-[#ECFDF5]"
                   }`}
                   title={user.role === "admin" ? "Remove admin" : "Make admin"}
                 >
@@ -297,15 +297,15 @@ const UserManagement = () => {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-[#D6D6D6]">
+              <div className="flex items-center justify-between pt-3 border-t border-[#E2E8F0]">
                 <div className="flex items-center gap-3">
-                  <span className={`text-[10px] font-mono uppercase tracking-wider ${user.isTransactionAllowed ? "text-[#E60000]" : "text-[#666666]"}`}>
+                  <span className={`text-[10px] font-mono uppercase tracking-wider ${user.isTransactionAllowed ? "text-[#059669]" : "text-[#64748B]"}`}>
                     {user.isTransactionAllowed ? "Active" : "Locked"}
                   </span>
                   <button
                     onClick={() => handleToggleStatus(user._id, user.isTransactionAllowed)}
                     className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer ${
-                      user.isTransactionAllowed ? "bg-[#E60000]" : "bg-[#F5F5F0]"
+                      user.isTransactionAllowed ? "bg-[#059669]" : "bg-[#F8FAFC]"
                     }`}
                   >
                     <span
@@ -319,75 +319,75 @@ const UserManagement = () => {
             </div>
           ))
         ) : (
-          <div className="border border-dashed border-[#D6D6D6] bg-[#F5F5F0] p-8 text-center text-[#666666]">
-            <p className="text-sm font-bold text-[#000000]">No users found</p>
-            <p className="text-xs text-[#666666] mt-1">Try adjusting your search criteria</p>
+          <div className="border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-8 text-center text-[#64748B]">
+            <p className="text-sm font-bold text-[#0F172A]">No users found</p>
+            <p className="text-xs text-[#64748B] mt-1">Try adjusting your search criteria</p>
           </div>
         )}
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden md:block bg-[#FFFFFF] border border-[#D6D6D6] overflow-hidden shadow-[4px_4px_0px_#D6D6D6]">
+      <div className="hidden md:block bg-[#FFFFFF] border border-[#E2E8F0] overflow-hidden shadow-[4px_4px_0px_#E2E8F0]">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-separate border-spacing-0">
             <thead>
-              <tr className="text-[10px] uppercase tracking-widest font-mono text-[#666666] bg-[#F5F5F0] border-b border-[#D6D6D6]">
-                <th className="px-6 py-4 border-b border-[#D6D6D6]">User Profile</th>
-                <th className="px-6 py-4 border-b border-[#D6D6D6] text-center">Role</th>
-                <th className="px-6 py-4 border-b border-[#D6D6D6] text-center">Status</th>
-                <th className="px-6 py-4 border-b border-[#D6D6D6] text-center">Credits</th>
-                <th className="px-6 py-4 border-b border-[#D6D6D6] text-right">Actions</th>
+              <tr className="text-[10px] uppercase tracking-widest font-mono text-[#64748B] bg-[#F8FAFC] border-b border-[#E2E8F0]">
+                <th className="px-6 py-4 border-b border-[#E2E8F0]">User Profile</th>
+                <th className="px-6 py-4 border-b border-[#E2E8F0] text-center">Role</th>
+                <th className="px-6 py-4 border-b border-[#E2E8F0] text-center">Status</th>
+                <th className="px-6 py-4 border-b border-[#E2E8F0] text-center">Credits</th>
+                <th className="px-6 py-4 border-b border-[#E2E8F0] text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#D6D6D6]">
+            <tbody className="divide-y divide-[#E2E8F0]">
               {loading ? (
                 Array.from({ length: 5 }).map((_, i) => (
                   <tr key={i} className="animate-pulse">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 bg-[#F5F5F0] shrink-0" />
+                        <div className="h-10 w-10 bg-[#F8FAFC] shrink-0" />
                         <div className="min-w-0 space-y-2">
-                          <div className="h-4 w-32 bg-[#F5F5F0]" />
-                          <div className="h-3 w-40 bg-[#F5F5F0]" />
+                          <div className="h-4 w-32 bg-[#F8FAFC]" />
+                          <div className="h-3 w-40 bg-[#F8FAFC]" />
                         </div>
                       </div>
                     </td>
                     <td className="px-6 py-4 text-center">
-                      <div className="h-7 w-16 bg-[#F5F5F0] mx-auto" />
+                      <div className="h-7 w-16 bg-[#F8FAFC] mx-auto" />
                     </td>
                     <td className="px-6 py-4 text-center">
                       <div className="flex flex-col items-center gap-1.5">
-                        <div className="h-6 w-11 rounded-full bg-[#F5F5F0]" />
-                        <div className="h-2 w-10 bg-[#F5F5F0]" />
+                        <div className="h-6 w-11 rounded-full bg-[#F8FAFC]" />
+                        <div className="h-2 w-10 bg-[#F8FAFC]" />
                       </div>
                     </td>
                     <td className="px-6 py-4 text-center">
-                      <div className="h-6 w-12 bg-[#F5F5F0] mx-auto" />
+                      <div className="h-6 w-12 bg-[#F8FAFC] mx-auto" />
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <div className="p-2.5 bg-[#F5F5F0]" />
-                        <div className="p-2.5 bg-[#F5F5F0]" />
+                        <div className="p-2.5 bg-[#F8FAFC]" />
+                        <div className="p-2.5 bg-[#F8FAFC]" />
                       </div>
                     </td>
                   </tr>
                 ))
               ) : filteredUsers.length > 0 ? (
                 filteredUsers.map((user) => (
-                  <tr key={user._id} className="hover:bg-[#F5F5F0] transition-colors">
+                  <tr key={user._id} className="hover:bg-[#ECFDF5] transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 bg-[#FFEDED] border border-[#E60000]/20 text-[#E60000] flex items-center justify-center font-bold text-sm shrink-0">
+                        <div className="h-10 w-10 bg-[#ECFDF5] border border-[#059669]/20 text-[#059669] flex items-center justify-center font-bold text-sm shrink-0">
                           {user.fullName.charAt(0)}
                         </div>
                         <div className="min-w-0">
-                          <div className="text-sm font-bold text-[#000000] flex items-center gap-1.5 truncate">
+                          <div className="text-sm font-bold text-[#0F172A] flex items-center gap-1.5 truncate">
                             <span className="truncate">{user.fullName}</span>
                             {user.isVerified && (
-                              <CheckCircle2 size={14} className="text-[#E60000] shrink-0" />
+                              <CheckCircle2 size={14} className="text-[#059669] shrink-0" />
                             )}
                           </div>
-                          <div className="text-xs text-[#666666] font-mono truncate">
+                          <div className="text-xs text-[#64748B] font-mono truncate">
                             {user.email}
                           </div>
                         </div>
@@ -399,8 +399,8 @@ const UserManagement = () => {
                         onClick={() => handleRoleToggle(user._id, user.role)}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
                           user.role === "admin"
-                            ? "bg-[#FFEDED] border border-[#E60000]/30 text-[#E60000] hover:bg-[#E60000]/20"
-                            : "bg-[#F5F5F0] border border-[#D6D6D6] text-[#666666] hover:bg-[#F5F5F0]"
+                            ? "bg-[#ECFDF5] border border-[#059669]/30 text-[#059669] hover:bg-[#059669]/20"
+                            : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] hover:bg-[#ECFDF5]"
                         }`}
                         title={user.role === "admin" ? "Remove admin" : "Make admin"}
                       >
@@ -414,7 +414,7 @@ const UserManagement = () => {
                         <button
                           onClick={() => handleToggleStatus(user._id, user.isTransactionAllowed)}
                           className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer ${
-                            user.isTransactionAllowed ? "bg-[#E60000]" : "bg-[#F5F5F0]"
+                            user.isTransactionAllowed ? "bg-[#059669]" : "bg-[#F8FAFC]"
                           }`}
                         >
                           <span
@@ -423,14 +423,14 @@ const UserManagement = () => {
                             }`}
                           />
                         </button>
-                        <span className={`text-[9px] font-mono uppercase tracking-wider ${user.isTransactionAllowed ? "text-[#E60000]" : "text-[#666666]"}`}>
+                        <span className={`text-[9px] font-mono uppercase tracking-wider ${user.isTransactionAllowed ? "text-[#059669]" : "text-[#64748B]"}`}>
                           {user.isTransactionAllowed ? "Active" : "Locked"}
                         </span>
                       </div>
                     </td>
 
                     <td className="px-6 py-4 text-center">
-                      <span className="px-3 py-1 bg-[#F5F5F0] border border-[#D6D6D6] text-[#E60000] font-mono font-bold text-xs">
+                      <span className="px-3 py-1 bg-[#F8FAFC] border border-[#E2E8F0] text-[#059669] font-mono font-bold text-xs">
                         {user.credits}
                       </span>
                     </td>
@@ -442,7 +442,7 @@ const UserManagement = () => {
                             setSelectedUser(user);
                             setIsModalOpen(true);
                           }}
-                          className="p-2.5 bg-[#E60000] text-white hover:bg-[#B30000] hover:shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all cursor-pointer"
+                          className="p-2.5 bg-[#059669] text-white hover:bg-[#047857] hover:shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all cursor-pointer"
                           title="Add Credits"
                         >
                           <Plus size={16} strokeWidth={2.5} />
@@ -460,9 +460,9 @@ const UserManagement = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={5} className="px-6 py-12 text-center text-[#666666]">
-                    <p className="text-sm font-bold text-[#000000]">No users found</p>
-                    <p className="text-xs text-[#666666] mt-1">Try adjusting your search criteria</p>
+                  <td colSpan={5} className="px-6 py-12 text-center text-[#64748B]">
+                    <p className="text-sm font-bold text-[#0F172A]">No users found</p>
+                    <p className="text-xs text-[#64748B] mt-1">Try adjusting your search criteria</p>
                   </td>
                 </tr>
               )}
@@ -474,32 +474,32 @@ const UserManagement = () => {
       {/* Credit Update Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="w-full max-w-sm bg-[#FFFFFF] border border-[#D6D6D6] shadow-2xl p-6 sm:p-8 relative">
+          <div className="w-full max-w-sm bg-[#FFFFFF] border border-[#E2E8F0] shadow-2xl p-6 sm:p-8 relative">
             <button
               onClick={() => {
                 setIsModalOpen(false);
                 setSelectedUser(null);
               }}
-              className="absolute top-4 right-4 p-2 rounded-full text-[#666666] hover:text-[#000000] hover:bg-[#F5F5F0] transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-2 rounded-full text-[#64748B] hover:text-[#0F172A] hover:bg-[#ECFDF5] transition-colors cursor-pointer"
             >
               <X size={18} />
             </button>
 
             <div className="text-center mb-6">
-              <div className="w-14 h-14 bg-[#FFEDED] border border-[#E60000]/20 flex items-center justify-center mx-auto mb-4 text-[#E60000]">
+              <div className="w-14 h-14 bg-[#ECFDF5] border border-[#059669]/20 flex items-center justify-center mx-auto mb-4 text-[#059669]">
                 <ArrowUpRight size={28} />
               </div>
-              <h3 className="text-xl font-bold text-[#000000]">
+              <h3 className="text-xl font-bold text-[#0F172A]">
                 Add Credits
               </h3>
-              <p className="text-xs font-mono text-[#666666] mt-1 truncate px-2">
+              <p className="text-xs font-mono text-[#64748B] mt-1 truncate px-2">
                 {selectedUser?.fullName}
               </p>
             </div>
 
             <div className="space-y-5">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#666666] mb-2 text-center">
+                <label className="block text-xs font-mono uppercase tracking-wider text-[#64748B] mb-2 text-center">
                   Credit Amount
                 </label>
                 <input
@@ -507,7 +507,7 @@ const UserManagement = () => {
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="0"
-                  className="w-full px-4 py-4 bg-[#F5F5F0] border border-[#D6D6D6] text-3xl font-mono font-bold text-center text-[#E60000] focus:outline-none focus:border-[#E60000] transition-colors"
+                  className="w-full px-4 py-4 bg-[#F8FAFC] border border-[#E2E8F0] text-3xl font-mono font-bold text-center text-[#059669] focus:outline-none focus:border-[#059669] transition-colors"
                   inputMode="numeric"
                   autoFocus
                 />
@@ -519,13 +519,13 @@ const UserManagement = () => {
                     setIsModalOpen(false);
                     setSelectedUser(null);
                   }}
-                  className="py-3 text-sm font-semibold border border-[#D6D6D6] bg-[#F5F5F0] text-[#666666] hover:bg-[#F5F5F0] hover:text-[#000000] transition-colors cursor-pointer"
+                  className="py-3 text-sm font-semibold border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] hover:bg-[#ECFDF5] hover:text-[#0F172A] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleCredits}
-                  className="py-3 text-sm font-semibold bg-[#E60000] text-white hover:bg-[#B30000] hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all cursor-pointer"
+                  className="py-3 text-sm font-semibold bg-[#059669] text-white hover:bg-[#047857] hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all cursor-pointer"
                 >
                   Add Credits
                 </button>
@@ -541,7 +541,7 @@ const UserManagement = () => {
           <div className="w-full max-w-sm bg-[#FFFFFF] border border-rose-500/20 shadow-2xl p-6 sm:p-8 relative">
             <button
               onClick={() => setDeleteConfirm(null)}
-              className="absolute top-4 right-4 p-2 rounded-full text-[#666666] hover:text-[#000000] hover:bg-[#F5F5F0] transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-2 rounded-full text-[#64748B] hover:text-[#0F172A] hover:bg-[#ECFDF5] transition-colors cursor-pointer"
             >
               <X size={18} />
             </button>
@@ -550,10 +550,10 @@ const UserManagement = () => {
               <div className="w-14 h-14 bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mx-auto mb-4 text-rose-400">
                 <Trash2 size={28} />
               </div>
-              <h3 className="text-xl font-bold text-[#000000]">Delete User</h3>
-              <p className="text-sm text-[#666666] mt-2">
+              <h3 className="text-xl font-bold text-[#0F172A]">Delete User</h3>
+              <p className="text-sm text-[#64748B] mt-2">
                 Are you sure you want to delete{" "}
-                <span className="text-[#000000] font-semibold">{deleteConfirm.fullName}</span>?
+                <span className="text-[#0F172A] font-semibold">{deleteConfirm.fullName}</span>?
               </p>
               <p className="text-xs text-rose-400/80 mt-2 font-mono">
                 This will permanently delete all their transactions, budgets, and account data.
@@ -563,7 +563,7 @@ const UserManagement = () => {
             <div className="grid grid-cols-2 gap-3">
               <button
                 onClick={() => setDeleteConfirm(null)}
-                className="py-3 text-sm font-semibold border border-[#D6D6D6] bg-[#F5F5F0] text-[#666666] hover:bg-[#F5F5F0] hover:text-[#000000] transition-colors cursor-pointer"
+                className="py-3 text-sm font-semibold border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] hover:bg-[#ECFDF5] hover:text-[#0F172A] transition-colors cursor-pointer"
               >
                 Cancel
               </button>

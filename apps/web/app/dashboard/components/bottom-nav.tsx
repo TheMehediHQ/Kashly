@@ -32,7 +32,7 @@ const BottomNav = () => {
   );
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden border-t border-[#D6D6D6] bg-[#FFFFFF]/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden border-t border-[#E2E8F0] bg-[#FFFFFF]/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]">
       <div className="flex items-center justify-around px-1 py-2">
         {visibleItems.map((item) => {
           const isActive =
@@ -50,12 +50,12 @@ const BottomNav = () => {
               <Icon
                 size={18}
                 className={`transition-colors shrink-0 ${
-                  isActive ? "text-[#E60000]" : "text-[#666666]"
+                  isActive ? "text-[#059669]" : "text-[#64748B]"
                 }`}
               />
               <span
                 className={`text-[8px] font-mono font-bold uppercase tracking-tight transition-colors truncate w-full text-center ${
-                  isActive ? "text-[#E60000]" : "text-[#666666]"
+                  isActive ? "text-[#059669]" : "text-[#64748B]"
                 }`}
               >
                 {item.name}
